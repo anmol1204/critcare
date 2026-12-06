@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+  <link rel="manifest" href="/manifest.json"/>
+  <meta name="theme-color" content="#1e6fd9"/>
+  <meta name="apple-mobile-web-app-capable" content="yes"/>
+  <meta name="apple-mobile-web-app-status-bar-style" content="default"/>
+  <meta name="apple-mobile-web-app-title" content="CritCare"/>
+  <link rel="apple-touch-icon" href="/icon-apple.png"/>
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"/>
+  <title>Severity Scoring &amp; Outcome Prediction in the ICU — CritCare.in</title>
+  <meta name="description" content="A structured ICU guide to severity scoring and mortality prediction: score vs prediction model vs decision tool, how scores are built, discrimination vs calibration vs validity, limitations and bias, APACHE II–IV, SAPS I–3, MPM, ICNARC, ANZROD, SOFA and PIM, SMR, funnel plots and CUSUM/EWMA monitoring, and population-specific scores (qSOFA, ISS, ECMO). Led by Oh's Intensive Care Manual (2026) with Irwin &amp; Rippe and Marino." />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="shared.css"/>
+  <script src="darkmode.js"></script>
+  <script src="access.js"></script>
+  <script type="module" src="cc-cloud.js"></script>
+  <style>
+    .bq{border-left:3px solid var(--blue);padding:.8rem 1.2rem;margin:1rem 0;background:var(--bg-alt);border-radius:0 8px 8px 0;}
+    .bq p{font-size:.9rem;color:var(--slate);line-height:1.7;margin:0;font-style:italic;}
+    .bq cite{font-size:.75rem;font-weight:700;color:var(--blue);font-style:normal;display:block;margin-top:.4rem;}
+    .mb{background:linear-gradient(135deg,#f5f3ff,#ede9fe);border:1px solid #c4b5fd;border-radius:10px;padding:1.2rem;margin:1.2rem 0;}
+    .mb .ml{font-size:.7rem;font-weight:800;text-transform:uppercase;letter-spacing:.1em;color:#5b21b6;margin-bottom:.6rem;}
+    .mb p,.mb ul{font-size:.9rem;color:#3b0764;line-height:1.75;margin:0;}
+    .mb ul{padding-left:1.2rem;}
+    .mb strong{color:#4c1d95;}
+    .mc{background:#fef2f2;border:1px solid #fecaca;border-radius:10px;padding:1rem 1.2rem;margin:.5rem 0;}
+    .mc .ml2{font-size:.68rem;font-weight:700;color:#991b1b;text-transform:uppercase;letter-spacing:.08em;margin-bottom:.4rem;}
+    .mc p{font-size:.88rem;color:#7f1d1d;line-height:1.7;margin:0;}
+    .ec{background:#eff6ff;border:1px solid #bfdbfe;border-radius:10px;padding:.9rem 1.1rem;margin:.4rem 0;}
+    .ec p{font-size:.88rem;color:#1e40af;line-height:1.7;margin:0;}
+    .ec strong{color:#1e3a8a;}
+    .sb{display:inline-flex;align-items:center;gap:.5rem;font-size:.68rem;font-weight:800;text-transform:uppercase;letter-spacing:.1em;padding:.3rem .8rem;border-radius:20px;margin-bottom:.8rem;}
+    .sbw{background:#dbeafe;color:#1e40af;}.sbm{background:#ede9fe;color:#5b21b6;}.sbg{background:#dcfce7;color:#166534;}.sbd{background:#ffedd5;color:#9a3412;}.sbf{background:#f0fdf4;color:#14532d;border:1px solid #86efac;}.sbe{background:#fee2e2;color:#991b1b;}.sbx{background:#fef9c3;color:#854d0e;}.sbc{background:#cffafe;color:#155e75;}.sbr{background:var(--bg-alt);color:var(--slate);border:1px solid var(--line);}
+    .fs{display:flex;gap:.8rem;align-items:flex-start;margin-bottom:.8rem;}
+    .fn{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.9rem;color:#fff;flex-shrink:0;margin-top:.2rem;}
+    .fb{background:var(--bg-alt);border:1px solid var(--line);border-radius:10px;padding:1rem 1.2rem;flex:1;}
+    .fb h4{font-size:.88rem;font-weight:700;color:var(--ink);margin-bottom:.4rem;}
+    .fb p,.fb ul{font-size:.85rem;color:var(--slate);line-height:1.7;margin:0;}
+    .fb ul{padding-left:1.1rem;}
+    .fb strong{color:var(--ink);}
+    .flow-arrow{text-align:center;color:var(--blue);font-size:1.2rem;margin:.1rem 0;}
+    .diff-intro{background:linear-gradient(135deg,#ecfeff,#cffafe);border:1px solid #67e8f9;border-radius:12px;padding:1.1rem 1.3rem;margin:1rem 0 1.4rem;}
+    .diff-intro p{font-size:.9rem;color:#155e75;line-height:1.7;margin:0;}
+    .diff-intro strong{color:#0e7490;}
+    .tick-list,.cross-list{list-style:none;padding-left:0;margin:.4rem 0;}
+    .tick-list li,.cross-list li{position:relative;padding-left:1.6rem;margin-bottom:.5rem;font-size:.9rem;color:var(--slate);line-height:1.65;}
+    .tick-list li::before{content:"✓";position:absolute;left:0;color:#16a34a;font-weight:800;}
+    .cross-list li::before{content:"✕";position:absolute;left:0;color:#dc2626;font-weight:800;}
+    .tick-list strong,.cross-list strong{color:var(--ink);}
+    h3.difftitle{margin-top:1.6rem;}
+  </style>
+  <script src="app-native.js" defer></script>
+</head>
+<body>
+<nav class="nav">
+  <a href="index.html" class="nav-brand"><span class="nav-mark">🫀</span><span class="nav-name">Crit<span>Care</span>.in</span></a>
+  <ul class="nav-menu" id="menu">
+    <li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li>
+    <li><a href="topics.html" class="active">Topics</a></li>
+    <li><a href="scores.html">Scores</a></li><li><a href="abg-calculator.html">ABG</a></li><li><a href="drug-reference.html">Drugs</a></li>
+    <li><a href="ai-tool.html">AI Tool</a></li>
+    <li><a href="dnb.html">DNB Papers</a></li><li><a href="login.html" class="nav-cta">Login</a></li>
+  </ul>
+  <button class="dm-toggle" id="dmToggle" onclick="toggleDarkMode()"><span class="dm-icon">🌙</span><span class="dm-label">Dark Mode</span></button>
+  <button class="nav-toggle" onclick="document.getElementById('menu').classList.toggle('open')">☰</button>
+</nav>
+
+
+<header class="topic-hero">
+  <div class="wrap">
+    <div class="breadcrumb"><a href="index.html">Home</a> › <a href="topics.html">Topics</a> › Severity Scoring &amp; Outcome Prediction</div>
+    <h1>📊 Severity Scoring &amp; Outcome Prediction</h1>
+    <div class="guideline-row">
+      <span class="gbadge sccm">Oh's Manual 2026 · Ch 10</span>
+      <span class="gbadge esicm">APACHE · SAPS · SOFA</span>
+      <span class="gbadge isccm">SMR &amp; benchmarking</span>
+    </div>
+    <div class="topic-hero-meta">
+      <span class="topic-tag red">Mortality prediction</span>
+      <span class="topic-tag">Quality &amp; audit</span>
+      <span class="topic-tag">Exam favourite</span>
+      <span class="topic-updated">Led by Oh's Intensive Care Manual · with Irwin &amp; Rippe &amp; Marino</span>
+    </div>
+    <div class="topic-reviewed"><span class="tr-ic">📅</span> Last reviewed <strong>December 2026</strong> · Next review June 2027 · Compiled by <strong>Dr. Anmol Srivastava</strong> <span class="tr-cred">Anaesthesia, Emergency Medicine &amp; Critical Care Medicine</span> · Reviewed by <strong>Dr. Tanya Chawla</strong> <span class="tr-cred">Anaesthesia &amp; Critical Care</span></div>
+  </div>
+</header>
+
+<div class="topic-layout">
+  <aside class="topic-sidebar">
+    <nav class="toc">
+      <div class="toc-title">On this page</div>
+      <ul class="toc-list">
+        <li><a href="#s1">1. Why score severity?</a></li>
+        <li><a href="#s2">2. Score vs model vs tool</a></li>
+        <li><a href="#s3">3. How a score is built</a></li>
+        <li><a href="#s4">4. Judging a score</a></li>
+        <li><a href="#s5">5. Limitations &amp; bias</a></li>
+        <li><a href="#s6">6. What goes into a score</a></li>
+        <li><a href="#s7">7. Systems in common use</a></li>
+        <li><a href="#s8">8. SMR &amp; ICU benchmarking</a></li>
+        <li><a href="#s9">9. Population-specific scores</a></li>
+        <li><a href="#s10">10. Common mistakes</a></li>
+        <li><a href="#s11">11. Exam pearls</a></li>
+        <li><a href="#s12">⭐ 12. Key differences</a></li>
+        <li><a href="#s13">13. References</a></li>
+      </ul>
+      <a href="scores.html" class="toc-back">📊 Open score calculators</a>
+      <a href="topics.html" class="toc-back">← All topics</a>
+    </nav>
+  </aside>
+  <main class="topic-content">
+
+    <section id="s1">
+      <span class="sb sbw">📊 1 · Why Score Severity?</span>
+      <h2>Comparing like with like</h2>
+      <div class="bq">
+        <p>"Comparisons of unadjusted death rates between ICUs lack context and can be misleading. One hospital might have twice the death rate, but the patients might also be twice as sick."</p>
+        <cite>Summarised from Oh's Intensive Care Manual (2026), Ch 10; with Irwin &amp; Rippe's Intensive Care Medicine and Marino's The ICU Book.</cite>
+      </div>
+      <p>Imagine returning from leave to find a letter from the health department: your ICU is a <strong>"high-mortality outlier"</strong> with a raised <strong>Standardised Mortality Ratio</strong>. Is care really worse, or are your patients sicker, your data miscoded, or the model out of date? Severity scoring is the toolkit for answering that question.</p>
+      <p>Severity scores that predict mortality are used for:</p>
+      <ul class="tick-list">
+        <li><strong>Quality-of-care evaluation and audit:</strong> interpreting and comparing mortality between cohorts and ICUs, adjusted for case mix.</li>
+        <li><strong>Resource allocation and management:</strong> relating predicted mortality to resource use and length of stay (efficiency).</li>
+        <li><strong>Research:</strong> showing that trial arms had comparable severity of illness.</li>
+      </ul>
+      <p>National registries run on them: <strong>ANZICS CORE</strong> (Australia/NZ), <strong>ICNARC</strong> (UK), <strong>JIPAD</strong> (Japan), <strong>Epimed</strong> (Brazil) and <strong>NICE</strong> (Netherlands).</p>
+      <div class="mc"><div class="ml2">The one rule to remember</div><p>Severity scores predict outcomes for <strong>populations</strong>. They are <strong>too imprecise to decide treatment for an individual patient</strong>.</p></div>
+    </section>
+
+    <section id="s2">
+      <span class="sb sbm">🔤 2 · Score vs Model vs System vs Tool</span>
+      <h2>Four terms people use interchangeably, but shouldn't</h2>
+      <div class="table-wrap">
+        <table class="drug-table">
+          <thead><tr><th>Term</th><th>What it is</th><th>Example</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Severity score</strong></td><td>An arbitrary number; higher means sicker. It does <em>not</em> itself give a probability of death.</td><td>APACHE II of 35 is sicker than 25, but neither number is a % mortality</td></tr>
+            <tr><td><strong>Mortality prediction model (MPM)</strong></td><td>An equation (regression or machine learning) that converts variables, often including a score, into a <strong>probability of death</strong></td><td>Two patients with the same score can have different predicted risks (different diagnoses, admission source)</td></tr>
+            <tr><td><strong>Scoring system</strong></td><td>A severity score <em>plus</em> its separate risk-of-death equation</td><td>APACHE: score (age, chronic health, physiology) + risk equation adding diagnosis, location, pre-ICU time, emergency surgery</td></tr>
+            <tr><td><strong>Decision-support tool</strong></td><td>Designed to inform a decision about an <strong>individual</strong> patient</td><td>Early-warning scores (NEWS2) triggering ward escalation</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="s3">
+      <span class="sb sbd">🛠️ 3 · How a Score Is Built</span>
+      <h2>From variables to a predicted risk of death</h2>
+      <div class="fs"><div class="fn" style="background:#1e6fd9;">1</div><div class="fb"><h4>Find variables linked to death</h4><p>Age rises steadily (ANZICS data: ~5% hospital mortality under 20 years to ~30% at 90). Most physiological variables are <strong>U-shaped</strong>. For example, day-1 sodium: ~30% mortality below 126 mmol/L, ~10% at 136–140, &gt;45% at ≥154.</p></div></div>
+      <div class="flow-arrow">▼</div>
+      <div class="fs"><div class="fn" style="background:#5b21b6;">2</div><div class="fb"><h4>Weight them</h4><p>Early scores (APACHE I and II, SAPS I) used <strong>expert consensus</strong>. Later scores use <strong>logistic regression</strong>, ideal for a binary outcome (alive or dead). Weigh how strongly each variable predicts death, the size of the dataset, and how hard the data are to collect.</p></div></div>
+      <div class="flow-arrow">▼</div>
+      <div class="fs"><div class="fn" style="background:#9a3412;">3</div><div class="fb"><h4>Derive the equation</h4><p>Some scores add up by hand (SOFA). Others need a computer (APACHE IV, ICNARC, ANZROD risk of death).</p></div></div>
+      <div class="flow-arrow">▼</div>
+      <div class="fs"><div class="fn" style="background:#166534;">4</div><div class="fb"><h4>Validate &amp; recalibrate</h4><p>Test on new patients, other ICUs and later years, then recalibrate regularly.</p></div></div>
+      <div class="mb"><div class="ml">Machine learning: promise and price</div><p>ML can tailor predictions to combinations of variables (e.g. GCS matters more in neuro-injury than after elective cardiac surgery), and ensemble models performed best in an ANZICS cardiac-arrest cohort. The cost is <strong>complexity, opacity ("black box"), overfitting and poorer generalisability</strong> outside the derivation dataset.</p></div>
+    </section>
+
+    <section id="s4">
+      <span class="sb sbc">🎯 4 · Judging a Score: Discrimination, Calibration, Validity</span>
+      <h2>The three tests every model must pass</h2>
+
+      <h3 class="difftitle">Discrimination: can it tell survivors from non-survivors?</h3>
+      <p>Measured by the <strong>area under the ROC curve (AUROC, the c-statistic)</strong>: the probability that a randomly chosen non-survivor has a higher predicted risk than a randomly chosen survivor.</p>
+      <div class="table-wrap">
+        <table class="drug-table">
+          <thead><tr><th>AUROC</th><th>Interpretation</th></tr></thead>
+          <tbody>
+            <tr><td>0.5</td><td>No better than chance (a coin toss)</td></tr>
+            <tr><td>0.7–0.8</td><td>Acceptable</td></tr>
+            <tr><td>0.8–0.9</td><td>Good (most modern ICU models)</td></tr>
+            <tr><td>&gt;0.9</td><td>Excellent (e.g. APACHE III ~0.90, ANZROD ~0.92)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="ec"><p>When deaths are very rare, a <strong>precision–recall curve</strong> may describe discrimination better than the AUROC.</p></div>
+
+      <h3 class="difftitle">Calibration: are the predicted numbers right?</h3>
+      <p>How close <strong>predicted</strong> mortality is to <strong>observed</strong> mortality across risk bands. It is shown on a calibration plot and classically tested with the Hosmer–Lemeshow goodness-of-fit test.</p>
+      <ul class="tick-list">
+        <li><strong>Calibration drifts over time:</strong> care improves, so observed mortality falls while the old equation keeps predicting the old rate. In ANZ, pneumonia patients aged 65–70 with APACHE II 20–25 had <strong>27% mortality</strong> in the early 2000s, <strong>23%</strong> in 2006–10 and <strong>&lt;18%</strong> the next decade. It rose back to <strong>23% during COVID-19</strong> (2020–22). Same score, different era, different death rate.</li>
+        <li><strong>Calibration fails in new populations:</strong> APACHE II, SAPS I/II and MPM I/II exclude cardiac surgery and calibrate poorly there. Use EuroSCORE or CASUS, or a model with separate cardiac-surgery equations (ANZROD, ICNARC).</li>
+        <li>Recalibrating changes the <strong>predicted risk</strong>; the <strong>score itself is unchanged</strong>.</li>
+      </ul>
+
+      <div class="mb"><div class="ml">Discrimination ≠ calibration: the Baux example</div><p>The <strong>Baux score</strong> (age + %TBSA burnt) discriminates superbly (AUROC ~0.9): higher scores really do die more often. But it is <strong>poorly calibrated</strong>. A Baux of 100 classically meant ~100% mortality, yet a 50-year-old with 50% burns had about <strong>35%</strong> mortality in Australia in 2012. Likewise, APACHE III still discriminates well in ANZ (0.897), but its predicted mortality sits far above observed, while the locally derived <strong>ANZROD</strong> (0.918) calibrates far better.</p></div>
+
+      <h3 class="difftitle">Validity: does it reflect reality, here?</h3>
+      <ul class="tick-list">
+        <li><strong>Internal validity:</strong> performance in the population it was derived from.</li>
+        <li><strong>External validity:</strong> performance in <em>other</em> populations.</li>
+        <li>Narrowing the scope can improve discrimination and calibration but <strong>limits generalisability</strong>. <strong>qSOFA</strong> is valid as an ED or ward screen for infection-related death but has little validity <strong>inside the ICU</strong>.</li>
+      </ul>
+    </section>
+
+    <section id="s5">
+      <span class="sb sbe">⚠️ 5 · Limitations &amp; Sources of Bias</span>
+      <h2>Why scores mislead</h2>
+      <div class="table-wrap">
+        <table class="drug-table">
+          <thead><tr><th>Problem</th><th>Explanation</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Individual patients</strong></td><td>The confidence interval for one person's predicted death is far too wide to call survive or die. Not a bedside decision tool.</td></tr>
+            <tr><td><strong>Scoring errors</strong></td><td>Scores are complex. One study found <strong>more patients scored incorrectly than correctly</strong>. Errors roughly cancel in a cohort but can swing an individual's risk badly. GCS is a classic miscoded variable.</td></tr>
+            <tr><td><strong>Self-fulfilling prophecy</strong></td><td>Withdraw treatment because predicted mortality is &gt;90% and that group's mortality rises, so the model looks "more accurate" and becomes biased.</td></tr>
+            <tr><td><strong>Lead-time / treatment bias</strong></td><td>Physiology recorded <em>after</em> resuscitation looks better than it was. Most affected: HR, BP, RR, glucose, pH and PaO₂. Continuous variables are more prone than binary ones.</td></tr>
+            <tr><td><strong>"Worst value in 24 h"</strong></td><td>Used by APACHE, ANZROD and ICNARC to reduce missing data, but it <strong>hides poor care in the first 24 h</strong>: the deterioration caused by bad care raises the predicted risk and excuses the death.</td></tr>
+            <tr><td><strong>Admission-hour data</strong></td><td>MPM-II₀ and SAPS 3 use data at admission (less treatment-affected) but have more missing values. Imputing "normal" for missing values biases the score.</td></tr>
+            <tr><td><strong>Short-stay patients</strong></td><td>About 30% of ICU deaths and discharges occur within 24 h, either very sick early deaths or low-risk elective surgery. Their SMR sits near 1 whatever the quality of care.</td></tr>
+            <tr><td><strong>Geography</strong></td><td>Models need local adjustment even between similar systems. SAPS 3 has regional equations; ANZROD, ICNARC and JROD are local models; <strong>GOSSIS</strong> was built from 380,280 patients in ANZ and the USA.</td></tr>
+            <tr><td><strong>Ethnicity &amp; equity</strong></td><td>APACHE IVa and SOFA <strong>over-predicted mortality in Black and Hispanic patients</strong> in one US study. Using scores to triage scarce ICU beds (as in some COVID-19 protocols) risks worsening disparities. Over-prediction also makes an ICU's SMR look spuriously good.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="mc"><div class="ml2">The Indian / LMIC context</div><p>Almost every major model was derived in high-income countries. In Indian ICUs, case mix (tropical infections, poisoning, snakebite, late presentation) and resources differ, so imported models such as APACHE II often <strong>mis-calibrate</strong>. Use them for <strong>within-unit trends and research stratification</strong>, and be very cautious using raw predicted mortality to benchmark against Western units. Collaborations such as <strong>LOGIC</strong> (Linking of Global Intensive Care) aim to close this gap.</p></div>
+    </section>
+
+    <section id="s6">
+      <span class="sb sbx">🧩 6 · What Goes Into a Score</span>
+      <h2>The building blocks</h2>
+      <p>Every system draws on a limited set of factors. Their relative weight in the ANZROD model shows what actually drives predicted death:</p>
+      <div class="table-wrap">
+        <table class="drug-table">
+          <thead><tr><th>Domain</th><th>Factor</th><th>Share of ANZROD predicted risk</th></tr></thead>
+          <tbody>
+            <tr><td rowspan="2"><strong>Acute physiological disturbance</strong></td><td>Acute physiology (vital signs, GCS, gases)</td><td>24%</td></tr>
+            <tr><td>Biochemical values</td><td>15%</td></tr>
+            <tr><td><strong>Primary disease process</strong></td><td>Admission diagnosis</td><td>13%</td></tr>
+            <tr><td rowspan="2"><strong>Physiological reserve</strong></td><td>Age</td><td>15%</td></tr>
+            <tr><td>Chronic health conditions</td><td>8%</td></tr>
+            <tr><td rowspan="4"><strong>Other</strong></td><td>Treatment limitations</td><td>9%</td></tr>
+            <tr><td>Source of admission &amp; time before ICU</td><td>8%</td></tr>
+            <tr><td>Elective surgical status</td><td>5%</td></tr>
+            <tr><td>Mechanical ventilation</td><td>3%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <ul class="tick-list">
+        <li><strong>Diagnosis matters:</strong> severe DKA and sepsis with identical physiology have very different mortality. The number of diagnostic categories varies widely: <strong>MPM III 6 · SAPS 3 39 · APACHE II 50 · ANZROD 177 · ICNARC 709</strong>.</li>
+        <li><strong>Physiological reserve:</strong> age is in every system. Chronic organ failure and immunosuppression are in many. <strong>Frailty</strong> independently predicts short- and long-term survival but is rarely included, because it adds little discrimination to already strong models and increases data burden.</li>
+        <li><strong>Time-dependence:</strong> acute physiology dominates early. After about <strong>10 days</strong> in ICU, pre-existing factors (frailty, comorbidity) predict better and the admission diagnosis matters less.</li>
+        <li><strong>Location and emergency status:</strong> admission source (ward, ED, another ICU) adds little, but <strong>emergency vs elective status has a large effect</strong>.</li>
+      </ul>
+    </section>
+
+    <section id="s7">
+      <span class="sb sbg">📚 7 · Severity Scoring Systems in Common Use</span>
+      <h2>APACHE, SAPS, MPM, ICNARC, ANZROD, SOFA, PIM</h2>
+      <div class="table-wrap">
+        <table class="drug-table">
+          <thead><tr><th>System</th><th>Year · origin</th><th>Data used</th><th>Key features</th></tr></thead>
+          <tbody>
+            <tr><td><strong>APACHE I</strong></td><td>1981 · Knaus, 2 US ICUs (805 pts)</td><td>Worst in 24 h</td><td>Expert-consensus weights; cardiac surgery excluded. The only version no longer in use.</td></tr>
+            <tr><td><strong>APACHE II</strong></td><td>1985 · 5,030 pts, 13 US ICUs</td><td>Worst in first 24 h</td><td><strong>APS (12 variables) + age + chronic health = 0–71.</strong> Still consensus weights. The most widely used and reported score, but its original mortality equation now <strong>over-predicts</strong>.</td></tr>
+            <tr><td><strong>APACHE III</strong></td><td>1991 · 17,440 pts, 40 US ICUs</td><td>Worst in 24 h</td><td>First to use <strong>regression weights</strong>; later included cardiac surgery. AUROC <strong>0.90 vs 0.85</strong> (APACHE II). Lettered updates (III-j is public).</td></tr>
+            <tr><td><strong>APACHE IV</strong></td><td>2006 · 110,558 pts, 104 ICUs</td><td>Worst in 24 h</td><td>Recalibrated for modern care. Handles <strong>sedation and unassessable GCS</strong>; expanded diagnosis list. Better discrimination and calibration than III.</td></tr>
+            <tr><td><strong>SAPS I</strong></td><td>1984 · France (679 pts)</td><td>Worst in 24 h</td><td>Simpler alternative to APACHE I with consensus weights.</td></tr>
+            <tr><td><strong>SAPS II</strong></td><td>1993 · 13,152 pts, 10 countries</td><td>Worst in 24 h</td><td>Logistic regression. Excludes burns, coronary and cardiac surgery. Quick to use; ≈ APACHE III and MPM II.</td></tr>
+            <tr><td><strong>SAPS 3</strong></td><td>2005 · 19,577 pts, 307 ICUs, 5 continents</td><td><strong>Within 1 h of admission</strong></td><td><strong>Region-customised equations.</strong> About half of predictive power comes from pre-admission characteristics; admission circumstances contribute 22.5% and acute physiology 27.5%. The most widely applied system worldwide.</td></tr>
+            <tr><td><strong>MPM I–III</strong></td><td>MPM-II 1993; MPM₀-III 2007</td><td>Admission (MPM₀) or 24 h (MPM₂₄)</td><td><strong>Binary variables</strong>, easy to collect. MPM₀-III adds a <strong>DNR order at admission</strong>. AUROC ~0.82, so poorer discrimination.</td></tr>
+            <tr><td><strong>ICNARC</strong></td><td>2007 · 216,626 pts, 163 UK ICUs</td><td>Worst in 24 h</td><td>Large diagnostic list (709), <strong>regularly recalibrated</strong> on Case Mix Programme data; UK-specific.</td></tr>
+            <tr><td><strong>ANZROD</strong></td><td>2015 (updated 2020) · ANZICS</td><td>Worst in 24 h</td><td>Replaced APACHE III-j. <strong>Separate equations for 122 diagnoses</strong>; includes burns and cardiac surgery; excludes palliative care, organ donation and &lt;16 years. Better than APACHE III-j locally.</td></tr>
+            <tr><td><strong>SOFA</strong></td><td>1996 · ESICM</td><td>Daily worst values</td><td><strong>Organ failure score</strong>, not a general severity score: 6 systems × 0–4 (respiratory, coagulation, liver, cardiovascular, CNS, renal). Built to <em>describe</em> organ dysfunction over time, not predict death. Derivatives (mean, max, Δ-SOFA) discriminate well but are not a substitute for a severity model.</td></tr>
+            <tr><td><strong>PIM 1–3</strong></td><td>PIM3 2013 · 53,112 PICU admissions</td><td>First hour of PICU contact</td><td>Paediatric (&lt;16 y). AUROC 0.88. Alternatives: <strong>PRISM</strong> (severity), <strong>PELOD</strong> (organ dysfunction).</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="mb"><div class="ml">APACHE II: what makes up the 71 points</div><ul>
+        <li><strong>Acute Physiology Score (0–60):</strong> 12 variables, worst value in 24 h: temperature, MAP, HR, RR, oxygenation (A–a gradient if FiO₂ ≥0.5, otherwise PaO₂), arterial pH, Na⁺, K⁺, creatinine (<strong>double points in acute renal failure</strong>), haematocrit, WBC, and <strong>15 − GCS</strong>.</li>
+        <li><strong>Age points (0–6):</strong> ≤44 = 0 · 45–54 = 2 · 55–64 = 3 · 65–74 = 5 · ≥75 = 6.</li>
+        <li><strong>Chronic health points:</strong> severe organ insufficiency or immunocompromise gives <strong>5</strong> (non-operative or emergency post-op) or <strong>2</strong> (elective post-op).</li>
+      </ul><p style="margin-top:.6rem;">Calculate it on the <a href="scores.html">Scores page</a>, which also has SOFA and qSOFA.</p></div>
+    </section>
+
+    <section id="s8">
+      <span class="sb sbf">🏥 8 · Monitoring ICU Outcomes: SMR, Funnel Plots &amp; Control Charts</span>
+      <h2>Is our ICU an outlier?</h2>
+      <div class="ec"><p><strong>Standardised Mortality Ratio (SMR) = observed deaths ÷ predicted deaths.</strong> SMR &gt;1 means more deaths than predicted; SMR &lt;1 means fewer.</p></div>
+      <h3 class="difftitle">Catches in interpreting the SMR</h3>
+      <ul class="tick-list">
+        <li><strong>Who is counted:</strong> readmissions and unknown outcomes are usually excluded, and transfers are handled differently between registries. Adult ICUs report <strong>in-hospital</strong> deaths; paediatric ICUs often report <strong>in-ICU</strong> deaths.</li>
+        <li><strong>Inevitable deaths:</strong> palliative-care and organ-donation admissions should be excluded or adjusted for (treatment-limitation variables).</li>
+        <li><strong>Model calibration:</strong> anything that shifts calibration shifts the SMR. The yearly fall in APACHE III SMRs in ANZ reflects better care <em>and</em> better data <em>and</em> a changing mix of contributing ICUs.</li>
+      </ul>
+
+      <h3 class="difftitle">Funnel plot: comparing many ICUs at once</h3>
+      <p>Each ICU's SMR is plotted against its number of eligible cases, with <strong>95% and 99% control limits</strong> that narrow as numbers grow. Small units naturally scatter widely.</p>
+      <ul class="tick-list">
+        <li>Above the upper limit means a <strong>potential outlier</strong> that deserves a closer look. Inside the funnel is probably random noise.</li>
+        <li>Limits are often drawn around the <strong>group's average SMR</strong>, not 1.0, which tolerates some model mis-calibration.</li>
+        <li>Possible reasons to sit outside: chance (1% will lie outside the 99% limits), poor calibration, case-mix effects, <strong>coding errors</strong>.</li>
+        <li>A <strong>"shotgun" pattern</strong> with many units outside (<strong>over-dispersion</strong>) means the risk adjustment itself is inadequate.</li>
+      </ul>
+
+      <h3 class="difftitle">Control charts: one ICU over time</h3>
+      <div class="table-wrap">
+        <table class="drug-table">
+          <thead><tr><th>Chart</th><th>What it plots</th><th>Notes</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Observed − expected (VLAD)</strong></td><td>Running total of expected minus observed deaths (cumulative excess or fewer deaths)</td><td>Simplest CUSUM; often has no control limits</td></tr>
+            <tr><td><strong>Risk-adjusted CUSUM / SPRT</strong></td><td>Sequential test of whether outcomes match a baseline</td><td>Signals when a threshold is crossed</td></tr>
+            <tr><td><strong>EWMA</strong></td><td>Exponentially weighted moving average of observed vs predicted mortality, with control limits</td><td>Detects <strong>small changes early</strong>, at the cost of false alarms (tunable weighting)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="mc"><div class="ml2">The end-of-chart trap</div><p>An uptick in mortality at the <strong>very end</strong> of a control chart is often artefact. <strong>Long-stay survivors</strong> have not been discharged yet, so recent deaths are counted before the matching survivors.</p></div>
+
+      <h3 class="difftitle">Investigating a high SMR: the Mohammed pyramid</h3>
+      <div class="fs"><div class="fn" style="background:#1e6fd9;">1</div><div class="fb"><h4>Data quality first</h4><p>Coding accuracy, completeness, implausible values, survivors and deaths correctly coded. Check systematically miscoded variables, especially <strong>GCS</strong>.</p></div></div>
+      <div class="flow-arrow">▼</div>
+      <div class="fs"><div class="fn" style="background:#5b21b6;">2</div><div class="fb"><h4>Case mix</h4><p>Are some patient groups poorly predicted by the model? Is there a genuine excess of deaths in a particular group?</p></div></div>
+      <div class="flow-arrow">▼</div>
+      <div class="fs"><div class="fn" style="background:#9a3412;">3</div><div class="fb"><h4>Structure &amp; resources</h4><p>Staffing, beds, access to ICU, delays in admission.</p></div></div>
+      <div class="flow-arrow">▼</div>
+      <div class="fs"><div class="fn" style="background:#991b1b;">4</div><div class="fb"><h4>Processes of care &amp; clinicians</h4><p>Guideline availability and adherence, then individual practice. Only after the layers above have been cleared.</p></div></div>
+    </section>
+
+    <section id="s9">
+      <span class="sb sbm">🎯 9 · Scores for Specific Populations</span>
+      <h2>Sepsis, trauma and ECMO</h2>
+      <div class="table-wrap">
+        <table class="drug-table">
+          <thead><tr><th>Score</th><th>Components</th><th>Use &amp; caveats</th></tr></thead>
+          <tbody>
+            <tr><td><strong>qSOFA</strong> (2016)</td><td>1 point each: <strong>SBP ≤100 mmHg</strong>, <strong>RR ≥22/min</strong>, <strong>altered mentation (GCS &lt;15)</strong>. ≥2 is positive.</td><td>Outside ICU, better than SIRS or SOFA for in-hospital death (AUROC <strong>0.81 vs 0.76 vs 0.79</strong>), but a <strong>poor predictor inside the ICU</strong>. Surviving Sepsis advises <strong>against qSOFA alone as a screening tool</strong>; use NEWS/MEWS or SIRS (<a href="topic-sepsis.html">Sepsis</a>).</td></tr>
+            <tr><td><strong>ISS</strong> (1974)</td><td>AIS grades injuries 1 (minor) to 6 (unsurvivable) in 6 regions. <strong>ISS = sum of squares of the highest AIS in the 3 most severely injured regions</strong> (0–75; any AIS 6 = 75).</td><td>Anatomical. Counts every injury however late it is found (tertiary survey, post-mortem). <strong>ISS &gt;15 = major trauma</strong>, which benefits from a level I/II trauma centre (Irwin &amp; Rippe). Ignores chronic disease. See <a href="topic-trauma.html">Trauma</a>.</td></tr>
+            <tr><td><strong>RTS / TRISS / NISS</strong></td><td>RTS: physiology (GCS, SBP, RR). TRISS: RTS + ISS + age + mechanism. NISS: three worst injuries regardless of region.</td><td>In ICU-admitted trauma, often <strong>no better than generic ICU scores</strong>.</td></tr>
+            <tr><td><strong>SAVE / RESP / PAL</strong></td><td>SAVE (VA-ECMO), RESP (VV-ECMO), PAL (ECMO predictive algorithm)</td><td>Predict survival <strong>once on ECMO</strong>; better than generic scores, which use post-cannulation data. They are for comparing outcomes, <strong>not for selecting patients</strong> for ECMO (<a href="topic-ecmo.html">ECMO</a>).</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="s10">
+      <span class="sb sbe">🚫 10 · Common Mistakes</span>
+      <h2>How severity scores get misused</h2>
+      <ul class="cross-list">
+        <li>Quoting an APACHE II or SOFA number to a family as <strong>"their chance of dying"</strong>. Scores are population tools.</li>
+        <li>Using a predicted mortality cut-off to <strong>withhold or withdraw</strong> treatment.</li>
+        <li>Calling a score an <strong>"MPM"</strong>: the score is not the probability.</li>
+        <li>Judging a model on AUROC alone and ignoring <strong>calibration</strong>.</li>
+        <li>Benchmarking with a model that has <strong>not been recalibrated</strong> for the era or the country.</li>
+        <li>Using APACHE II or SAPS II in <strong>cardiac surgery</strong> patients, who were excluded from their derivation.</li>
+        <li>Scoring physiology <strong>after</strong> resuscitation, or imputing "normal" for missing values.</li>
+        <li>Over-reacting to a single-ICU <strong>end-of-chart</strong> mortality spike.</li>
+        <li>Jumping to "bad clinicians" before checking <strong>data quality and case mix</strong>.</li>
+        <li>Using <strong>qSOFA inside the ICU</strong> or as a stand-alone sepsis screen.</li>
+      </ul>
+    </section>
+
+    <section id="s11">
+      <span class="sb sbx">🎓 11 · Exam Pearls: DNB / NEET-SS</span>
+      <h2>High-yield one-liners</h2>
+      <div class="ec"><p><strong>Q: Discrimination vs calibration?</strong><br>Discrimination: separating survivors from non-survivors (AUROC). Calibration: agreement of predicted with observed mortality across risk levels (calibration plot, Hosmer–Lemeshow).</p></div>
+      <div class="ec"><p><strong>Q: Example of good discrimination but poor calibration?</strong><br>Baux score in burns. APACHE III in modern ANZ ICUs.</p></div>
+      <div class="ec"><p><strong>Q: APACHE II components and range?</strong><br>APS (12 physiological variables, worst in 24 h) + age points + chronic health points; 0–71.</p></div>
+      <div class="ec"><p><strong>Q: Which score uses data from the first hour of ICU admission?</strong><br>SAPS 3 (also MPM₀ at admission). APACHE, ICNARC and ANZROD use the worst values in 24 h.</p></div>
+      <div class="ec"><p><strong>Q: First APACHE to include cardiac surgery and use regression weights?</strong><br>APACHE III.</p></div>
+      <div class="ec"><p><strong>Q: SMR formula and meaning of &gt;1?</strong><br>Observed ÷ predicted deaths; &gt;1 means more deaths than the model predicted.</p></div>
+      <div class="ec"><p><strong>Q: Over-dispersion on a funnel plot means?</strong><br>Many ICUs outside the limits, implying the risk adjustment model is inadequate.</p></div>
+      <div class="ec"><p><strong>Q: How is ISS calculated?</strong><br>Sum of squares of the highest AIS in the 3 most severely injured body regions; 0–75; any AIS 6 = 75; &gt;15 = major trauma.</p></div>
+      <div class="ec"><p><strong>Q: Paediatric ICU mortality scores?</strong><br>PIM 1–3 (PIM3, 2013), PRISM; organ dysfunction: PELOD.</p></div>
+      <div class="ec"><p><strong>Q: Was SOFA designed to predict mortality?</strong><br>No. It was designed to describe organ dysfunction sequentially in sepsis trials; mortality prediction came later.</p></div>
+    </section>
+
+    <section id="s12">
+      <span class="sb sbc">⭐ 12 · Key Differences</span>
+      <h2>Side-by-side comparisons</h2>
+      <div class="diff-intro"><p>The distinctions examiners love: discrimination vs calibration, the big three general systems vs SOFA, and the two ways of monitoring outcomes.</p></div>
+
+      <h3 class="difftitle">Discrimination vs Calibration</h3>
+      <div class="table-wrap">
+        <table class="drug-table">
+          <thead><tr><th>Feature</th><th>Discrimination</th><th>Calibration</th></tr></thead>
+          <tbody>
+            <tr><td>Question</td><td>Does it rank who dies above who survives?</td><td>Are the predicted percentages correct?</td></tr>
+            <tr><td>Measured by</td><td>AUROC / c-statistic (0.5–1.0)</td><td>Calibration plot, Hosmer–Lemeshow, SMR ≈ 1</td></tr>
+            <tr><td>Over time</td><td>Fairly stable</td><td><strong>Drifts</strong> as care improves; needs recalibration</td></tr>
+            <tr><td>New population</td><td>Often preserved</td><td>Often lost</td></tr>
+            <tr><td>Classic example</td><td>Baux: excellent</td><td>Baux: poor</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="difftitle">APACHE II vs SAPS 3 vs MPM₀-III vs SOFA</h3>
+      <div class="table-wrap">
+        <table class="drug-table">
+          <thead><tr><th>Feature</th><th>APACHE II</th><th>SAPS 3</th><th>MPM₀-III</th><th>SOFA</th></tr></thead>
+          <tbody>
+            <tr><td>Type</td><td>Severity score + risk equation</td><td>Severity score + regional equations</td><td>Probability model</td><td>Organ dysfunction score</td></tr>
+            <tr><td>Timing</td><td>Worst in 24 h</td><td>±1 h of admission</td><td>At admission</td><td>Daily (serial)</td></tr>
+            <tr><td>Weights</td><td>Expert consensus</td><td>Regression</td><td>Regression (binary variables)</td><td>Expert consensus</td></tr>
+            <tr><td>Diagnosis categories</td><td>50</td><td>39</td><td>6</td><td>None</td></tr>
+            <tr><td>Main use today</td><td>Research stratification, teaching</td><td>Benchmarking worldwide</td><td>Low-burden audit</td><td>Sepsis-3 definition, trial end-points, daily trajectory</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="difftitle">Funnel Plot vs Control Chart</h3>
+      <div class="table-wrap">
+        <table class="drug-table">
+          <thead><tr><th>Feature</th><th>Funnel plot (SMR)</th><th>Control chart (CUSUM / EWMA / VLAD)</th></tr></thead>
+          <tbody>
+            <tr><td>Compares</td><td>Many ICUs, one period (cross-sectional)</td><td>One ICU over time (continuous)</td></tr>
+            <tr><td>Signals</td><td>Outliers beyond 95/99% limits</td><td>Emerging trends, often earlier</td></tr>
+            <tr><td>Pitfall</td><td>Over-dispersion; small-unit noise</td><td>False alarms; end-of-chart artefact</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="s13" class="references-section">
+      <span class="sb sbr">📚 13 · References</span>
+      <h2>References</h2>
+      <ol class="ref-list">
+        <li><strong>Barlow CJ, Pilcher D.</strong> Severity scoring and outcome prediction. In: Oh's Intensive Care Manual. 2026; Chapter 10.</li>
+        <li><strong>Irwin RS, Lilly CM, Mayo PH, Rippe JM (eds).</strong> Irwin &amp; Rippe's Intensive Care Medicine. 9th ed. Wolters Kluwer; 2023. (Routine monitoring; trauma scoring systems.)</li>
+        <li><strong>Marino PL.</strong> Marino's The ICU Book. 5th ed. Wolters Kluwer; 2025.</li>
+        <li><strong>Knaus WA, Draper EA, Wagner DP, Zimmerman JE.</strong> APACHE II: a severity of disease classification system. <em>Crit Care Med.</em> 1985;13:818–829.</li>
+        <li><strong>Zimmerman JE, Kramer AA, McNair DS, Malila FM.</strong> APACHE IV: hospital mortality assessment for today's critically ill patients. <em>Crit Care Med.</em> 2006;34:1297–1310.</li>
+        <li><strong>Moreno RP, Metnitz PGH, Almeida E, et al.</strong> SAPS 3 — From evaluation of the patient to evaluation of the intensive care unit. Part 2. <em>Intensive Care Med.</em> 2005;31:1345–1355.</li>
+        <li><strong>Higgins TL, Teres D, Copes WS, et al.</strong> Assessing contemporary ICU outcome: an updated Mortality Probability Admission Model (MPM₀-III). <em>Crit Care Med.</em> 2007;35:827–835.</li>
+        <li><strong>Harrison DA, Parry GJ, Carpenter JR, Short A, Rowan K.</strong> A new risk prediction model for critical care: the ICNARC model. <em>Crit Care Med.</em> 2007;35:1091–1098.</li>
+        <li><strong>Paul E, Bailey M, Pilcher D.</strong> Risk prediction of hospital mortality for adult patients admitted to Australian and New Zealand ICUs: the ANZROD model. <em>J Crit Care.</em> 2013;28:935–941.</li>
+        <li><strong>Vincent JL, Moreno R, Takala J, et al.</strong> The SOFA (Sepsis-related Organ Failure Assessment) score to describe organ dysfunction/failure. <em>Intensive Care Med.</em> 1996;22:707–710.</li>
+        <li><strong>Straney L, Clements A, Parslow RC, et al.</strong> Paediatric Index of Mortality 3. <em>Pediatr Crit Care Med.</em> 2013;14:673–681.</li>
+        <li><strong>Quintairos A, Pilcher D, Salluh JIF.</strong> ICU scoring systems. <em>Intensive Care Med.</em> 2023;49:223–225.</li>
+      </ol>
+    </section>
+
+  </main>
+</div>
+<footer class="footer">
+  <div class="footer-inner">
+    <span class="footer-brand">Crit<span>Care</span>.in</span>
+    <ul class="footer-links"><li><a href="index.html">Home</a></li><li><a href="topics.html">Topics</a></li><li><a href="scores.html">Scores</a></li><li><a href="abg-calculator.html">ABG</a></li><li><a href="ai-tool.html">AI Tool</a></li></ul>
+    <p>© 2026 Dr. Anmol Srivastava · SGPGIMS Lucknow</p>
+  </div>
+</footer>
+  <nav class="mobile-nav-bar">
+    <a href="index.html"><span class="mn-icon">🏠</span>Home</a>
+    <a href="topics.html"><span class="mn-icon">📚</span>Topics</a>
+    <a href="abg-calculator.html"><span class="mn-icon">🩺</span>ABG</a>
+    <a href="scores.html"><span class="mn-icon">📊</span>Scores</a>
+    <a href="ai-tool.html"><span class="mn-icon">🤖</span>AI Tool</a>
+  </nav>
+  <script src="/pwa.js"></script>
+</body>
+</html>
