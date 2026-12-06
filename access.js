@@ -14,7 +14,7 @@
   // Pages that are ALWAYS free (no login needed)
   var FREE = {
     '': 1, 'index.html': 1, 'topics.html': 1, 'login.html': 1, 'pro.html': 1,
-    'about.html': 1, 'search.html': 1, 'dashboard.html': 1,
+    'about.html': 1, 'search.html': 1, 'dashboard.html': 1, 'ccm.html': 1,
     // engagement hubs (pilot — free to explore):
     'mcqs.html': 1, 'quick-revision.html': 1, 'flashcards.html': 1,
     // free "taster" topic articles:
@@ -128,7 +128,16 @@
     var menu = document.getElementById('menu');
     if (!menu || menu.getAttribute('data-grouped')) return;
     // items that always stay visible up front
-    var PRIMARY = { 'index.html': 1, 'topics.html': 1, 'mcqs.html': 1, 'quick-revision.html': 1, 'dnb.html': 1 };
+    var PRIMARY = { 'index.html': 1, 'topics.html': 1, 'ccm.html': 1, 'mcqs.html': 1, 'quick-revision.html': 1, 'dnb.html': 1 };
+    // site-wide "Start Here" link to the CCM reading pathway, right after Topics
+    if (!menu.querySelector('a[href="ccm.html"]')) {
+      var tl = menu.querySelector('a[href="topics.html"]');
+      var sli = document.createElement('li');
+      var here = fileOf(location.pathname) === 'ccm.html';
+      sli.innerHTML = '<a href="ccm.html"' + (here ? ' class="active"' : '') + '>🧭 Start Here</a>';
+      if (tl && tl.closest('li')) tl.closest('li').insertAdjacentElement('afterend', sli); else menu.insertBefore(sli, menu.firstChild);
+      if (here && tl) tl.classList.remove('active');
+    }
     var lis = [].slice.call(menu.children);
     var secondary = [];
     lis.forEach(function (li) {
