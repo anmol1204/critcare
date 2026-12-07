@@ -10,8 +10,9 @@
   <meta name="apple-mobile-web-app-title" content="CritCare"/>
   <link rel="apple-touch-icon" href="/icon-apple.png"/>
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"/>
-  <title>CritCare.in — Critical Care & Emergency Medicine Reference</title>
-  <meta name="description" content="India's most comprehensive critical care and emergency medicine reference — evidence-based, guideline-backed." />
+  <title>CritCare.in — Critical Care, Emergency Medicine &amp; Anaesthesia Reference</title>
+  <meta name="description" content="Structured, guideline-referenced clinical topics for the ICU, emergency department and operating theatre — with drug doses, algorithms, calculators and exam pearls. Built for Indian clinicians, from Oh's, Marino, Irwin &amp; Rippe and the latest guidelines." />
+  <link rel="canonical" href="https://critcare.in/" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="shared.css" />
@@ -19,335 +20,377 @@
   <script src="access.js"></script>
   <script type="module" src="cc-cloud.js"></script>
   <style>
-    .hero { background: linear-gradient(135deg,#0f1f3d 0%,#1a3560 50%,#0f1f3d 100%); padding:6rem 5% 5rem; position:relative; overflow:hidden; color:#fff; }
-    .hero::before { content:''; position:absolute; inset:0; background:radial-gradient(ellipse at 70% 50%,rgba(30,111,217,.25) 0%,transparent 70%); }
-    .hero-inner { max-width:1160px; margin:0 auto; display:grid; grid-template-columns:1fr 1fr; gap:4rem; align-items:center; position:relative; z-index:2; }
-    .hero-eyebrow { display:inline-flex; align-items:center; gap:.5rem; font-size:.72rem; font-weight:700; letter-spacing:.18em; text-transform:uppercase; color:var(--accent); margin-bottom:1.2rem; }
-    .hero-eyebrow::before { content:''; width:22px; height:2px; background:var(--accent); }
-    .hero-headline { font-family:var(--font-disp); font-weight:600; font-size:clamp(2rem,4vw,3.2rem); line-height:1.1; letter-spacing:-.015em; margin-bottom:1.2rem; }
-    .hero-headline em { font-style:italic; color:#7bb8f7; }
-    .hero-sub { font-size:1.05rem; color:rgba(255,255,255,.72); line-height:1.75; max-width:480px; margin-bottom:2rem; }
-    .hero-btns { display:flex; gap:.9rem; flex-wrap:wrap; }
-    .btn-white { background:#fff; color:#0f1f3d; }
-    .btn-white:hover { background:#f0f5ff; color:#0f1f3d; }
-    .btn-ghost { background:rgba(255,255,255,.1); color:#fff; border:1.5px solid rgba(255,255,255,.3); }
-    .btn-ghost:hover { background:rgba(255,255,255,.2); }
-    .hero-visual { display:flex; flex-direction:column; gap:1rem; }
-    .hero-stat-cards { display:grid; grid-template-columns:1fr 1fr; gap:.8rem; }
-    .hero-stat-card { background:rgba(255,255,255,.08); backdrop-filter:blur(10px); border:1px solid rgba(255,255,255,.15); border-radius:12px; padding:1.2rem; text-align:center; }
-    .hero-stat-card .stat-num { font-family:var(--font-disp); font-size:1.8rem; font-weight:600; color:#fff; }
-    .hero-stat-card .stat-lbl { font-size:.75rem; color:rgba(255,255,255,.6); margin-top:3px; line-height:1.4; }
-    .hero-badge { background:rgba(0,179,164,.15); border:1px solid rgba(0,179,164,.4); border-radius:10px; padding:1rem 1.2rem; display:flex; align-items:center; gap:.8rem; }
-    .hero-badge .badge-icon { font-size:1.5rem; flex-shrink:0; }
-    .hero-badge p { font-size:.85rem; color:rgba(255,255,255,.8); line-height:1.5; margin:0; }
-    .hero-badge strong { color:var(--accent); }
+    :root{
+      --paper:#fbfaf8; --card:#ffffff; --hair:#e8e6e1; --muted:#6b7280; --soft:#f3f2ee;
+      --c-ccm:#1d5fc4; --c-em:#c2410c; --c-an:#6d3fc0;
+    }
+    html.dark{ --paper:#0b0c0e; --card:#121418; --hair:#24272d; --muted:#9aa1ac; --soft:#16181c; --c-ccm:#6aa8f7; --c-em:#fb923c; --c-an:#b494f5; }
+    body{background:var(--paper);}
+    .hw{max-width:1120px;margin:0 auto;padding:0 5%;}
+    .kicker{font-size:.7rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);}
+    .h-sec{display:flex;align-items:flex-end;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-bottom:1.3rem;}
+    .h-sec h2{font-family:var(--font-disp);font-weight:500;font-size:clamp(1.35rem,2.4vw,1.7rem);letter-spacing:-.01em;margin:.35rem 0 0;color:var(--ink);}
+    .h-sec p{margin:.4rem 0 0;color:var(--muted);font-size:.92rem;max-width:620px;line-height:1.6;}
+    .h-sec .more{font-size:.85rem;font-weight:600;color:var(--blue);text-decoration:none;white-space:nowrap;}
+    .h-sec .more:hover{text-decoration:underline;}
+    section.blk{padding:3.4rem 0 0;}
 
-    .specialties { background:var(--bg-alt); border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
-    .spec-inner { max-width:1160px; margin:0 auto; display:grid; grid-template-columns:repeat(4,1fr); }
-    .spec-item { padding:1.6rem 1.4rem; border-right:1px solid var(--line); display:flex; align-items:center; gap:.9rem; }
-    .spec-item:last-child { border-right:none; }
-    .spec-icon { font-size:1.5rem; flex-shrink:0; }
-    .spec-name { font-weight:700; font-size:.88rem; color:var(--ink); }
-    .spec-desc { font-size:.76rem; color:var(--slate); margin-top:2px; }
+    /* ── hero ── */
+    .hero2{padding:4.2rem 0 2.6rem;border-bottom:1px solid var(--hair);background:
+      radial-gradient(900px 380px at 85% -10%, rgba(29,95,196,.07), transparent 70%),
+      radial-gradient(700px 320px at 0% 0%, rgba(10,157,144,.05), transparent 70%);}
+    .hero2 h1{font-family:var(--font-disp);font-weight:500;font-size:clamp(2.1rem,5vw,3.4rem);line-height:1.08;letter-spacing:-.02em;margin:.8rem 0 1rem;color:var(--ink);max-width:780px;}
+    .hero2 h1 em{font-style:italic;color:var(--blue);}
+    .hero2 .lede{font-size:1.06rem;line-height:1.65;color:var(--muted);max-width:640px;margin:0;}
+    .sbox{margin-top:1.8rem;max-width:680px;display:flex;align-items:center;gap:.7rem;background:var(--card);border:1px solid var(--hair);border-radius:14px;padding:.35rem .4rem .35rem 1rem;box-shadow:0 1px 2px rgba(16,24,40,.04),0 8px 28px rgba(16,24,40,.06);transition:border-color .15s,box-shadow .15s;}
+    .sbox:focus-within{border-color:var(--blue);box-shadow:0 0 0 4px rgba(29,95,196,.12);}
+    .sbox svg{flex-shrink:0;color:var(--muted);}
+    .sbox input{flex:1;border:0;outline:0;background:transparent;font:inherit;font-size:1rem;color:var(--ink);padding:.75rem 0;min-width:0;}
+    .sbox input::placeholder{color:var(--muted);}
+    .sbox kbd{font:600 .72rem var(--font-body);color:var(--muted);border:1px solid var(--hair);border-radius:6px;padding:.15rem .45rem;}
+    .sbox button{font:600 .9rem var(--font-body);background:var(--ink);color:var(--paper);border:0;border-radius:10px;padding:.7rem 1.1rem;cursor:pointer;}
+    .quick{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:1rem;align-items:center;max-width:760px;}
+    .quick span{font-size:.78rem;color:var(--muted);margin-right:.2rem;}
+    .quick a{font-size:.8rem;color:var(--ink);text-decoration:none;border:1px solid var(--hair);background:var(--card);padding:.32rem .7rem;border-radius:20px;transition:border-color .15s;}
+    .quick a:hover{border-color:var(--blue);color:var(--blue);}
 
-    .section { padding:5rem 5%; }
-    .section.alt { background:var(--bg-alt); }
-    .sec-head { text-align:center; max-width:640px; margin:0 auto 3rem; }
-    .sec-head .eyebrow { justify-content:center; }
-    .sec-head p { color:var(--slate); font-size:.98rem; margin-top:.8rem; line-height:1.7; }
+    /* ── specialty doors ── */
+    .doors{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:1rem;margin-top:-1px;padding-top:2.2rem;}
+    .door{position:relative;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--hair);border-radius:16px;padding:1.5rem 1.5rem 1.3rem;text-decoration:none;color:inherit;transition:transform .18s,box-shadow .18s,border-color .18s;overflow:hidden;}
+    .door::before{content:"";position:absolute;left:0;top:0;right:0;height:3px;background:var(--dc);}
+    .door:hover{transform:translateY(-2px);box-shadow:0 12px 32px rgba(16,24,40,.08);border-color:color-mix(in srgb,var(--dc) 45%,var(--hair));}
+    .door .tag{font-size:.68rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--dc);}
+    .door h3{font-family:var(--font-disp);font-weight:500;font-size:1.45rem;margin:.5rem 0 .45rem;color:var(--ink);letter-spacing:-.01em;}
+    .door p{font-size:.88rem;color:var(--muted);line-height:1.6;margin:0 0 1.1rem;flex:1;}
+    .door .acts{display:flex;gap:.5rem;flex-wrap:wrap;}
+    .door .btn1,.door .btn2{font-size:.82rem;font-weight:600;padding:.5rem .9rem;border-radius:9px;text-decoration:none;}
+    .door .btn1{background:var(--dc);color:#fff;}
+    html.dark .door .btn1{color:#0b0c0e;}
+    .door .btn2{border:1px solid var(--hair);color:var(--ink);}
+    .door .btn2:hover{border-color:var(--dc);}
+    .door .count{position:absolute;top:1.35rem;right:1.4rem;font-size:.78rem;color:var(--muted);}
+    .door .count b{font-family:var(--font-disp);font-size:1.25rem;font-weight:500;color:var(--ink);margin-right:.2rem;}
+    .d-ccm{--dc:var(--c-ccm);} .d-em{--dc:var(--c-em);} .d-an{--dc:var(--c-an);}
 
-    .feature-grid { max-width:1160px; margin:0 auto; display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:1.2rem; }
-    .feature-card { background:var(--bg); border:1px solid var(--line); border-radius:14px; padding:1.8rem; text-decoration:none; color:inherit; transition:border-color .2s,box-shadow .2s,transform .2s; display:block; }
-    .feature-card:hover { border-color:var(--blue); box-shadow:0 10px 30px rgba(30,111,217,.1); transform:translateY(-3px); }
-    .feature-card-ic { width:52px; height:52px; border-radius:12px; display:grid; place-items:center; font-size:1.5rem; margin-bottom:1.1rem; }
-    .fc-blue{background:var(--blue-soft);} .fc-green{background:#dcfce7;} .fc-purple{background:#ede9fe;} .fc-orange{background:#ffedd5;} .fc-red{background:#fee2e2;} .fc-teal{background:#ccfbf1;}
-    .feature-card h3 { font-size:1rem; font-weight:700; margin-bottom:.5rem; }
-    .feature-card p { font-size:.84rem; color:var(--slate); line-height:1.65; margin-bottom:.9rem; }
-    .feature-card .fc-link { font-size:.82rem; font-weight:700; color:var(--blue); }
+    /* ── continue ── */
+    .cont2{display:none;margin-top:1.4rem;align-items:center;gap:1rem;flex-wrap:wrap;background:var(--card);border:1px solid var(--hair);border-radius:14px;padding:1rem 1.2rem;}
+    .cont2.on{display:flex;}
+    .cont2 .lbl{font-size:.7rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);}
+    .cont2 a.t{font-weight:600;color:var(--ink);text-decoration:none;font-size:.98rem;}
+    .cont2 a.t:hover{color:var(--blue);}
+    .cont2 .bar{flex:0 0 140px;height:5px;background:var(--soft);border-radius:5px;overflow:hidden;}
+    .cont2 .bar i{display:block;height:100%;background:var(--blue);}
+    .cont2 .go{margin-left:auto;font-size:.85rem;font-weight:600;color:var(--blue);text-decoration:none;}
 
-    .free-chips { max-width:1160px; margin:0 auto 2rem; display:flex; flex-wrap:wrap; gap:.7rem; justify-content:center; }
-    .free-chips a { background:var(--bg); border:1px solid var(--line); border-radius:30px; padding:.6rem 1.1rem; font-size:.85rem; font-weight:600; color:var(--ink); text-decoration:none; transition:border-color .2s,transform .2s,color .2s; }
-    .free-chips a:hover { border-color:var(--blue); color:var(--blue); transform:translateY(-2px); }
-    .pro-cta { max-width:1160px; margin:0 auto; background:linear-gradient(135deg,var(--blue-soft),var(--bg)); border:1px solid var(--blue); border-radius:16px; padding:1.6rem 1.8rem; display:flex; align-items:center; justify-content:space-between; gap:1.5rem; flex-wrap:wrap; }
-    .pro-cta h3 { font-size:1.05rem; color:var(--ink); margin-bottom:.3rem; }
-    .pro-cta p { font-size:.88rem; color:var(--slate); margin:0; line-height:1.6; }
-    .pro-cta-btns { display:flex; gap:.7rem; flex-wrap:wrap; }
-    .btn-ghost-dark { background:var(--bg); border:1px solid var(--line); color:var(--ink); }
-    .btn-ghost-dark:hover { border-color:var(--blue); color:var(--blue); }
-    .guidelines-strip { background:var(--ink); padding:3rem 5%; }
-    .gl-inner { max-width:1160px; margin:0 auto; }
-    .gl-inner h2 { font-family:var(--font-disp); color:#fff; font-size:1.6rem; margin-bottom:.5rem; }
-    .gl-inner p { color:rgba(255,255,255,.6); font-size:.92rem; margin-bottom:1.5rem; }
-    .gl-badges { display:flex; flex-wrap:wrap; gap:.6rem; }
-    .gl-badge { background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.15); border-radius:8px; padding:.5rem 1rem; font-size:.78rem; font-weight:600; color:rgba(255,255,255,.8); white-space:nowrap; }
+    /* ── systems index ── */
+    .sys{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(255px,100%),1fr));gap:0;border:1px solid var(--hair);border-radius:16px;overflow:hidden;background:var(--card);}
+    .sy{padding:1.25rem 1.3rem 1.1rem;border-right:1px solid var(--hair);border-bottom:1px solid var(--hair);margin:0 -1px -1px 0;}
+    .sy .top{display:flex;align-items:baseline;justify-content:space-between;gap:.6rem;margin-bottom:.55rem;}
+    .sy h3{font-size:.98rem;font-weight:700;margin:0;color:var(--ink);}
+    .sy h3 a{color:inherit;text-decoration:none;}
+    .sy h3 a:hover{color:var(--blue);}
+    .sy .n{font-size:.75rem;color:var(--muted);font-variant-numeric:tabular-nums;}
+    .sy ul{list-style:none;margin:0;padding:0;}
+    .sy li{font-size:.86rem;line-height:1.5;padding:.18rem 0;}
+    .sy li a{color:var(--muted);text-decoration:none;}
+    .sy li a:hover{color:var(--blue);}
+    .sy .all{display:inline-block;margin-top:.45rem;font-size:.8rem;font-weight:600;color:var(--blue);text-decoration:none;}
 
-    .how-grid { max-width:1160px; margin:0 auto; display:grid; grid-template-columns:repeat(3,1fr); gap:2rem; }
-    .how-step { text-align:center; }
-    .how-num { width:48px; height:48px; border-radius:50%; background:var(--blue); color:#fff; font-weight:800; font-size:1.1rem; display:grid; place-items:center; margin:0 auto 1rem; }
-    .how-step h3 { font-size:1rem; font-weight:700; margin-bottom:.4rem; }
-    .how-step p { font-size:.85rem; color:var(--slate); line-height:1.65; }
+    /* ── tools ── */
+    .tools{display:grid;grid-template-columns:repeat(5,1fr);gap:.8rem;}
+    .tool{display:block;background:var(--card);border:1px solid var(--hair);border-radius:14px;padding:1.1rem;text-decoration:none;color:inherit;transition:border-color .15s,transform .15s;position:relative;}
+    .tool:hover{border-color:var(--blue);transform:translateY(-2px);}
+    .mono{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;font:700 .85rem var(--font-body);color:var(--blue);background:color-mix(in srgb,var(--blue) 10%,transparent);margin-bottom:.8rem;letter-spacing:-.02em;}
+    .tool h4{font-size:.92rem;margin:0 0 .3rem;color:var(--ink);}
+    .tool p{font-size:.8rem;color:var(--muted);line-height:1.5;margin:0;}
+    .tool .pro{position:absolute;top:1rem;right:1rem;font-size:.62rem;font-weight:800;letter-spacing:.08em;color:var(--accent);border:1px solid currentColor;border-radius:5px;padding:.08rem .35rem;}
 
-    .ai-banner { max-width:1160px; margin:0 auto; background:linear-gradient(120deg,#0f1f3d 0%,#1a3560 100%); border-radius:18px; padding:3rem; color:#fff; display:grid; grid-template-columns:1.2fr 1fr; gap:2.5rem; align-items:center; position:relative; overflow:hidden; }
-    .ai-banner::after { content:''; position:absolute; right:-60px; top:-60px; width:240px; height:240px; border-radius:50%; background:radial-gradient(circle,rgba(0,179,164,.3),transparent 70%); }
-    .ai-banner h2 { font-family:var(--font-disp); font-weight:600; font-size:1.9rem; margin-bottom:.8rem; }
-    .ai-banner p { color:rgba(255,255,255,.65); font-size:.94rem; line-height:1.7; margin-bottom:1.5rem; }
-    .ai-banner .eyebrow { color:var(--accent); }
-    .ai-banner .eyebrow::before { background:var(--accent); }
-    .ai-chip-list { list-style:none; display:flex; flex-direction:column; gap:.7rem; position:relative; z-index:2; }
-    .ai-chip-list li { background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.12); border-radius:8px; padding:.75rem 1rem; font-size:.85rem; color:rgba(255,255,255,.8); display:flex; align-items:center; gap:.6rem; }
+    /* ── learn ── */
+    .learn{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem;align-items:start;}
+    .lrn-list{background:var(--card);border:1px solid var(--hair);border-radius:16px;overflow:hidden;}
+    .lrn{display:grid;grid-template-columns:40px 1fr auto;gap:.9rem;align-items:center;padding:1rem 1.2rem;border-bottom:1px solid var(--hair);text-decoration:none;color:inherit;}
+    .lrn:last-child{border-bottom:0;}
+    .lrn:hover{background:var(--soft);}
+    .lrn h4{font-size:.93rem;margin:0;color:var(--ink);}
+    .lrn p{font-size:.8rem;margin:.15rem 0 0;color:var(--muted);line-height:1.45;}
+    .lrn .arr{color:var(--muted);font-size:1rem;}
+    .pearl-wrap{padding:0;}
+    .pearl-wrap .pearl-widget{margin:0;}
+    .pearl-wrap .kicker{display:block;margin-bottom:.6rem;}
 
-    @media(max-width:900px) {
-      .hero-inner{grid-template-columns:1fr;} .hero-visual{display:none;}
-      .spec-inner{grid-template-columns:1fr 1fr;}
-      .spec-item:nth-child(2){border-right:none;}
-      .spec-item:nth-child(3){border-top:1px solid var(--line); border-right:1px solid var(--line);}
-      .spec-item:nth-child(4){border-top:1px solid var(--line); border-right:none;}
-      .how-grid{grid-template-columns:1fr; gap:1.5rem;}
-      .ai-banner{grid-template-columns:1fr; padding:2rem;}
+    /* ── recent ── */
+    .recent{background:var(--card);border:1px solid var(--hair);border-radius:16px;overflow:hidden;}
+    .rc{display:grid;grid-template-columns:110px 1fr auto;gap:1rem;align-items:baseline;padding:.95rem 1.2rem;border-bottom:1px solid var(--hair);text-decoration:none;color:inherit;}
+    .rc:last-child{border-bottom:0;}
+    .rc:hover{background:var(--soft);}
+    .rc time{font-size:.78rem;color:var(--muted);font-variant-numeric:tabular-nums;}
+    .rc b{font-size:.93rem;color:var(--ink);font-weight:600;}
+    .rc span.d{display:block;font-size:.8rem;color:var(--muted);margin-top:.15rem;}
+    .rc .sp{font-size:.66rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);}
+
+    /* ── about strip ── */
+    .about2{display:grid;grid-template-columns:auto 1fr;gap:1.6rem;align-items:center;padding:2rem 0;border-top:1px solid var(--hair);border-bottom:1px solid var(--hair);}
+    .about2 img{width:84px;height:84px;border-radius:50%;object-fit:cover;border:1px solid var(--hair);}
+    .about2 h3{font-family:var(--font-disp);font-weight:500;font-size:1.25rem;margin:.3rem 0 .4rem;color:var(--ink);}
+    .about2 p{font-size:.9rem;color:var(--muted);line-height:1.7;margin:0;max-width:760px;}
+    .about2 p b{color:var(--ink);font-weight:600;}
+    .about2 .links{margin-top:.7rem;display:flex;gap:1.2rem;flex-wrap:wrap;}
+    .about2 .links a{font-size:.85rem;font-weight:600;color:var(--blue);text-decoration:none;}
+    .srcs{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.9rem;}
+    .srcs span{font-size:.74rem;color:var(--muted);border:1px solid var(--hair);border-radius:6px;padding:.18rem .5rem;}
+
+    /* ── account cta ── */
+    .acct{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;background:var(--card);border:1px solid var(--hair);border-radius:16px;padding:1.3rem 1.4rem;}
+    .acct p{margin:0;font-size:.92rem;color:var(--muted);line-height:1.6;max-width:640px;}
+    .acct p b{color:var(--ink);}
+    .acct .a-btns{display:flex;gap:.6rem;flex-wrap:wrap;}
+    .acct a{font-size:.86rem;font-weight:600;padding:.6rem 1rem;border-radius:10px;text-decoration:none;}
+    .acct .p1{background:var(--ink);color:var(--paper);}
+    .acct .p2{border:1px solid var(--hair);color:var(--ink);}
+    html.cc-auth .acct-out{display:none;}
+
+    /* ── footer ── */
+    .foot2{margin-top:4rem;padding:3rem 0 2rem;border-top:1px solid var(--hair);background:var(--card);}
+    .fcols{display:grid;grid-template-columns:1.4fr repeat(4,1fr);gap:2rem;}
+    .fcols h5{font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 .8rem;}
+    .fcols ul{list-style:none;margin:0;padding:0;}
+    .fcols li{margin:.4rem 0;}
+    .fcols li a{font-size:.88rem;color:var(--ink);text-decoration:none;opacity:.85;}
+    .fcols li a:hover{color:var(--blue);opacity:1;}
+    .fbrand{font-family:var(--font-disp);font-size:1.3rem;color:var(--ink);}
+    .fbrand span{color:var(--blue);}
+    .fcols .ftag{font-size:.85rem;color:var(--muted);line-height:1.6;margin:.6rem 0 0;}
+    .fbottom{margin-top:2.4rem;padding-top:1.2rem;border-top:1px solid var(--hair);font-size:.78rem;color:var(--muted);line-height:1.6;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;}
+
+    @media (max-width:960px){ .doors{grid-template-columns:1fr;} .tools{grid-template-columns:repeat(3,1fr);} .learn{grid-template-columns:1fr;} .fcols{grid-template-columns:1fr 1fr;} .fcols>div:first-child{grid-column:1/-1;} }
+    @media (max-width:600px){
+      .hero2{padding:2.6rem 0 2rem;}
+      .sbox kbd{display:none;}
+      .sbox button{padding:.65rem .8rem;}
+      .tools{grid-template-columns:1fr 1fr;}
+      .rc{grid-template-columns:1fr;gap:.2rem;} .rc .sp{display:none;}
+      .about2{grid-template-columns:1fr;text-align:left;}
+      .door .count{position:static;margin-bottom:.3rem;}
+      section.blk{padding-top:2.6rem;}
+      .cont2 .bar{flex-basis:100%;}
+      .cont2 .go{margin-left:0;}
     }
   </style>
   <script src="app-native.js" defer></script>
 </head>
 <body>
-
 <nav class="nav">
   <a href="index.html" class="nav-brand"><span class="nav-mark">🫀</span><span class="nav-name">Crit<span>Care</span>.in</span></a>
   <ul class="nav-menu" id="menu">
     <li><a href="index.html" class="active">Home</a></li>
-    <li><a href="about.html">About</a></li>
     <li><a href="topics.html">Topics</a></li>
     <li><a href="mcqs.html">MCQs</a></li>
     <li><a href="quick-revision.html">Quick Revision</a></li>
     <li><a href="anaesthesia.html">Anaesthesia</a></li>
     <li><a href="guidelines.html">Guidelines</a></li>
     <li><a href="scores.html">Scores</a></li><li><a href="drug-reference.html">Drugs</a></li><li><a href="ai-tool.html">AI Tool</a></li>
+    <li><a href="about.html">About</a></li>
     <li><a href="dnb.html">DNB Papers</a></li><li><a href="login.html" class="nav-cta">Login</a></li>
   </ul>
   <button class="dm-toggle" id="dmToggle" onclick="toggleDarkMode()" title="Toggle dark mode"><span class="dm-icon">🌙</span><span class="dm-label">Dark Mode</span></button>
   <button class="nav-toggle" onclick="document.getElementById('menu').classList.toggle('open')">☰</button>
 </nav>
 
-<header class="hero">
-  <div class="hero-inner">
-    <div>
-      <div class="hero-eyebrow">✦ Integrated Medicine · India's Critical Care Reference</div>
-      <h1 class="hero-headline">Every guideline.<br>Every drug dose.<br><em>One place.</em></h1>
-      <p class="hero-sub">CritCare.in is <strong style="color:#fff">Integrated Medicine</strong> — Critical Care Medicine, Emergency Medicine and Anaesthesiology, cross-referenced into one knowledge base. Built by <strong style="color:#fff">Dr. Anmol Srivastava</strong> (Anaesthesia, Emergency Medicine, and Critical Care Medicine — SGPGIMS Lucknow) — evidence-based and guideline-referenced.</p>
-      <div class="hero-btns">
-        <a href="topics.html" class="btn btn-white">Browse All Topics →</a>
-        <a href="ai-tool.html" class="btn btn-ghost">Try CritCare AI</a>
-      </div>
-    </div>
-    <div class="hero-visual">
-      <div class="hero-stat-cards">
-        <div class="hero-stat-card"><div class="stat-num">72</div><div class="stat-lbl">Clinical Topics</div></div>
-        <div class="hero-stat-card"><div class="stat-num">2026</div><div class="stat-lbl">Guidelines Updated</div></div>
-        <div class="hero-stat-card"><div class="stat-num">3</div><div class="stat-lbl">Specialties Served</div></div>
-        <div class="hero-stat-card"><div class="stat-num">AI</div><div class="stat-lbl">Decision Support</div></div>
-      </div>
-      <div class="hero-badge">
-        <span class="badge-icon">📚</span>
-        <p>Content from <strong>Oh's Manual · Washington's Manual · Marino's ICU Book</strong> + SSC 2026, GINA 2026, GOLD 2026, KDIGO 2026, BTF 2023, ACC/AHA 2025</p>
-      </div>
+<!-- ═══ HERO: search first ═══ -->
+<header class="hero2">
+  <div class="hw">
+    <div class="kicker">Critical care · Emergency medicine · Anaesthesia</div>
+    <h1>The bedside reference for <em>critical care</em>, made clear.</h1>
+    <p class="lede">Structured, guideline-referenced topics with the doses, algorithms and exam pearls you need. Written for Indian ICUs, emergency departments and theatres.</p>
+    <form class="sbox" action="search.html" method="get" role="search">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input name="q" type="search" placeholder="Search a condition, drug or score: septic shock, ARDS, hyponatraemia…" aria-label="Search CritCare" autocomplete="off"/>
+      <kbd>/</kbd>
+      <button type="submit">Search</button>
+    </form>
+    <div class="quick">
+      <span>Often looked up:</span>
+      <a href="topic-sepsis.html">Septic shock</a>
+      <a href="topic-mechanical-ventilation.html">Ventilator settings</a>
+      <a href="topic-ards.html">ARDS</a>
+      <a href="topic-electrolytes.html">Hyponatraemia</a>
+      <a href="topic-vasopressors-guide.html">Noradrenaline dilution</a>
+      <a href="topic-endocrine.html">DKA</a>
+      <a href="topic-snakebite.html">Snakebite</a>
+      <a href="topic-status-epilepticus.html">Status epilepticus</a>
     </div>
   </div>
 </header>
 
-<div class="specialties">
-  <div class="spec-inner" style="flex-direction:column;align-items:center;gap:.2rem;padding-bottom:.4rem;">
-    <div style="font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);">✦ Integrated Medicine</div>
-    <div style="font-size:.84rem;color:var(--slate);text-align:center;">The specialties that meet at the bedside — unified, not siloed.</div>
-  </div>
-  <div class="spec-inner">
-    <a class="spec-item" href="topics.html" style="text-decoration:none;color:inherit;"><span class="spec-icon">🚨</span><div><div class="spec-name">Emergency Medicine <span style="font-weight:800;color:var(--accent);">· 49 topics</span></div><div class="spec-desc">Resuscitation · Shock · Trauma · Toxicology</div></div></a>
-    <a class="spec-item" href="ccm.html" style="text-decoration:none;color:inherit;"><span class="spec-icon">🫀</span><div><div class="spec-name">Critical Care Medicine <span style="font-weight:800;color:var(--accent);">· 71 topics</span></div><div class="spec-desc">Start here: 4-stage reading pathway · 17 modules · full index</div></div></a>
-    <a class="spec-item" href="anaesthesia.html" style="text-decoration:none;color:inherit;"><span class="spec-icon">💉</span><div><div class="spec-name">Anaesthesiology <span style="font-weight:800;color:var(--accent);">· 6 topics</span></div><div class="spec-desc">Airway · GA · Regional · Monitoring · DNB Prep</div></div></a>
-  </div>
-  <div class="spec-inner" style="padding-top:.2rem;">
-    <a class="spec-item" href="guidelines.html" style="text-decoration:none;color:inherit;grid-column:1/-1;justify-content:center;"><span class="spec-icon">📋</span><div><div class="spec-name">Guidelines Library <span style="font-weight:800;color:var(--accent);">· International + Indian</span></div><div class="spec-desc">Massive transfusion &amp; more — cross-listed across Anaesthesia, Emergency &amp; Critical Care</div></div></a>
-  </div>
-</div>
+<main class="hw">
 
-<section class="section">
-  <div class="sec-head">
-    <span class="eyebrow">What CritCare.in Offers</span>
-    <h2 class="display">Everything a clinician needs, nothing they don't</h2>
-    <p>Designed for the Indian ICU and ED — practical, precise, and referenced to the latest international guidelines with Indian context where it matters.</p>
-  </div>
-  <div class="feature-grid">
-    <a href="topics.html" class="feature-card">
-      <div class="feature-card-ic fc-blue">📖</div>
-      <h3>Guideline-Referenced Topics</h3>
-      <p>72 clinical topics from SSC 2026, GINA 2026, GOLD 2026, KDIGO 2026, BTF 2023, ACC/AHA 2025 — with what changed, drug doses, and exam pearls.</p>
-      <span class="fc-link">Browse Topics →</span>
+  <!-- ═══ SPECIALTY DOORS ═══ -->
+  <div class="doors">
+    <div class="door d-ccm">
+      <span class="count"><b>71</b>topics</span>
+      <span class="tag">Critical Care Medicine</span>
+      <h3><a href="ccm.html" style="color:inherit;text-decoration:none;">Learn the ICU, in order</a></h3>
+      <p>Start with the Essential 15, then work through 17 modules, from shock and ventilation to neurocritical care. Each chapter is mapped to Oh's Manual and Irwin &amp; Rippe.</p>
+      <span class="acts"><a class="btn1" href="ccm.html">Start here →</a><a class="btn2" href="topics.html?spec=ccm">Browse all topics</a></span>
+    </div>
+    <a class="door d-em" href="topics.html?spec=em">
+      <span class="count"><b>52</b>topics</span>
+      <span class="tag">Emergency Medicine</span>
+      <h3>The first hour</h3>
+      <p>Resuscitation, trauma, toxicology, envenomation and the undifferentiated patient, with Indian context.</p>
+      <span class="acts"><span class="btn1">Browse →</span></span>
     </a>
-    <a href="mcqs.html" class="feature-card">
-      <div class="feature-card-ic fc-purple">🧠</div>
-      <h3>MCQ Bank — NEET-SS</h3>
-      <p>Practice questions with easy, moderate and severe difficulty, both direct and extensive case-based formats — each with a detailed explanation and a clickable clinical pearl. Oriented to NEET-SS, DrNB &amp; PDCC.</p>
-      <span class="fc-link">Start Practising →</span>
-    </a>
-    <a href="quick-revision.html" class="feature-card">
-      <div class="feature-card-ic fc-teal">⚡</div>
-      <h3>Quick Revision — The Gist</h3>
-      <p>The one-screen, last-minute distillation of a topic — high-yield bullets you can read in two minutes, with clickable clinical pearls for the key tables and facts.</p>
-      <span class="fc-link">Revise Fast →</span>
-    </a>
-    <a href="topic-vasopressors-guide.html" class="feature-card">
-      <div class="feature-card-ic fc-orange">💊</div>
-      <h3>Drug Dilution Guide</h3>
-      <p>Ampoule compositions, dilution protocols, dose tables for 50–80 kg patients, IBW calculations, and infusion rate formulas for every vasopressor.</p>
-      <span class="fc-link">View Drug Guide →</span>
-    </a>
-    <a href="ai-tool.html" class="feature-card">
-      <div class="feature-card-ic fc-teal">🤖</div>
-      <h3>CritCare AI Assistant</h3>
-      <p>Enter a patient's clinical picture — get a structured, evidence-based ICU management plan covering antibiotics, vasopressors, ventilation, and monitoring.</p>
-      <span class="fc-link">Try AI Tool →</span>
-    </a>
-    <a href="topic-mechanical-ventilation.html" class="feature-card">
-      <div class="feature-card-ic fc-green">⚙️</div>
-      <h3>Ventilator Reference</h3>
-      <p>All modes explained, initial settings, IBW and tidal volume calculations, PEEP tables, troubleshooting, weaning protocol, and extubation criteria.</p>
-      <span class="fc-link">View Vent Guide →</span>
-    </a>
-    <a href="topic-sepsis.html" class="feature-card">
-      <div class="feature-card-ic fc-red">🦠</div>
-      <h3>Sepsis & Shock — SSC 2026</h3>
-      <p>Everything that changed in SSC 2026 — new MAP targets, extended infusion antibiotics, crystalloids over albumin. Hour-1 bundle with Indian antibiotic patterns.</p>
-      <span class="fc-link">Read Sepsis →</span>
-    </a>
-    <a href="topics.html" class="feature-card">
-      <div class="feature-card-ic fc-purple">🏥</div>
-      <h3>Exam Pearls — DrNB/PDCC</h3>
-      <p>Every topic ends with high-yield exam questions and model answers for DrNB Anaesthesia, PDCC Critical Care, and IFCCM/EDIC examinations.</p>
-      <span class="fc-link">Browse All Topics →</span>
+    <a class="door d-an" href="anaesthesia.html">
+      <span class="count"><b>25</b>topics</span>
+      <span class="tag">Anaesthesiology</span>
+      <h3>Theatre &amp; airway</h3>
+      <p>Airway, induction agents, regional anaesthesia, and case-based topics for DrNB and EDAIC.</p>
+      <span class="acts"><span class="btn1">Browse →</span></span>
     </a>
   </div>
-</section>
 
-<!-- FREE TOPICS + CRITCARE PRO -->
-<section class="section alt">
-  <div class="sec-head">
-    <span class="eyebrow">Start Reading — Free</span>
-    <h2 class="display">Free to read, no login needed</h2>
-    <p>A taster of CritCare.in. Create a free account to unlock all 72 topics, the ABG Analyser, the Drug Reference and every score calculator — free.</p>
+  <div class="cont2" id="cont2">
+    <span class="lbl">Continue reading</span>
+    <a class="t" id="contT" href="#"></a>
+    <span class="bar"><i id="contBar"></i></span>
+    <a class="go" id="contGo" href="#">Resume →</a>
   </div>
-  <div class="free-chips">
-    <a href="topic-sepsis.html">🦠 Sepsis &amp; Septic Shock</a>
-    <a href="topic-ards.html">🫁 ARDS</a>
-    <a href="topic-shock.html">🩸 Shock — 4 Types</a>
-    <a href="topic-anaphylaxis.html">🚑 Anaphylaxis</a>
-    <a href="topic-stroke.html">🧠 Acute Stroke</a>
-    <a href="topic-acid-base.html">⚗️ Acid–Base</a>
-  </div>
-  <div class="pro-cta">
-    <div>
-      <h3>✦ CritCare Pro — the AI edge</h3>
-      <p>The whole clinical library — all 72 topics, ABG Analyser, Drug Reference &amp; scores — stays <strong>free with a login</strong>. Pro adds the <strong>CritCare AI</strong> decision-support tool, offline access &amp; priority updates. <strong>₹3,000/year</strong> — <strong>free right now</strong> during launch.</p>
-    </div>
-    <div class="pro-cta-btns">
-      <a class="btn btn-blue" href="login.html?next=topics.html">Create free account</a>
-      <a class="btn btn-ghost-dark" href="pro.html">See CritCare Pro →</a>
-    </div>
-  </div>
-</section>
 
-<section class="section">
-  <div class="sec-head">
-    <span class="eyebrow">Test Yourself</span>
-    <h2 class="display">Clinical Pearl of the Day</h2>
-    <p>A new evidence-based MCQ every day — tap an answer to see the explanation.</p>
-  </div>
-  <div id="pearlOfDay" class="pearl-widget"></div>
-</section>
+  <!-- ═══ BROWSE BY SYSTEM ═══ -->
+  <section class="blk" id="systems">
+    <div class="h-sec">
+      <div><div class="kicker">Index</div><h2>Browse by system</h2>
+      <p>Every topic, grouped the way you think at the bedside.</p></div>
+      <a class="more" href="topics.html">All topics →</a>
+    </div>
+    <div class="sys">
+      <div class="sy"><div class="top"><h3><a href="topics.html#shock">Shock &amp; haemodynamics</a></h3><span class="n">7</span></div><ul>
+        <li><a href="topic-shock.html">Shock: classification &amp; approach</a></li><li><a href="topic-sepsis.html">Sepsis &amp; septic shock</a></li><li><a href="topic-vasopressors.html">Vasopressors &amp; inotropes</a></li></ul><a class="all" href="topics.html#shock">All 7 →</a></div>
+      <div class="sy"><div class="top"><h3><a href="topics.html#respiratory">Respiratory</a></h3><span class="n">11</span></div><ul>
+        <li><a href="topic-mechanical-ventilation.html">Mechanical ventilation</a></li><li><a href="topic-ards.html">ARDS</a></li><li><a href="topic-niv-hfnc.html">NIV &amp; HFNC</a></li></ul><a class="all" href="topics.html#respiratory">All 11 →</a></div>
+      <div class="sy"><div class="top"><h3><a href="topics.html#cardiac">Cardiac</a></h3><span class="n">13</span></div><ul>
+        <li><a href="topic-acls-bls.html">ACLS &amp; BLS (AHA 2025)</a></li><li><a href="topic-acs.html">Acute coronary syndromes</a></li><li><a href="topic-arrhythmias.html">Arrhythmias in the ICU</a></li></ul><a class="all" href="topics.html#cardiac">All 13 →</a></div>
+      <div class="sy"><div class="top"><h3><a href="topics.html#renal">Renal, acid–base &amp; electrolytes</a></h3><span class="n">4</span></div><ul>
+        <li><a href="topic-aki.html">AKI &amp; renal replacement</a></li><li><a href="topic-acid-base.html">Acid–base: 6 steps</a></li><li><a href="topic-electrolytes.html">Electrolyte emergencies</a></li></ul><a class="all" href="topics.html#renal">All 4 →</a></div>
+      <div class="sy"><div class="top"><h3><a href="topics.html#neuro">Neurology</a></h3><span class="n">8</span></div><ul>
+        <li><a href="topic-status-epilepticus.html">Status epilepticus</a></li><li><a href="topic-stroke.html">Acute ischaemic stroke</a></li><li><a href="topic-tbi.html">Head injury &amp; TBI</a></li></ul><a class="all" href="topics.html#neuro">All 8 →</a></div>
+      <div class="sy"><div class="top"><h3><a href="topics.html#emergency">Emergency &amp; trauma</a></h3><span class="n">11</span></div><ul>
+        <li><a href="topic-trauma.html">Trauma: primary survey</a></li><li><a href="topic-poisoning.html">Acute poisoning</a></li><li><a href="topic-snakebite.html">Snakebite</a></li></ul><a class="all" href="topics.html#emergency">All 11 →</a></div>
+      <div class="sy"><div class="top"><h3><a href="topics.html#infections">Infections</a></h3><span class="n">6</span></div><ul>
+        <li><a href="topic-febrile-illness.html">Tropical fevers</a></li><li><a href="topic-pneumonia-vap.html">Pneumonia, HAP &amp; VAP</a></li><li><a href="topic-cns-infections.html">Meningitis &amp; encephalitis</a></li></ul><a class="all" href="topics.html#infections">All 6 →</a></div>
+      <div class="sy"><div class="top"><h3><a href="topics.html#haem">Haematology &amp; coagulation</a></h3><span class="n">5</span></div><ul>
+        <li><a href="topic-transfusion.html">Transfusion &amp; coagulopathy</a></li><li><a href="topic-dic-tma.html">DIC &amp; TTP/HUS</a></li><li><a href="topic-thrombocytopenia.html">Thrombocytopenia &amp; HIT</a></li></ul><a class="all" href="topics.html#haem">All 5 →</a></div>
+      <div class="sy"><div class="top"><h3><a href="topics.html#supportive">Supportive care</a></h3><span class="n">9</span></div><ul>
+        <li><a href="topic-clinical-assessment.html">Clinical assessment</a></li><li><a href="topic-sedation.html">Sedation &amp; analgesia</a></li><li><a href="topic-nutrition.html">Nutrition</a></li></ul><a class="all" href="topics.html#supportive">All 9 →</a></div>
+      <div class="sy"><div class="top"><h3><a href="topics.html#gi">GI &amp; hepatic</a></h3><span class="n">5</span></div><ul>
+        <li><a href="topic-gi.html">GI bleeding</a></li><li><a href="topic-pancreatitis.html">Severe acute pancreatitis</a></li><li><a href="topic-alf.html">Acute liver failure</a></li></ul><a class="all" href="topics.html#gi">All 5 →</a></div>
+      <div class="sy"><div class="top"><h3><a href="topics.html#endocrine">Endocrine</a></h3><span class="n">3</span></div><ul>
+        <li><a href="topic-endocrine.html">DKA &amp; HHS</a></li><li><a href="topic-thyroid-emergencies.html">Thyroid emergencies</a></li><li><a href="topic-adrenal-crisis.html">Adrenal crisis &amp; CIRCI</a></li></ul><a class="all" href="topics.html#endocrine">All 3 →</a></div>
+      <div class="sy"><div class="top"><h3><a href="guidelines.html">Guidelines library</a></h3><span class="n">Intl + Indian</span></div><ul>
+        <li><a href="guideline-massive-transfusion.html">Massive transfusion protocol</a></li><li><a href="guidelines.html">All guideline summaries</a></li><li><a href="ccm.html#books">Which book to read, when</a></li></ul><a class="all" href="guidelines.html">Open →</a></div>
+    </div>
+  </section>
 
-<div class="guidelines-strip">
-  <div class="gl-inner">
-    <h2>Guidelines We Cover</h2>
-    <p>Every recommendation is referenced to the source guideline with the year clearly marked.</p>
-    <div class="gl-badges">
-      <span class="gl-badge">SSC 2026 (Surviving Sepsis)</span>
-      <span class="gl-badge">GINA 2026 (Asthma)</span>
-      <span class="gl-badge">GOLD 2026 (COPD)</span>
-      <span class="gl-badge">KDIGO 2026 (AKI)</span>
-      <span class="gl-badge">BTF 2023 (TBI)</span>
-      <span class="gl-badge">ACC/AHA/ACEP 2025 (ACS)</span>
-      <span class="gl-badge">PADIS 2018 (Sedation/Delirium)</span>
-      <span class="gl-badge">ARDSNet 2000 + 2023 Global ARDS</span>
-      <span class="gl-badge">ISCCM 2020 (Indian Guidelines)</span>
-      <span class="gl-badge">AHA/ASA 2022–2023 (Stroke/ICH)</span>
-      <span class="gl-badge">Oh's Intensive Care Manual</span>
-      <span class="gl-badge">Washington's Manual of Critical Care</span>
-      <span class="gl-badge">Marino's ICU Book 4th Ed</span>
+  <!-- ═══ TOOLS ═══ -->
+  <section class="blk" id="tools">
+    <div class="h-sec"><div><div class="kicker">At the bedside</div><h2>Calculators &amp; tools</h2></div></div>
+    <div class="tools">
+      <a class="tool" href="abg-calculator.html"><div class="mono">pH</div><h4>ABG Analyser</h4><p>Step-by-step interpretation, with photo upload.</p></a>
+      <a class="tool" href="scores.html"><div class="mono">Σ</div><h4>Score calculators</h4><p>APACHE II, SOFA, qSOFA, eGFR, electrolytes and more.</p></a>
+      <a class="tool" href="drug-reference.html"><div class="mono">mg</div><h4>Drug reference</h4><p>ICU doses, renal adjustment and infusion maths.</p></a>
+      <a class="tool" href="topic-vasopressors-guide.html"><div class="mono">µg</div><h4>Vasopressor dilutions</h4><p>Ampoules, dilutions and mL/h tables by weight.</p></a>
+      <a class="tool" href="ai-tool.html"><span class="pro">PRO</span><div class="mono">AI</div><h4>CritCare AI</h4><p>A structured management plan from a clinical picture.</p></a>
     </div>
-  </div>
-</div>
+  </section>
 
-<section class="section alt">
-  <div class="sec-head">
-    <span class="eyebrow">How to Use This Site</span>
-    <h2 class="display">Built for the bedside, not the bookshelf</h2>
-    <p>Whether you're managing a patient at 3am or preparing for your DrNB/PDCC exam, CritCare.in is structured for rapid, reliable clinical answers.</p>
-  </div>
-  <div class="how-grid">
-    <div class="how-step">
-      <div class="how-num">1</div>
-      <h3>Find Your Clinical Problem</h3>
-      <p>Browse by clinical problem or specialty — Sepsis, ARDS, ACS, TBI, COPD, AKI — each with 15 structured sections from pathophysiology to exam pearls.</p>
+  <!-- ═══ LEARN ═══ -->
+  <section class="blk" id="learn">
+    <div class="h-sec"><div><div class="kicker">Learn &amp; revise</div><h2>For exams and for practice</h2>
+      <p>DrNB, DNB, IDCCM, EDIC and NEET-SS: practise, revise, and see how past papers were answered.</p></div></div>
+    <div class="learn">
+      <div class="lrn-list">
+        <a class="lrn" href="ccm.html"><div class="mono">1</div><div><h4>CCM reading pathway</h4><p>Where to start, what next: 4 stages, 17 modules, progress tracked</p></div><span class="arr">→</span></a>
+        <a class="lrn" href="mcqs.html"><div class="mono">Q</div><div><h4>MCQ bank</h4><p>Direct and case-based questions, with explanations</p></div><span class="arr">→</span></a>
+        <a class="lrn" href="quick-revision.html"><div class="mono">⚡</div><div><h4>Quick revision</h4><p>Each topic distilled to one screen</p></div><span class="arr">→</span></a>
+        <a class="lrn" href="flashcards.html"><div class="mono">⇄</div><div><h4>Flashcards</h4><p>Flip-card decks for rapid recall</p></div><span class="arr">→</span></a>
+        <a class="lrn" href="dnb.html"><div class="mono">DNB</div><div><h4>Solved DNB papers</h4><p>2025–2026 papers answered, with clinical pearls</p></div><span class="arr">→</span></a>
+      </div>
+      <div class="pearl-wrap"><span class="kicker">Pearl of the day</span><div id="pearlOfDay" class="pearl-widget"></div></div>
     </div>
-    <div class="how-step">
-      <div class="how-num">2</div>
-      <h3>Get Guideline-Backed Answers</h3>
-      <p>Every recommendation cites its source guideline and year. New vs changed 2026 recommendations are clearly tagged so you always know what's current.</p>
-    </div>
-    <div class="how-step">
-      <div class="how-num">3</div>
-      <h3>Use CritCare AI for Complex Cases</h3>
-      <p>Describe your patient — get a structured management plan covering drugs, doses, monitoring targets, and escalation criteria. Free to use, built for Indian settings.</p>
-    </div>
-  </div>
-</section>
+  </section>
 
-<section class="section">
-  <div class="ai-banner">
-    <div>
-      <span class="eyebrow">Clinical Decision Support</span>
-      <h2>CritCare AI — Your ICU Co-pilot</h2>
-      <p>Enter a patient's clinical picture and receive a structured, evidence-based management plan in seconds — drug dosing, antibiotics, ventilation, and fluid strategy, tuned for resource-limited Indian hospital settings.</p>
-      <a href="ai-tool.html" class="btn btn-blue">Try CritCare AI →</a>
+  <!-- ═══ RECENT ═══ -->
+  <section class="blk" id="recent">
+    <div class="h-sec"><div><div class="kicker">What's new</div><h2>Recently added</h2></div><a class="more" href="topics.html">Browse the library →</a></div>
+    <div class="recent">
+      <a class="rc" href="ccm.html"><time datetime="2026-12-07">7 Dec 2026</time><span><b>CCM reading pathway &amp; index</b><span class="d">Where to start in critical care: the Essential 15 and a 17-module index</span></span><span class="sp">Guide</span></a>
+      <a class="rc" href="topic-clinical-assessment.html"><time datetime="2026-12-07">7 Dec 2026</time><span><b>Clinical assessment of the critically ill</b><span class="d">ICU examination, GCS vs FOUR, PPV and passive leg raise, FAST HUGS BID</span></span><span class="sp">CCM</span></a>
+      <a class="rc" href="topic-severity-scoring.html"><time datetime="2026-12-07">7 Dec 2026</time><span><b>Severity scoring &amp; outcome prediction</b><span class="d">APACHE, SAPS, SOFA; discrimination vs calibration; SMR and funnel plots</span></span><span class="sp">CCM</span></a>
+      <a class="rc" href="dnb.html"><time datetime="2026-08-01">1 Aug 2026</time><span><b>DNB Anaesthesiology June 2025, Papers I–IV</b><span class="d">Fully solved, with clinical pearls</span></span><span class="sp">Exams</span></a>
+      <a class="rc" href="anaesthesia.html"><time datetime="2026-07-29">29 Jul 2026</time><span><b>Six new anaesthesia case topics</b><span class="d">Burns, MRI, robotic surgery, gastroschisis, AV fistula, COPD</span></span><span class="sp">Anaes</span></a>
+      <a class="rc" href="topic-weaning.html"><time datetime="2026-07-20">20 Jul 2026</time><span><b>Ventilator weaning &amp; extubation</b><span class="d">SBT, RSBI, cuff leak and post-extubation support</span></span><span class="sp">CCM</span></a>
     </div>
-    <ul class="ai-chip-list">
-      <li>🦠 Septic shock — vasopressor algorithm + antibiotic choice</li>
-      <li>🫁 ARDS — ventilator settings + proning decision</li>
-      <li>🫘 AKI — CRRT initiation + drug dose adjustment</li>
-      <li>❤️ Cardiogenic shock — inotrope + MCS guidance</li>
-      <li>💊 Drug dosing adjusted for renal/hepatic failure</li>
-    </ul>
-  </div>
-</section>
+  </section>
 
-<footer class="footer">
-  <div class="footer-inner">
-    <span class="footer-brand">Crit<span>Care</span>.in</span>
-    <ul class="footer-links">
-      <li><a href="about.html">About</a></li>
-      <li><a href="topics.html">Topics</a></li>
-      <li><a href="scores.html">Scores</a></li><li><a href="abg-calculator.html">ABG</a></li><li><a href="ai-tool.html">AI Tool</a></li>
-      <li><a href="login.html">Login</a></li>
-    </ul>
-    <p>© 2026 Dr. Anmol Srivastava · SGPGIMS Lucknow · For educational purposes only</p>
+  <!-- ═══ ACCOUNT (logged-out only) ═══ -->
+  <section class="blk acct-out">
+    <div class="acct">
+      <p><b>Six topics are free to read without an account.</b> A free account unlocks the whole library, the ABG Analyser, Drug Reference and every calculator, and saves your reading progress across devices.</p>
+      <div class="a-btns"><a class="p1" href="login.html?next=index.html">Create free account</a><a class="p2" href="pro.html">About CritCare Pro</a></div>
+    </div>
+  </section>
+
+  <!-- ═══ WHO & HOW (quiet) ═══ -->
+  <section class="blk" id="about">
+    <div class="about2">
+      <img src="anmol.jpg" alt="Dr. Anmol Srivastava" loading="lazy" width="84" height="84"/>
+      <div>
+        <div class="kicker">Who writes CritCare</div>
+        <h3>Written by clinicians, referenced to the source</h3>
+        <p>Compiled by <b>Dr. Anmol Srivastava</b> (Anaesthesia, Emergency Medicine &amp; Critical Care Medicine, SGPGIMS Lucknow) and reviewed by <b>Dr. Tanya Chawla</b> (Anaesthesia &amp; Critical Care). Each topic is built from the standard textbooks, checked against the latest guidelines, dated, and reviewed every six months.</p>
+        <div class="srcs"><span>Oh's Intensive Care Manual</span><span>Marino's ICU Book</span><span>Irwin &amp; Rippe</span><span>Washington Manual</span><span>SSC 2026</span><span>KDIGO 2026</span><span>GINA · GOLD 2026</span><span>ACC/AHA 2025</span><span>ISCCM</span></div>
+        <div class="links"><a href="about.html">About the author →</a><a href="guidelines.html">Guidelines we follow →</a></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot2">
+  <div class="hw">
+    <div class="fcols">
+      <div><div class="fbrand">Crit<span>Care</span>.in</div><p class="ftag">A clinical reference for critical care, emergency medicine and anaesthesia, written for Indian practice.</p></div>
+      <div><h5>Specialties</h5><ul><li><a href="ccm.html">Critical Care</a></li><li><a href="topics.html?spec=em">Emergency Medicine</a></li><li><a href="anaesthesia.html">Anaesthesiology</a></li><li><a href="guidelines.html">Guidelines</a></li></ul></div>
+      <div><h5>Tools</h5><ul><li><a href="abg-calculator.html">ABG Analyser</a></li><li><a href="scores.html">Scores</a></li><li><a href="drug-reference.html">Drug reference</a></li><li><a href="ai-tool.html">CritCare AI</a></li></ul></div>
+      <div><h5>Learn</h5><ul><li><a href="mcqs.html">MCQs</a></li><li><a href="quick-revision.html">Quick revision</a></li><li><a href="flashcards.html">Flashcards</a></li><li><a href="dnb.html">DNB papers</a></li></ul></div>
+      <div><h5>CritCare</h5><ul><li><a href="about.html">About</a></li><li><a href="pro.html">Pro</a></li><li><a href="login.html">Log in</a></li><li><a href="search.html">Search</a></li></ul></div>
+    </div>
+    <div class="fbottom"><span>© 2026 Dr. Anmol Srivastava · SGPGIMS Lucknow</span><span>For education only. Not a substitute for clinical judgement or local protocols.</span></div>
   </div>
 </footer>
-  <nav class="mobile-nav-bar">
-    <a href="index.html"><span class="mn-icon">🏠</span>Home</a>
-    <a href="topics.html"><span class="mn-icon">📚</span>Topics</a>
-    <a href="abg-calculator.html"><span class="mn-icon">🩺</span>ABG</a>
-    <a href="scores.html"><span class="mn-icon">📊</span>Scores</a>
-    <a href="ai-tool.html"><span class="mn-icon">🤖</span>AI Tool</a>
-  </nav>
-  <script src="/pwa.js"></script>
-  <script src="pearls.js"></script>
-  <script>document.addEventListener('DOMContentLoaded', function(){ if(window.renderPearl) renderPearl('pearlOfDay'); });</script>
+<nav class="mobile-nav-bar">
+  <a href="index.html"><span class="mn-icon">🏠</span>Home</a>
+  <a href="ccm.html"><span class="mn-icon">🧭</span>Start</a>
+  <a href="topics.html"><span class="mn-icon">📚</span>Topics</a>
+  <a href="scores.html"><span class="mn-icon">📊</span>Scores</a>
+  <a href="search.html"><span class="mn-icon">🔍</span>Search</a>
+</nav>
+<script src="/pwa.js"></script>
+<script src="pearls.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function(){ if(window.renderPearl) renderPearl('pearlOfDay'); });
+// Continue reading: most recent unfinished article from cc-progress
+(function(){
+  try{
+    var p=JSON.parse(localStorage.getItem('cc-progress')||'{}')||{}, best=null;
+    Object.keys(p).forEach(function(f){var v=p[f]; if(v&&!v.done&&v.pct>0&&(!best||(v.ts||0)>(best.v.ts||0)))best={f:f,v:v};});
+    if(!best)return;
+    var t=(best.v.title||best.f).replace(/\s*[—|-]\s*CritCare\.in\s*$/,'');
+    var a=document.getElementById('contT'); a.textContent=t; a.href=best.f;
+    document.getElementById('contGo').href=best.f;
+    document.getElementById('contBar').style.width=Math.min(100,best.v.pct)+'%';
+    document.getElementById('cont2').classList.add('on');
+  }catch(e){}
+})();
+</script>
 </body>
 </html>

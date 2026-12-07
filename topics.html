@@ -910,6 +910,16 @@ function showCat(id, tab) {
   tab.classList.add('active');
 }
 
+// Deep links from the homepage: topics.html?spec=em  and  topics.html#respiratory
+document.addEventListener('DOMContentLoaded', function () {
+  try {
+    var sp = new URLSearchParams(location.search).get('spec');
+    if (sp && document.getElementById('spec-' + sp)) setSpec(sp, document.getElementById('spec-' + sp));
+    var cat = (location.hash || '').slice(1);
+    var tab = cat && document.querySelector('.cat-tab[data-cat="' + cat + '"]');
+    if (tab) { showCat(cat, tab); tab.scrollIntoView({ block: 'nearest', inline: 'center' }); var bar = document.querySelector('.category-tabs'); if (bar) window.scrollTo(0, bar.getBoundingClientRect().top + window.scrollY - 70); }
+  } catch (e) {}
+});
 function setSpec(spec, btn) {
   currentSpec = spec;
   document.querySelectorAll('.spec-pill').forEach(p => p.classList.remove('active'));
