@@ -50,6 +50,31 @@
     .cross-list li::before{content:"✕";position:absolute;left:0;color:#dc2626;font-weight:800;}
     .tick-list strong,.cross-list strong{color:var(--ink);}
     h3.difftitle{margin-top:1.6rem;}
+    .fig{margin:1.4rem 0;padding:1.1rem 1.1rem .9rem;border:1px solid var(--line);border-radius:14px;background:var(--bg-alt);}
+    .fig svg{width:100%;height:auto;display:block;overflow:visible;}
+    .fig svg text{fill:var(--slate);font-family:var(--font-body),system-ui,sans-serif;font-size:11px;}
+    .fig svg text.t{fill:var(--ink);font-weight:700;font-size:12px;}
+    .fig svg .g{stroke:var(--line);stroke-width:1;}
+    .fig svg .ax{stroke:var(--slate);stroke-width:1.2;opacity:.7;}
+    .fig figcaption{font-size:.8rem;color:var(--slate);margin-top:.7rem;line-height:1.55;border-top:1px dashed var(--line);padding-top:.6rem;}
+    .fig figcaption b{color:var(--ink);}
+    .figno{display:inline-block;font-size:.66rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:var(--blue);border-radius:6px;padding:.12rem .45rem;margin-right:.45rem;}
+    .booktag{display:inline-block;font-size:.66rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--blue);border:1px solid var(--blue);border-radius:6px;padding:.08rem .4rem;margin-right:.4rem;vertical-align:middle;}
+    .score-chart th,.score-chart td{text-align:center;}
+    .score-chart th:first-child,.score-chart td:first-child{text-align:left;}
+    .score-chart td{font-variant-numeric:tabular-nums;}
+    .p4{background:rgba(185,28,28,.24)!important;}.p3{background:rgba(220,38,38,.15)!important;}.p2{background:rgba(234,88,12,.14)!important;}.p1{background:rgba(234,179,8,.17)!important;}.p0{background:rgba(22,163,74,.09)!important;}
+    .yes{color:#15803d;font-weight:700;}.no{color:var(--slate);opacity:.75;}
+    .grp td{background:var(--bg-alt)!important;font-weight:800;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--slate);}
+    .score-chart thead th.p0,.score-chart thead th.p1,.score-chart thead th.p2,.score-chart thead th.p3,.score-chart thead th.p4{color:var(--ink)!important;font-weight:800;}
+    .score-chart.nw td:not(:first-child){white-space:nowrap;}
+    details.box{border:1px solid var(--line);border-radius:12px;padding:.8rem 1rem;margin:1rem 0;background:var(--bg-alt);}
+    details.box summary{cursor:pointer;font-weight:700;color:var(--ink);}
+    details.box .cols{columns:2 260px;column-gap:1.6rem;margin-top:.7rem;font-size:.86rem;}
+    details.box .cols h5{margin:.6rem 0 .25rem;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:var(--blue);break-after:avoid;}
+    details.box .cols ul{margin:0 0 .4rem 1rem;padding:0;}
+    .four-gcs .pt{display:inline-grid;place-items:center;min-width:1.5rem;height:1.5rem;border-radius:6px;background:var(--blue);color:#fff;font-weight:800;font-size:.8rem;margin-right:.45rem;}
+    .four-gcs td{width:50%;}
   </style>
   <script src="app-native.js" defer></script>
 </head>
@@ -125,19 +150,7 @@
         <li>In ICU electronic records, <strong>&gt;80% of notes contained &gt;20% copied text</strong>. Examining daily stops stale diagnoses being copied forward. This is the <strong>"iPatient"</strong> problem (Verghese).</li>
         <li>Monitors are fallible too. Irwin &amp; Rippe note that ICU staff had a <strong>&gt;20% error in more than a third of recorded respiratory rates</strong>, even though RR drives most severity and early-warning scores.</li>
       </ul>
-      <div class="table-wrap">
-        <table class="drug-table">
-          <thead><tr><th>Advantages of PE in the ICU</th><th>Disadvantages / limitations</th></tr></thead>
-          <tbody>
-            <tr><td>Cheap, simple, repeatable, done in situ</td><td>Sedated patients cannot report pain or tenderness</td></tr>
-            <tr><td>Possible across all levels of training</td><td>Reliability of many signs not validated in the critically ill</td></tr>
-            <tr><td>Validates (or refutes) monitor data</td><td>Optimal positioning often impossible</td></tr>
-            <tr><td>Can prevent unnecessary or invasive tests and directs the definitive one</td><td>Dressings limit access (e.g. burns)</td></tr>
-            <tr><td>Little distress to sedated patients</td><td>Neuro exam clouded by sedation or paralysis</td></tr>
-            <tr><td>Builds the clinician–patient relationship and empathy</td><td>ICU noise impairs auscultation; may be inferior to point-of-care ultrasound</td></tr>
-          </tbody>
-        </table>
-      </div>
+      <h3 class="difftitle"><span class="booktag">Oh's Table 9.1</span>Physical examination in intensive care</h3><div class="table-wrap"><table class="drug-table"><thead><tr><th>✓ Advantages</th><th>✗ Disadvantages</th></tr></thead><tbody><tr><td>Cheap, simple</td><td>Sedated patients cannot report discomfort or pain on examination</td></tr><tr><td>Can be repeated</td><td>The performance and reliability of many physical signs are not established in the critically ill population</td></tr><tr><td>Can be performed by personnel of diverse experience and training</td><td>Patients often cannot be moved into optimum position for physical examination</td></tr><tr><td>Findings can be informed by bedside monitors</td><td>Dressings may impair access to the patient (e.g. burns)</td></tr><tr><td>Validates (or not) information from monitoring</td><td>Neurological examination may be clouded by sedation or neuromuscular paralysis</td></tr><tr><td>Can be performed in situ</td><td>Noise levels in ICU are a barrier to obtaining information from auscultation</td></tr><tr><td>Less inconvenience or distress to sedated patients</td><td></td></tr><tr><td>May prevent unnecessary or invasive tests</td><td></td></tr><tr><td>Enhances clinician–patient relationship and promotes empathy</td><td></td></tr><tr><td>May direct selection of definitive investigations</td><td></td></tr></tbody></table></div>
     </section>
 
     <section id="s2">
@@ -189,18 +202,8 @@
         <li><strong>Comatose:</strong> quantify depth with a <strong>standard scale (GCS or FOUR)</strong>, test accessible brainstem reflexes, note the respiratory pattern and look for signs of diabetes insipidus. Examine motor responses in <strong>all four limbs</strong>. If brain death is suspected, follow the formal protocol (<a href="topic-brain-death.html">Brain death determination</a>).</li>
       </ul>
 
-      <h3 class="difftitle">GCS vs FOUR Score</h3>
-      <div class="table-wrap">
-        <table class="drug-table">
-          <thead><tr><th>Score</th><th>FOUR score (each 0–4, total 16)</th><th>GCS (total 3–15)</th></tr></thead>
-          <tbody>
-            <tr><td><strong>Eyes</strong></td><td>4 open, tracking or blinking to command · 3 open, not tracking · 2 closed, open to loud voice · 1 closed, open to pain · 0 closed with pain</td><td>4 spontaneous · 3 to voice · 2 to pain · 1 none</td></tr>
-            <tr><td><strong>Motor</strong></td><td>4 thumbs-up, fist or peace sign · 3 localises · 2 flexion · 1 extension · 0 none or generalised myoclonus status</td><td>6 obeys · 5 localises · 4 withdraws · 3 abnormal flexion · 2 extension · 1 none</td></tr>
-            <tr><td><strong>Third domain</strong></td><td><strong>Brainstem:</strong> 4 pupil + corneal present · 3 one pupil wide and fixed · 2 pupil OR corneal absent · 1 both absent · 0 pupil, corneal AND cough absent</td><td><strong>Verbal:</strong> 5 oriented · 4 confused · 3 inappropriate words · 2 sounds · 1 none</td></tr>
-            <tr><td><strong>Fourth domain</strong></td><td><strong>Respiration:</strong> 4 not intubated, regular · 3 Cheyne–Stokes · 2 irregular · 1 breathes above vent rate · 0 at vent rate or apnoea</td><td>—</td></tr>
-          </tbody>
-        </table>
-      </div>
+      <h3 class="difftitle"><span class="booktag">Oh's Table 9.2</span>Glasgow Coma Score and FOUR score</h3>
+<div class="table-wrap"><table class="drug-table four-gcs"><thead><tr><th>FOUR score (4 domains × 0–4 = 0–16)</th><th>Glasgow Coma Score (3–15)</th></tr></thead><tbody><tr class="grp"><td>FOUR · Eye response</td><td>GCS · Eye response</td></tr><tr><td><span class="pt">4</span> Eyelids open or opened, tracking, or blinking to command</td><td><span class="pt">4</span> Eyes open spontaneously</td></tr><tr><td><span class="pt">3</span> Eyelids open but not tracking</td><td><span class="pt">3</span> Eye opening to verbal command</td></tr><tr><td><span class="pt">2</span> Eyelids closed but open to loud voice</td><td><span class="pt">2</span> Eye opening to pain</td></tr><tr><td><span class="pt">1</span> Eyelids closed but open to pain</td><td><span class="pt">1</span> No eye opening</td></tr><tr><td><span class="pt">0</span> Eyelids remain closed with pain</td><td></td></tr><tr class="grp"><td>FOUR · Motor response</td><td>GCS · Motor response</td></tr><tr><td><span class="pt">4</span> Thumbs-up, fist or peace sign</td><td><span class="pt">6</span> Obeys commands</td></tr><tr><td><span class="pt">3</span> Localising to pain</td><td><span class="pt">5</span> Localising to pain</td></tr><tr><td><span class="pt">2</span> Flexion response to pain</td><td><span class="pt">4</span> Withdrawal from pain</td></tr><tr><td><span class="pt">1</span> Extension response to pain</td><td><span class="pt">3</span> Flexion response to pain</td></tr><tr><td><span class="pt">0</span> No response to pain or generalised myoclonus status</td><td><span class="pt">2</span> Extension response to pain</td></tr><tr><td></td><td><span class="pt">1</span> No motor response</td></tr><tr class="grp"><td>FOUR · Brainstem reflexes</td><td>GCS · Verbal response</td></tr><tr><td><span class="pt">4</span> Pupil and corneal reflexes present</td><td><span class="pt">5</span> Oriented</td></tr><tr><td><span class="pt">3</span> One pupil wide and fixed</td><td><span class="pt">4</span> Confused</td></tr><tr><td><span class="pt">2</span> Pupil or corneal reflexes absent</td><td><span class="pt">3</span> Inappropriate words</td></tr><tr><td><span class="pt">1</span> Pupil and corneal reflexes absent</td><td><span class="pt">2</span> Incomprehensible sounds</td></tr><tr><td><span class="pt">0</span> Absent pupil, corneal and cough reflex</td><td><span class="pt">1</span> No verbal response</td></tr><tr class="grp"><td>FOUR · Respiration</td><td></td></tr><tr><td><span class="pt">4</span> Not intubated, regular breathing pattern</td><td></td></tr><tr><td><span class="pt">3</span> Not intubated, Cheyne–Stokes breathing pattern</td><td></td></tr><tr><td><span class="pt">2</span> Not intubated, irregular breathing</td><td></td></tr><tr><td><span class="pt">1</span> Breathes above ventilator rate</td><td></td></tr><tr><td><span class="pt">0</span> Breathes at ventilator rate or apnoea</td><td></td></tr></tbody></table></div>
       <div class="ec"><p><strong>Why FOUR exists:</strong> GCS loses the whole verbal component in an intubated patient. FOUR needs no verbal response, and it adds <strong>brainstem reflexes and respiratory pattern</strong>, so it can identify locked-in states and herniation stages.</p></div>
 
       <h3 class="difftitle">Pupils: localising the lesion</h3>
@@ -249,6 +252,12 @@
       <span class="sb sbx">⚡ 6 · The Shocked Patient</span>
       <h2>Examine for the cause while you resuscitate</h2>
       <p>Structured examination should run <strong>alongside resuscitation</strong>, not after it. Classic patterns are a simplification: severity, physiological reserve and drugs (β-blockers, vasopressors) all modify the signs.</p>
+      <h3 class="difftitle"><span class="booktag">Oh's Table 9.3</span>Clinical characteristics of shock</h3>
+<div class="table-wrap"><table class="drug-table score-chart"><thead><tr><th></th><th>Hypovolaemic</th><th>Cardiogenic</th><th>Obstructive</th><th>Distributive</th></tr></thead><tbody>
+<tr><td><strong>Heart rate</strong></td><td>Tachycardia</td><td>Tachycardia usual; may have arrhythmia</td><td>Tachycardia</td><td>Tachycardia</td></tr>
+<tr><td><strong>CVP / JVP</strong></td><td class="p1">Decreased</td><td class="p2">May be raised</td><td class="p3">Raised</td><td class="p1">Decreased</td></tr>
+<tr><td><strong>Peripheral perfusion</strong></td><td class="p3">Decreased</td><td class="p3">Decreased</td><td class="p3">Decreased</td><td class="p0">May be decreased initially, then normal / increased</td></tr>
+</tbody></table></div><h3 class="difftitle">Expanded bedside version</h3>
       <div class="table-wrap">
         <table class="drug-table">
           <thead><tr><th>Shock type</th><th>Peripheries</th><th>JVP</th><th>Other clues</th></tr></thead>

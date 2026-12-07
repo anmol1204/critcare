@@ -50,6 +50,29 @@
     .cross-list li::before{content:"✕";position:absolute;left:0;color:#dc2626;font-weight:800;}
     .tick-list strong,.cross-list strong{color:var(--ink);}
     h3.difftitle{margin-top:1.6rem;}
+    .fig{margin:1.4rem 0;padding:1.1rem 1.1rem .9rem;border:1px solid var(--line);border-radius:14px;background:var(--bg-alt);}
+    .fig svg{width:100%;height:auto;display:block;overflow:visible;}
+    .fig svg text{fill:var(--slate);font-family:var(--font-body),system-ui,sans-serif;font-size:11px;}
+    .fig svg text.t{fill:var(--ink);font-weight:700;font-size:12px;}
+    .fig svg .g{stroke:var(--line);stroke-width:1;}
+    .fig svg .ax{stroke:var(--slate);stroke-width:1.2;opacity:.7;}
+    .fig figcaption{font-size:.8rem;color:var(--slate);margin-top:.7rem;line-height:1.55;border-top:1px dashed var(--line);padding-top:.6rem;}
+    .fig figcaption b{color:var(--ink);}
+    .figno{display:inline-block;font-size:.66rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:var(--blue);border-radius:6px;padding:.12rem .45rem;margin-right:.45rem;}
+    .booktag{display:inline-block;font-size:.66rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--blue);border:1px solid var(--blue);border-radius:6px;padding:.08rem .4rem;margin-right:.4rem;vertical-align:middle;}
+    .score-chart th,.score-chart td{text-align:center;}
+    .score-chart th:first-child,.score-chart td:first-child{text-align:left;}
+    .score-chart td{font-variant-numeric:tabular-nums;}
+    .p4{background:rgba(185,28,28,.24)!important;}.p3{background:rgba(220,38,38,.15)!important;}.p2{background:rgba(234,88,12,.14)!important;}.p1{background:rgba(234,179,8,.17)!important;}.p0{background:rgba(22,163,74,.09)!important;}
+    .yes{color:#15803d;font-weight:700;}.no{color:var(--slate);opacity:.75;}
+    .grp td{background:var(--bg-alt)!important;font-weight:800;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--slate);}
+    .score-chart thead th.p0,.score-chart thead th.p1,.score-chart thead th.p2,.score-chart thead th.p3,.score-chart thead th.p4{color:var(--ink)!important;font-weight:800;}
+    .score-chart.nw td:not(:first-child){white-space:nowrap;}
+    details.box{border:1px solid var(--line);border-radius:12px;padding:.8rem 1rem;margin:1rem 0;background:var(--bg-alt);}
+    details.box summary{cursor:pointer;font-weight:700;color:var(--ink);}
+    details.box .cols{columns:2 260px;column-gap:1.6rem;margin-top:.7rem;font-size:.86rem;}
+    details.box .cols h5{margin:.6rem 0 .25rem;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:var(--blue);break-after:avoid;}
+    details.box .cols ul{margin:0 0 .4rem 1rem;padding:0;}
   </style>
   <script src="app-native.js" defer></script>
 </head>
@@ -172,7 +195,7 @@
       <p>Abnormal physiology predicts adverse outcome. This is the same relationship that APACHE is built on (see <a href="topic-severity-scoring.html">Severity Scoring</a>). A track-and-trigger system <strong>tracks</strong> an agreed set of vital signs (SpO₂, pulse, BP, temperature, consciousness ± urine output and pain) and <strong>triggers</strong> a defined response when a threshold is crossed.</p>
       <div class="table-wrap">
         <table class="drug-table">
-          <thead><tr><th>Type (Oh's Box 2.2)</th><th>Tracking</th><th>Trigger</th><th>Example</th></tr></thead>
+          <thead><tr><th>Type <span class="booktag">Oh's Box 2.2</span></th><th>Tracking</th><th>Trigger</th><th>Example</th></tr></thead>
           <tbody>
             <tr><td><strong>Single-parameter</strong></td><td>Periodic basic vital signs</td><td>Any one extreme value</td><td>MET criteria</td></tr>
             <tr><td><strong>Multiple-parameter</strong></td><td>Periodic basic vital signs</td><td>Two or more extreme values</td><td>Some local "call criteria"</td></tr>
@@ -189,18 +212,19 @@
       <span class="sb sbg">🧮 4 · NEWS2 in Detail</span>
       <h2>The National Early Warning Score 2 (RCP 2017)</h2>
       <p>NEWS (2012) was the UK's attempt to <strong>standardise</strong> one score across all hospitals and ambulances. NEWS2 (2017) added a <strong>second SpO₂ scale</strong> for patients with hypercapnic respiratory failure and scores <strong>new confusion</strong> as an abnormal level of consciousness (ACVPU). <a href="scores.html">Calculate it on the Scores page →</a></p>
+      <h3 class="difftitle"><span class="booktag">Oh's Table 2.1</span>National Early Warning Score (NEWS2) chart</h3>
       <div class="table-wrap">
-        <table class="drug-table">
-          <thead><tr><th>Parameter</th><th>3</th><th>2</th><th>1</th><th>0</th><th>1</th><th>2</th><th>3</th></tr></thead>
+        <table class="drug-table score-chart nw">
+          <thead><tr><th>Physiological parameter</th><th class="p3">3</th><th class="p2">2</th><th class="p1">1</th><th class="p0">0</th><th class="p1">1</th><th class="p2">2</th><th class="p3">3</th></tr></thead>
           <tbody>
-            <tr><td><strong>Resp rate</strong> /min</td><td>≤8</td><td></td><td>9–11</td><td>12–20</td><td></td><td>21–24</td><td>≥25</td></tr>
-            <tr><td><strong>SpO₂ Scale 1</strong> %</td><td>≤91</td><td>92–93</td><td>94–95</td><td>≥96</td><td></td><td></td><td></td></tr>
-            <tr><td><strong>SpO₂ Scale 2</strong> %<br><small>target 88–92%</small></td><td>≤83</td><td>84–85</td><td>86–87</td><td>88–92<br>≥93 on air</td><td>93–94 on O₂</td><td>95–96 on O₂</td><td>≥97 on O₂</td></tr>
-            <tr><td><strong>Air or oxygen?</strong></td><td></td><td>Oxygen</td><td></td><td>Air</td><td></td><td></td><td></td></tr>
-            <tr><td><strong>Systolic BP</strong> mmHg</td><td>≤90</td><td>91–100</td><td>101–110</td><td>111–219</td><td></td><td></td><td>≥220</td></tr>
-            <tr><td><strong>Pulse</strong> /min</td><td>≤40</td><td></td><td>41–50</td><td>51–90</td><td>91–110</td><td>111–130</td><td>≥131</td></tr>
-            <tr><td><strong>Consciousness</strong></td><td></td><td></td><td></td><td>Alert</td><td></td><td></td><td>New confusion, V, P or U</td></tr>
-            <tr><td><strong>Temperature</strong> °C</td><td>≤35.0</td><td></td><td>35.1–36.0</td><td>36.1–38.0</td><td>38.1–39.0</td><td>≥39.1</td><td></td></tr>
+            <tr><td><strong>Resp rate</strong> /min</td><td class="p3">≤8</td><td></td><td class="p1">9–11</td><td class="p0">12–20</td><td></td><td class="p2">21–24</td><td class="p3">≥25</td></tr>
+            <tr><td><strong>SpO₂ Scale 1</strong> %</td><td class="p3">≤91</td><td class="p2">92–93</td><td class="p1">94–95</td><td class="p0">≥96</td><td></td><td></td><td></td></tr>
+            <tr><td><strong>SpO₂ Scale 2</strong> %<br><small>target 88–92%</small></td><td class="p3">≤83</td><td class="p2">84–85</td><td class="p1">86–87</td><td class="p0">88–92<br>≥93 on air</td><td class="p1">93–94 on O₂</td><td class="p2">95–96 on O₂</td><td class="p3">≥97 on O₂</td></tr>
+            <tr><td><strong>Air or oxygen?</strong></td><td></td><td class="p2">Oxygen</td><td></td><td class="p0">Air</td><td></td><td></td><td></td></tr>
+            <tr><td><strong>Systolic BP</strong> mmHg</td><td class="p3">≤90</td><td class="p2">91–100</td><td class="p1">101–110</td><td class="p0">111–219</td><td></td><td></td><td class="p3">≥220</td></tr>
+            <tr><td><strong>Pulse</strong> /min</td><td class="p3">≤40</td><td></td><td class="p1">41–50</td><td class="p0">51–90</td><td class="p1">91–110</td><td class="p2">111–130</td><td class="p3">≥131</td></tr>
+            <tr><td><strong>Consciousness</strong></td><td></td><td></td><td></td><td class="p0">Alert</td><td></td><td></td><td class="p3">New confusion, V, P or U</td></tr>
+            <tr><td><strong>Temperature</strong> °C</td><td class="p3">≤35.0</td><td></td><td class="p1">35.1–36.0</td><td class="p0">36.1–38.0</td><td class="p1">38.1–39.0</td><td class="p2">≥39.1</td><td></td></tr>
           </tbody>
         </table>
       </div>
@@ -209,11 +233,11 @@
         <table class="drug-table">
           <thead><tr><th>NEWS2</th><th>Risk</th><th>Minimum observations</th><th>Response</th></tr></thead>
           <tbody>
-            <tr><td><strong>0</strong></td><td>Low</td><td>12-hourly</td><td>Continue routine monitoring</td></tr>
-            <tr><td><strong>1–4</strong></td><td>Low</td><td>4–6-hourly</td><td>Registered nurse assesses and decides whether to increase frequency or escalate</td></tr>
-            <tr><td><strong>3 in any single parameter</strong> ("red score")</td><td>Low–medium</td><td>Hourly</td><td>Urgent ward-based review by a clinician</td></tr>
-            <tr><td><strong>5–6</strong></td><td>Medium</td><td>Hourly</td><td><strong>Urgent</strong> response by a clinician competent in acute illness. <strong>Key threshold: consider sepsis.</strong></td></tr>
-            <tr><td><strong>≥7</strong></td><td>High</td><td>Continuous</td><td><strong>Emergency</strong> response by a team with critical care skills, including airway management; consider transfer to HDU/ICU</td></tr>
+            <tr><td class="p0"><strong>0</strong></td><td>Low</td><td>12-hourly</td><td>Continue routine monitoring</td></tr>
+            <tr><td class="p1"><strong>1–4</strong></td><td>Low</td><td>4–6-hourly</td><td>Registered nurse assesses and decides whether to increase frequency or escalate</td></tr>
+            <tr><td class="p2"><strong>3 in any single parameter</strong> ("red score")</td><td>Low–medium</td><td>Hourly</td><td>Urgent ward-based review by a clinician</td></tr>
+            <tr><td class="p3"><strong>5–6</strong></td><td>Medium</td><td>Hourly</td><td><strong>Urgent</strong> response by a clinician competent in acute illness. <strong>Key threshold: consider sepsis.</strong></td></tr>
+            <tr><td class="p4"><strong>≥7</strong></td><td>High</td><td>Continuous</td><td><strong>Emergency</strong> response by a team with critical care skills, including airway management; consider transfer to HDU/ICU</td></tr>
           </tbody>
         </table>
       </div>
@@ -227,7 +251,7 @@
       <p>Australian METs trigger on a <strong>single markedly deranged value</strong>, plus staff concern. These are the criteria used in the MERIT trial (Oh's Table 2.2):</p>
       <div class="table-wrap">
         <table class="drug-table">
-          <thead><tr><th>Domain</th><th>Call the MET if…</th></tr></thead>
+          <thead><tr><th>Domain</th><th>Call the MET if… <span class="booktag">Oh's Table 2.2</span></th></tr></thead>
           <tbody>
             <tr><td><strong>Airway</strong></td><td>Threatened</td></tr>
             <tr><td><strong>Breathing</strong></td><td>RR &lt;5 or &gt;36/min, or respiratory arrest</td></tr>
