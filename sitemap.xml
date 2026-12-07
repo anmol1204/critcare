@@ -794,6 +794,18 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://critcare.in/topic-deterioration-rrs.html</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://critcare.in/topic-transport.html</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://critcare.in/topic-ttm.html</loc>
     <lastmod>2026-07-20</lastmod>
     <changefreq>monthly</changefreq>

@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+  <link rel="manifest" href="/manifest.json"/>
+  <meta name="theme-color" content="#1e6fd9"/>
+  <meta name="apple-mobile-web-app-capable" content="yes"/>
+  <meta name="apple-mobile-web-app-status-bar-style" content="default"/>
+  <meta name="apple-mobile-web-app-title" content="CritCare"/>
+  <link rel="apple-touch-icon" href="/icon-apple.png"/>
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"/>
+  <title>Transport of the Critically Ill Patient — CritCare.in</title>
+  <meta name="description" content="Safe intrahospital and interhospital transfer of the critically ill: risk-benefit, team and minimum monitoring, a pre-departure ABCDE checklist, oxygen calculation, CT/MRI/theatre, retrieval and mode of transport, altitude physiology, chest drains, EVDs, IABP and ECMO, handover (ISOBAR/MIST) and Indian realities. Led by Oh's Intensive Care Manual (2026)." />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="shared.css"/>
+  <script src="darkmode.js"></script>
+  <script src="access.js"></script>
+  <script type="module" src="cc-cloud.js"></script>
+  <style>
+    .bq{border-left:3px solid var(--blue);padding:.8rem 1.2rem;margin:1rem 0;background:var(--bg-alt);border-radius:0 8px 8px 0;}
+    .bq p{font-size:.9rem;color:var(--slate);line-height:1.7;margin:0;font-style:italic;}
+    .bq cite{font-size:.75rem;font-weight:700;color:var(--blue);font-style:normal;display:block;margin-top:.4rem;}
+    .mb{background:linear-gradient(135deg,#f5f3ff,#ede9fe);border:1px solid #c4b5fd;border-radius:10px;padding:1.2rem;margin:1.2rem 0;}
+    .mb .ml{font-size:.7rem;font-weight:800;text-transform:uppercase;letter-spacing:.1em;color:#5b21b6;margin-bottom:.6rem;}
+    .mb p,.mb ul{font-size:.9rem;color:#3b0764;line-height:1.75;margin:0;}
+    .mb ul{padding-left:1.2rem;}
+    .mb strong{color:#4c1d95;}
+    .mc{background:#fef2f2;border:1px solid #fecaca;border-radius:10px;padding:1rem 1.2rem;margin:.5rem 0;}
+    .mc .ml2{font-size:.68rem;font-weight:700;color:#991b1b;text-transform:uppercase;letter-spacing:.08em;margin-bottom:.4rem;}
+    .mc p{font-size:.88rem;color:#7f1d1d;line-height:1.7;margin:0;}
+    .ec{background:#eff6ff;border:1px solid #bfdbfe;border-radius:10px;padding:.9rem 1.1rem;margin:.4rem 0;}
+    .ec p{font-size:.88rem;color:#1e40af;line-height:1.7;margin:0;}
+    .ec strong{color:#1e3a8a;}
+    .sb{display:inline-flex;align-items:center;gap:.5rem;font-size:.68rem;font-weight:800;text-transform:uppercase;letter-spacing:.1em;padding:.3rem .8rem;border-radius:20px;margin-bottom:.8rem;}
+    .sbw{background:#dbeafe;color:#1e40af;}.sbm{background:#ede9fe;color:#5b21b6;}.sbg{background:#dcfce7;color:#166534;}.sbd{background:#ffedd5;color:#9a3412;}.sbf{background:#f0fdf4;color:#14532d;border:1px solid #86efac;}.sbe{background:#fee2e2;color:#991b1b;}.sbx{background:#fef9c3;color:#854d0e;}.sbc{background:#cffafe;color:#155e75;}.sbr{background:var(--bg-alt);color:var(--slate);border:1px solid var(--line);}
+    .fs{display:flex;gap:.8rem;align-items:flex-start;margin-bottom:.8rem;}
+    .fn{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.9rem;color:#fff;flex-shrink:0;margin-top:.2rem;}
+    .fb{background:var(--bg-alt);border:1px solid var(--line);border-radius:10px;padding:1rem 1.2rem;flex:1;}
+    .fb h4{font-size:.88rem;font-weight:700;color:var(--ink);margin-bottom:.4rem;}
+    .fb p,.fb ul{font-size:.85rem;color:var(--slate);line-height:1.7;margin:0;}
+    .fb ul{padding-left:1.1rem;}
+    .fb strong{color:var(--ink);}
+    .flow-arrow{text-align:center;color:var(--blue);font-size:1.2rem;margin:.1rem 0;}
+    .diff-intro{background:linear-gradient(135deg,#ecfeff,#cffafe);border:1px solid #67e8f9;border-radius:12px;padding:1.1rem 1.3rem;margin:1rem 0 1.4rem;}
+    .diff-intro p{font-size:.9rem;color:#155e75;line-height:1.7;margin:0;}
+    .diff-intro strong{color:#0e7490;}
+    .tick-list,.cross-list{list-style:none;padding-left:0;margin:.4rem 0;}
+    .tick-list li,.cross-list li{position:relative;padding-left:1.6rem;margin-bottom:.5rem;font-size:.9rem;color:var(--slate);line-height:1.65;}
+    .tick-list li::before{content:"✓";position:absolute;left:0;color:#16a34a;font-weight:800;}
+    .cross-list li::before{content:"✕";position:absolute;left:0;color:#dc2626;font-weight:800;}
+    .tick-list strong,.cross-list strong{color:var(--ink);}
+    h3.difftitle{margin-top:1.6rem;}
+  </style>
+  <script src="app-native.js" defer></script>
+</head>
+<body>
+<nav class="nav">
+  <a href="index.html" class="nav-brand"><span class="nav-mark">🫀</span><span class="nav-name">Crit<span>Care</span>.in</span></a>
+  <ul class="nav-menu" id="menu">
+    <li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li>
+    <li><a href="topics.html" class="active">Topics</a></li>
+    <li><a href="scores.html">Scores</a></li><li><a href="abg-calculator.html">ABG</a></li><li><a href="drug-reference.html">Drugs</a></li>
+    <li><a href="ai-tool.html">AI Tool</a></li>
+    <li><a href="dnb.html">DNB Papers</a></li><li><a href="login.html" class="nav-cta">Login</a></li>
+  </ul>
+  <button class="dm-toggle" id="dmToggle" onclick="toggleDarkMode()"><span class="dm-icon">🌙</span><span class="dm-label">Dark Mode</span></button>
+  <button class="nav-toggle" onclick="document.getElementById('menu').classList.toggle('open')">☰</button>
+</nav>
+
+<header class="topic-hero">
+  <div class="wrap">
+    <div class="breadcrumb"><a href="index.html">Home</a> › <a href="topics.html">Topics</a> › Transport of the Critically Ill</div>
+    <h1>🚑 Transport of the Critically Ill Patient</h1>
+    <div class="guideline-row">
+      <span class="gbadge sccm">Oh's Manual 2026 · Ch 7</span>
+      <span class="gbadge esicm">ICS/FICM Transfer Guidance 2019</span>
+      <span class="gbadge isccm">ACCM/SCCM Transport Guidelines</span>
+    </div>
+    <div class="topic-hero-meta">
+      <span class="topic-tag red">Intrahospital &amp; interhospital</span>
+      <span class="topic-tag">Pre-departure checklist</span>
+      <span class="topic-tag">Oxygen &amp; altitude</span>
+      <span class="topic-updated">Led by Oh's Intensive Care Manual · with ICS/FICM &amp; ACCM guidance</span>
+    </div>
+    <div class="topic-reviewed"><span class="tr-ic">📅</span> Last reviewed <strong>December 2026</strong> · Next review June 2027 · Compiled by <strong>Dr. Anmol Srivastava</strong> <span class="tr-cred">Anaesthesia, Emergency Medicine &amp; Critical Care Medicine</span> · Reviewed by <strong>Dr. Tanya Chawla</strong> <span class="tr-cred">Anaesthesia &amp; Critical Care</span></div>
+  </div>
+</header>
+
+<div class="topic-layout">
+  <aside class="topic-sidebar">
+    <nav class="toc">
+      <div class="toc-title">On this page</div>
+      <ul class="toc-list">
+        <li><a href="#s1">1. Why transport is dangerous</a></li>
+        <li><a href="#s2">2. Should this patient move?</a></li>
+        <li><a href="#s3">3. Team, equipment, monitoring</a></li>
+        <li><a href="#s4">4. Pre-departure checklist</a></li>
+        <li><a href="#s5">5. Ventilation &amp; oxygen</a></li>
+        <li><a href="#s6">6. CT, MRI, theatre</a></li>
+        <li><a href="#s7">7. Interhospital &amp; retrieval</a></li>
+        <li><a href="#s8">8. Altitude physiology</a></li>
+        <li><a href="#s9">9. Drains, EVDs, IABP, ECMO</a></li>
+        <li><a href="#s10">10. Arrest in transit &amp; handover</a></li>
+        <li><a href="#s11">11. The Indian setting</a></li>
+        <li><a href="#s12">12. Common mistakes</a></li>
+        <li><a href="#s13">13. Exam pearls</a></li>
+        <li><a href="#s14">⭐ 14. Key differences</a></li>
+        <li><a href="#s15">15. References</a></li>
+      </ul>
+      <a href="topics.html" class="toc-back">← All topics</a>
+    </nav>
+  </aside>
+  <main class="topic-content">
+
+    <section id="s1">
+      <span class="sb sbw">⚠️ 1 · Why Transport Is Dangerous</span>
+      <h2>The safest place is the ICU bed</h2>
+      <div class="bq">
+        <p>"The safest place for the critically ill patient is in the intensive care unit connected to a modern ventilator and physiological monitoring, a nurse present to care for the patient and rapid access to nursing and medical assistance."</p>
+        <cite>Oh's Intensive Care Manual (2026), Ch 7.</cite>
+      </div>
+      <p>Moving a critically ill patient should cause little or no compromise in their condition. In practice it often does:</p>
+      <ul class="tick-list">
+        <li>Complication rates <strong>as high as 70%</strong> have been reported. A meta-analysis gives a pooled <strong>adverse-event rate of 26.2%</strong> and a <strong>life-threatening event rate of 1.47%</strong>.</li>
+        <li><strong>About one-third of events are equipment-related</strong>: flat batteries, empty cylinders, disconnections, pump failures.</li>
+        <li>Common harms include <strong>worsening gas exchange</strong>, a higher rate of <strong>ventilator-associated pneumonia</strong>, ICP surges in brain injury, hypotension, arrhythmia, and dislodged tubes and lines.</li>
+        <li>Historical "junior doctor as escort" interhospital transfers had <strong>much higher rates of hypotension, acidosis and death</strong> than transfers by specialist retrieval teams.</li>
+      </ul>
+      <p>Transport is still often worth it: the test or intervention <strong>changes management in 40–50%</strong> of patients. Moving the patient is treated as part of resuscitation and stabilisation, so it needs the same standard of care.</p>
+      <div class="mb"><div class="ml">Three types of transport</div><ul>
+        <li><strong>Intrahospital:</strong> ICU to CT, MRI, theatre, cath lab, IR, or another critical care area.</li>
+        <li><strong>Interhospital (secondary retrieval):</strong> to a higher level of care, a specialist service (neurosurgery, ECMO, burns, transplant), or for bed capacity.</li>
+        <li><strong>Primary response / pre-hospital:</strong> physician-led teams at the scene. Pre-hospital and retrieval medicine is now a recognised subspecialty.</li>
+      </ul></div>
+    </section>
+
+    <section id="s2">
+      <span class="sb sbm">⚖️ 2 · Should This Patient Move?</span>
+      <h2>Risk–benefit before logistics</h2>
+      <div class="fs"><div class="fn" style="background:#1e6fd9;">1</div><div class="fb"><h4>Will the result change management?</h4><p><strong>Unstable patients should not be moved for non-urgent tests.</strong> If the scan will not change today's plan, defer it.</p></div></div>
+      <div class="flow-arrow">▼</div>
+      <div class="fs"><div class="fn" style="background:#5b21b6;">2</div><div class="fb"><h4>Can the test come to the patient?</h4><p>Bedside ultrasound, portable X-ray, bedside percutaneous tracheostomy or bronchoscopy. If the patient's need is so acute, or irreversible deterioration in transit so likely, <strong>do the procedure in the ICU</strong>.</p></div></div>
+      <div class="flow-arrow">▼</div>
+      <div class="fs"><div class="fn" style="background:#9a3412;">3</div><div class="fb"><h4>Stabilise first, unless the destination is the stabilisation</h4><p>Ideally, use the time before departure to secure the airway, establish access and control bleeding. But for some patients (ruptured AAA, STEMI needing PCI, an expanding EDH, ECMO candidates) <strong>definitive care is only available at the destination</strong>. A higher-risk transfer beats futile "stabilisation" of a patient who will inevitably deteriorate.</p></div></div>
+      <div class="flow-arrow">▼</div>
+      <div class="fs"><div class="fn" style="background:#166534;">4</div><div class="fb"><h4>Consent, communicate, document</h4><p>Explain the risks and benefits to the family. Confirm a <strong>named accepting clinician and a bed</strong> at the destination. Document the indication and the patient's condition at departure.</p></div></div>
+    </section>
+
+    <section id="s3">
+      <span class="sb sbd">🧰 3 · Team, Equipment &amp; Monitoring</span>
+      <h2>The same standard of care, wherever the patient is</h2>
+      <h3>Staffing</h3>
+      <ul class="tick-list">
+        <li><strong>Minimum two clinical staff, free from other duties</strong>, usually a credentialed ICU or anaesthesia doctor plus an ICU nurse. The more unstable the patient, the more senior the team. Very unstable patients may need an extra nurse or a consultant.</li>
+        <li>Both must be familiar with the <strong>equipment and environment</strong> and able to manage anticipated emergencies, including airway, arrest and pneumothorax, independently.</li>
+        <li>Porters and support staff are part of the team: include them in the brief.</li>
+        <li>For multiple patients on interhospital retrievals, staff at <strong>n + 1</strong> (where n = number of patients).</li>
+      </ul>
+      <h3>Minimum monitoring for a ventilated patient (Oh's / ANZCA)</h3>
+      <div class="table-wrap">
+        <table class="drug-table">
+          <thead><tr><th>Monitor</th><th>Requirement</th><th>Note</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Waveform ETCO₂</strong></td><td>Continuous</td><td>Detects dislodgement, disconnection and hypoventilation first</td></tr>
+            <tr><td><strong>SpO₂</strong></td><td>Continuous</td><td>Unreliable with movement and cold peripheries</td></tr>
+            <tr><td><strong>Blood pressure</strong></td><td>Invasive (preferred) or NIBP</td><td>NIBP is unreliable in vehicles and drains batteries. Use an <strong>arterial line for any unstable patient or long transfer</strong>.</td></tr>
+            <tr><td><strong>ECG</strong></td><td>Continuous 3-lead</td><td>Ideally on a monitor with <strong>defibrillation and pacing</strong></td></tr>
+            <tr><td><strong>ICP / CPP</strong></td><td>Case by case</td><td>Continue in severe TBI to avoid unmonitored CPP falls</td></tr>
+            <tr><td><strong>Temperature</strong></td><td>Long transfers, children</td><td>Patients cool quickly in transit; actively warm them</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3>Equipment principles</h3>
+      <ul class="tick-list">
+        <li>Use <strong>dedicated, checked, fully charged</strong> transport kit: lightweight, robust, and standardised across the hospital.</li>
+        <li><strong>Plan on 50% of the quoted battery life.</strong> Carry the mains cables and spare batteries.</li>
+        <li><strong>Secure the equipment on a bridge or rail, never resting on the patient.</strong> Vehicle mounts are rated to ~20 G crash forces.</li>
+        <li>Have airway kit (BVM with PEEP valve, laryngoscope or VL, tubes, SGA, bougie), <strong>suction and oxygen immediately to hand</strong>.</li>
+        <li>Give drug infusions by <strong>syringe drivers only</strong>. Consolidate infusions where possible, and pre-draw labelled emergency drugs (induction agent, relaxant, vasopressor, sedative bolus).</li>
+      </ul>
+    </section>
+
+    <section id="s4">
+      <span class="sb sbf">✅ 4 · Pre-Departure Checklist</span>
+      <h2>Do it out loud, every time</h2>
+      <p>Most transport disasters are <strong>predictable and preventable</strong>. Use a challenge-and-response checklist before leaving. This one follows Oh's structured approach and the ICS/FICM transfer guidance:</p>
+      <div class="table-wrap">
+        <table class="drug-table">
+          <thead><tr><th>Domain</th><th>Check</th></tr></thead>
+          <tbody>
+            <tr><td><strong>A: Airway</strong></td><td>ETT secured, length at the teeth recorded, cuff pressure checked, ETCO₂ trace present. <strong>If the airway may fail in transit, intubate before leaving.</strong> Suction done.</td></tr>
+            <tr><td><strong>B: Breathing</strong></td><td>On the <strong>transport ventilator for 10–15 min</strong> with an ABG checked. PaCO₂–ETCO₂ gap known. O₂ requirement calculated with 2× reserve. BVM + PEEP valve present.</td></tr>
+            <tr><td><strong>C: Circulation</strong></td><td>Two reliable IV lines (one accessible in transit), arterial line zeroed, infusions in syringe drivers with enough volume for the journey + 1 h, <strong>pre-drawn bolus vasopressor</strong>, bleeding controlled.</td></tr>
+            <tr><td><strong>D: Disability</strong></td><td>Adequate sedation and analgesia ± paralysis. Glucose checked. Pupils documented. Spine immobilised if indicated. EVD plan.</td></tr>
+            <tr><td><strong>E: Exposure &amp; everything else</strong></td><td>Patient warm and covered. Drains measured, emptied and secured. Urine bag emptied. NG tube on free drainage. Pressure areas protected.</td></tr>
+            <tr><td><strong>Equipment</strong></td><td>Batteries charged, mains leads packed, O₂ cylinders full and spare, monitor alarms on, defibrillator pads attached if at high risk, kit secured.</td></tr>
+            <tr><td><strong>Communication</strong></td><td>Destination ready (CT scanner free, receiving ICU bed confirmed), lift held, porters present, family informed, notes, imaging and drug chart travelling with the patient.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="ec"><p><strong>Highest-risk moments:</strong> the <strong>first few minutes of movement</strong> (bed-to-trolley, lifts, doorways), when disconnections and decompensation happen, and <strong>transfers on and off the scanner table</strong>.</p></div>
+    </section>
+
+    <section id="s5">
+      <span class="sb sbg">🫁 5 · Ventilation &amp; Oxygen on Transfer</span>
+      <h2>Never hand-bag a long transfer</h2>
+      <p><strong>Use a mechanical ventilator for every intubated patient.</strong> Manual bagging cannot deliver a constant tidal volume or a stable PaCO₂, which is dangerous in brain injury and ARDS. A self-inflating bag must still be carried in case the ventilator fails.</p>
+      <div class="mb"><div class="ml">Features of an ideal transport ventilator (Oh's Box 7.2)</div><ul>
+        <li>Small, light, robust, with a long battery life. <strong>Turbine-driven</strong>, so it can run on room air without high-pressure O₂.</li>
+        <li>FiO₂ variable from 0.21 to 1.0. PEEP, CPAP, SIMV and pressure support, variable I:E, and both pressure and volume modes.</li>
+        <li>NIV with leak compensation. Integrated monitoring with audible and visual alarms. <strong>Altitude-compensated.</strong></li>
+        <li>Economical on gas consumption, and suitable from neonates to adults.</li>
+      </ul></div>
+      <h3>How much oxygen do I need?</h3>
+      <div class="fs"><div class="fn" style="background:#1e6fd9;">1</div><div class="fb"><h4>Calculate the consumption</h4><p><strong>O₂ required (L) = [(Minute volume × FiO₂) + ventilator driving gas] × journey time (min)</strong>. Pneumatic ventilators can use ~1 L/min of driving gas; turbine ventilators use none.</p></div></div>
+      <div class="flow-arrow">▼</div>
+      <div class="fs"><div class="fn" style="background:#5b21b6;">2</div><div class="fb"><h4>Double it</h4><p>Allow at least <strong>2× the calculated amount</strong> (or +1 h on long transfers) for delays, stuck lifts, traffic and ventilator changes.</p></div></div>
+      <div class="flow-arrow">▼</div>
+      <div class="fs"><div class="fn" style="background:#9a3412;">3</div><div class="fb"><h4>Check the cylinder content</h4><p><strong>Cylinder content (L) ≈ water capacity (L) × gauge pressure (bar)</strong>. For example, a 10 L cylinder at 137 bar holds ~1370 L. <strong>Read the gauge</strong>: never assume it is full.</p></div></div>
+      <div class="ec"><p><strong>Worked example:</strong> MV 8 L/min, FiO₂ 0.6, turbine ventilator, 45-minute transfer. 8 × 0.6 × 45 = 216 L, so carry ≥ 432 L. A pneumatic ventilator adds 1 L/min × 45 = 45 L before doubling.</p></div>
+      <div class="ec"><p><strong>NIV and high-flow nasal oxygen</strong> are possible on modern transport ventilators, but <strong>gas consumption is very high</strong> with large leaks or flows of 40–60 L/min. Observe the patient on NIV before departure: <strong>intubating in a moving vehicle is far harder</strong> than intubating in the ICU. HMEs give adequate humidification for most transfers.</p></div>
+    </section>
+
+    <section id="s6">
+      <span class="sb sbc">🖥️ 6 · CT, MRI &amp; Theatre</span>
+      <h2>The common intrahospital destinations</h2>
+      <h3>CT scan</h3>
+      <ul class="tick-list">
+        <li>Agree the <strong>clinical question</strong> with the radiologist so one trip answers everything (e.g. CT head + C-spine + chest/abdomen in one session).</li>
+        <li><strong>Pressure-injectable access</strong> for contrast: a power-injectable PICC/CVC or a large-bore peripheral cannula. Standard multilumen CVCs are not suitable.</li>
+        <li><strong>Head-injured patients:</strong> movement, lying flat and PaCO₂ swings all raise ICP. Sedate adequately, keep the head midline, and match the transport ventilator to the ICU settings with the <strong>ETCO₂ target defined from an ABG</strong>.</li>
+        <li>Stable, monitored patients can be watched from outside the scan room with alarms on (radiation safety). <strong>Return to the ICU as soon as the scan is done.</strong></li>
+      </ul>
+      <h3>MRI</h3>
+      <ul class="tick-list">
+        <li>Higher risk than CT: <strong>long scans, immobility, and limited access</strong> to the patient.</li>
+        <li>Equipment is classed as <strong>MR Safe, MR Conditional or MR Unsafe</strong>. Ferromagnetic kit becomes a <strong>projectile</strong>, and the magnet is <strong>always on</strong>.</li>
+        <li>Options: MR-conditional ventilator, monitor and pumps; or leave non-compatible kit outside and run <strong>long extensions through a wave-guide</strong>, with an MR-compatible monitor inside.</li>
+        <li>Screen the patient (pacemakers, implants, PA catheters, temperature-probe Foleys, ECG electrodes, drug patches) and every staff member. Complete the MRI checklist <strong>before</strong> leaving the ICU.</li>
+      </ul>
+      <h3>Theatre and interventional radiology</h3>
+      <p>For theatre and complex IR, the <strong>anaesthetist who will give the anaesthetic should collect the patient</strong> from the ICU. Handover then happens in a controlled environment, and fewer people enter theatre. For simpler procedures the ICU team transfers and cares for the patient, so they must know the positioning, analgesia, complications and physiological targets.</p>
+    </section>
+
+    <section id="s7">
+      <span class="sb sbw">🛫 7 · Interhospital Transfer &amp; Retrieval</span>
+      <h2>Moving between hospitals</h2>
+      <p>As specialist care is centralised, more patients move between hospitals. <strong>Dedicated retrieval services</strong> have replaced "junior escort" transfers in many systems, and their outcomes are better.</p>
+      <div class="mb"><div class="ml">Retrieval clinical coordination</div><ul>
+        <li>A <strong>coordination centre</strong> (often co-located with ambulance control) triages referrals: advice only, transfer by ambulance, or a <strong>specialist retrieval team</strong>.</li>
+        <li><strong>Telemedicine</strong> supports the referring doctor before and during transport and avoids unnecessary retrievals.</li>
+        <li>Coordination tracks assets (road, rotary and fixed-wing) and delivers the patient to the <strong>most appropriate</strong> hospital, not merely the nearest.</li>
+      </ul></div>
+      <h3>Choosing the mode of transport</h3>
+      <div class="table-wrap">
+        <table class="drug-table">
+          <thead><tr><th>Mode</th><th>Typical range (Oh's)</th><th>Advantages</th><th>Limitations</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Road ambulance</strong></td><td>Up to ~60 km</td><td>Always available, can stop for procedures, most space per cost, safest for many patients</td><td>Slow over distance; traffic; acceleration and vibration</td></tr>
+            <tr><td><strong>Helicopter</strong> (rotary wing)</td><td>~60–200 km (useful "donut" 40–300 km)</td><td>Lands at hospital helipads with no road legs; fast in heavy traffic</td><td>Cramped, very noisy (no auscultation, intercom only), intubation almost impossible, weather-limited, expensive, unpressurised</td></tr>
+            <tr><td><strong>Fixed wing</strong> (aeroplane)</td><td>&gt;200 km (jets &gt;800–1000 km)</td><td>Fast, <strong>pressurised cabin</strong>, quieter, flies in more weather</td><td>Needs road legs at both ends; airport logistics</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>The choice also depends on availability, weather, urgency, the team's location and the referring hospital's capability. <strong>Bariatric patients</strong> may exceed aircraft weight, girth or stretcher limits.</p>
+      <div class="ec"><p><strong>Safety:</strong> the decision to fly rests <strong>entirely with the pilot</strong>. Give the pilot only the destination, <strong>not the clinical details</strong>, so clinical pressure cannot influence the go/no-go decision. Pressure on pilots has contributed to air-ambulance crashes.</p></div>
+    </section>
+
+    <section id="s8">
+      <span class="sb sbm">🏔️ 8 · Altitude Physiology</span>
+      <h2>What happens to your patient at height</h2>
+      <div class="table-wrap">
+        <table class="drug-table">
+          <thead><tr><th>Effect</th><th>Physics</th><th>Clinical consequence and action</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Hypoxia</strong></td><td>Barometric pressure falls, so inspired PO₂ falls at the same FiO₂</td><td>O₂-dependent patients desaturate on ascent. Monitor SpO₂; adjust FiO₂ ≈ FiO₂ × (P<sub>ground</sub> / P<sub>cabin</sub>).</td></tr>
+            <tr><td><strong>Gas expansion</strong></td><td><strong>Boyle's law</strong>: ~30–35% expansion at an 8000 ft cabin</td><td>Pneumothorax (drain it before flight), bowel obstruction (NG tube on free drainage), pneumocephalus, air embolism, intraocular gas. Check and adjust <strong>ETT cuff pressure</strong> (or fill the cuff with saline). Sengstaken balloons and air splints also expand.</td></tr>
+            <tr><td><strong>Cold</strong></td><td>Temperature falls ~2 °C per 1000 ft</td><td>Hypothermia: actively warm the patient</td></tr>
+            <tr><td><strong>Dryness</strong></td><td>Water vapour pressure falls</td><td>Dehydration and secretions on long flights. Humidify and give fluids.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p><strong>Cabin pressurisation</strong> creates a lower "cabin altitude". Air ambulances keep a cabin altitude of ~3000 ft while cruising at ~20,000 ft; airliners keep ~7000–9000 ft. Patients with trapped gas can be flown at <strong>sea-level cabin pressure</strong>, at the cost of lower cruising altitude, more turbulence and more fuel. Ask for it only when clinically needed.</p>
+      <div class="ec"><p><strong>Staff too:</strong> team members with upper respiratory infections (sinus and middle-ear barotrauma) or GI upset should not fly.</p></div>
+    </section>
+
+    <section id="s9">
+      <span class="sb sbd">🔧 9 · Drains, EVDs, IABP &amp; ECMO</span>
+      <h2>Device-specific rules</h2>
+      <ul class="tick-list">
+        <li><strong>Underwater-seal chest drains:</strong> <strong>never clamp them</strong>, and keep them <strong>below the level of the patient</strong>. On interhospital transfers, swap to a <strong>Heimlich-type flutter valve</strong> with a drainage bag.</li>
+        <li><strong>External ventricular drains:</strong> level accurately at the tragus. <strong>Clamp only for posture changes</strong>, e.g. just before laying the patient flat onto the CT table, and reopen as soon as the drain is re-levelled. Monitor ICP throughout.</li>
+        <li><strong>IABP:</strong> the console is bulky, with only a <strong>1–2 h internal battery</strong>. The vehicle must take the console securely and provide power, and the team must be able to troubleshoot alarms.</li>
+        <li><strong>ECMO:</strong> combine the <strong>ECMO team</strong> (circuit) with the <strong>retrieval team</strong> (logistics and transport). Ideally, refer patients likely to need ECMO <strong>early</strong>, before they become too unstable to move without it. See <a href="topic-ecmo.html">ECMO</a>.</li>
+        <li><strong>Children:</strong> specialist paediatric retrieval improves outcomes. Bring correctly sized kit, safe restraint (transport cots for small infants), thermoregulation, a parent travelling with the child, a dose calculator, and time-critical drugs (e.g. <strong>prostaglandin E1</strong> for duct-dependent heart disease).</li>
+      </ul>
+    </section>
+
+    <section id="s10">
+      <span class="sb sbe">💥 10 · Arrest in Transit &amp; Handover</span>
+      <h2>When it goes wrong, and when you arrive</h2>
+      <p>Cardiac arrest during interhospital transfer is uncommon, about <strong>0.42%</strong> in international registries. Some patients can only be stabilised at the destination (e.g. ongoing myocardial ischaemia), and transferring them is justified despite the risk. For these patients:</p>
+      <ul class="tick-list">
+        <li>Attach <strong>self-adhesive defibrillator pads before departure</strong>.</li>
+        <li>Keep IV access easy to reach and airway kit immediately at hand, and agree a <strong>team plan for arrest</strong> before leaving.</li>
+        <li>In a vehicle: stop, or call ahead. In an aircraft: <strong>declare a medical emergency</strong>, ask permission to leave the harness, and <strong>warn the pilot before charging or shocking</strong>.</li>
+        <li><strong>Mechanical CPR devices</strong> make compressions safer and more effective in a moving vehicle.</li>
+      </ul>
+      <h3>Handover</h3>
+      <p>Unless the patient needs immediate resuscitation, the retrieval team should have the <strong>receiving team's undivided attention</strong>. Use the local handover tool. If there isn't one, use <strong>ISOBAR</strong>:</p>
+      <div class="table-wrap">
+        <table class="drug-table">
+          <thead><tr><th>ISOBAR</th><th>Content</th><th>MIST (trauma)</th></tr></thead>
+          <tbody>
+            <tr><td><strong>I</strong> Introduction</td><td>Who you are, who the patient is</td><td><strong>M</strong>echanism of injury</td></tr>
+            <tr><td><strong>S</strong> Situation</td><td>Why they were transferred</td><td><strong>I</strong>njuries found or suspected</td></tr>
+            <tr><td><strong>O</strong> Observations</td><td>Current vitals and trends in transit</td><td><strong>S</strong>igns (vital signs)</td></tr>
+            <tr><td><strong>B</strong> Background</td><td>History, comorbidities, events</td><td><strong>T</strong>reatment given</td></tr>
+            <tr><td><strong>A</strong> Assessment</td><td>Your working diagnosis</td><td></td></tr>
+            <tr><td><strong>R</strong> Recommendations</td><td>Pending tasks, urgent concerns</td><td></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="s11">
+      <span class="sb sbd">🇮🇳 11 · The Indian Setting</span>
+      <h2>Practical realities</h2>
+      <p>India has few organised critical-care retrieval services. Most interhospital transfers use <strong>private or family-arranged ambulances</strong>, or public ambulance networks staffed by EMTs. Ambulance equipment, oxygen supply and escort competence vary widely. The principles in Oh's still apply; adapt them:</p>
+      <ul class="tick-list">
+        <li><strong>Inspect the ambulance yourself</strong> before handing over the patient: working suction, O₂ cylinders with gauges read, a mounted monitor and defibrillator, a power outlet for your ventilator and pumps, and a stretcher that locks.</li>
+        <li><strong>Send your own transport ventilator, monitor and syringe drivers</strong> if the ambulance has none. A "ventilated" patient should never be hand-bagged by an untrained attendant for hours.</li>
+        <li>For a level-3 patient, send a <strong>competent doctor (anaesthesia, ICU or EM trained) plus a nurse</strong>, not the most junior resident on duty.</li>
+        <li>Call the receiving hospital and <strong>confirm a named consultant and an ICU bed</strong> before leaving. Arriving in a crowded casualty with no bed is a dangerous delay.</li>
+        <li>Send a written <strong>transfer summary</strong>, imaging (CD or film), drug chart and blood-gas trend. Write the time of the last dose of each antibiotic, sedative and relaxant.</li>
+        <li>On long road journeys, plan for <strong>oxygen and battery for the whole route plus delays</strong>, and know the hospitals along the way.</li>
+      </ul>
+    </section>
+
+    <section id="s12">
+      <span class="sb sbe">🚫 12 · Common Mistakes</span>
+      <h2>How transfers go wrong</h2>
+      <ul class="cross-list">
+        <li>Moving an unstable patient for a scan that would not change management.</li>
+        <li>Leaving with an <strong>unsecured, borderline airway</strong>: "we'll intubate if needed" in a lift or ambulance.</li>
+        <li>Switching to the transport ventilator at the doorway, with no time to check gas exchange, and with ETCO₂ not on.</li>
+        <li><strong>Not reading the cylinder gauge</strong> and not calculating oxygen needs.</li>
+        <li>Trusting quoted battery life, and forgetting the mains cables.</li>
+        <li>Clamping chest drains, or lifting the drain bottle above the patient.</li>
+        <li>Leaving an EVD open while laying the patient flat, or clamped after the scan.</li>
+        <li>Too few infusion syringes, or no pre-drawn vasopressor, sedative and relaxant.</li>
+        <li>Sending the most junior doctor as escort with no experience of transport.</li>
+        <li>An incomplete handover, or one given to someone busy with another patient.</li>
+      </ul>
+    </section>
+
+    <section id="s13">
+      <span class="sb sbx">🎓 13 · Exam Pearls: DNB / NEET-SS</span>
+      <h2>High-yield one-liners</h2>
+      <div class="ec"><p><strong>Q: Minimum monitoring for intrahospital transfer of a ventilated patient?</strong><br>Continuous ETCO₂, SpO₂ and ECG, plus invasive or intermittent non-invasive BP. Ideally on a monitor that can defibrillate and pace.</p></div>
+      <div class="ec"><p><strong>Q: Pooled adverse-event rate in intrahospital transport?</strong><br>~26%, with ~1.5% life-threatening; about a third are equipment-related. Management changes in 40–50% of patients.</p></div>
+      <div class="ec"><p><strong>Q: Oxygen required for transfer?</strong><br>[(MV × FiO₂) + ventilator driving gas] × time, then doubled. Cylinder content ≈ water capacity × pressure (bar).</p></div>
+      <div class="ec"><p><strong>Q: Chest drain during transport?</strong><br>Never clamp it. Keep it below the patient. Use a Heimlich valve for interhospital or air transfer.</p></div>
+      <div class="ec"><p><strong>Q: Which gas law matters at altitude, and what does it affect?</strong><br>Boyle's law: trapped gas expands (pneumothorax, ETT cuff, bowel, pneumocephalus). Dalton's law: PiO₂ falls.</p></div>
+      <div class="ec"><p><strong>Q: Distance thresholds for transport mode (Oh's)?</strong><br>Road up to ~60 km, helicopter ~60–200 km, fixed wing &gt;200 km.</p></div>
+      <div class="ec"><p><strong>Q: Staffing for multiple-patient retrieval?</strong><br>n + 1.</p></div>
+      <div class="ec"><p><strong>Q: Expand ISOBAR and MIST.</strong><br>Identify/Introduction, Situation, Observations, Background, Assessment, Recommendation. Mechanism, Injuries, Signs, Treatment.</p></div>
+    </section>
+
+    <section id="s14">
+      <span class="sb sbc">⭐ 14 · Key Differences</span>
+      <h2>Side-by-side comparisons</h2>
+      <h3 class="difftitle">Intrahospital vs Interhospital Transfer</h3>
+      <div class="table-wrap">
+        <table class="drug-table">
+          <thead><tr><th>Feature</th><th>Intrahospital</th><th>Interhospital</th></tr></thead>
+          <tbody>
+            <tr><td>Commonest reason</td><td>Imaging (CT), theatre, IR</td><td>Higher or specialist care, capacity</td></tr>
+            <tr><td>Duration</td><td>Minutes</td><td>Hours</td></tr>
+            <tr><td>Backup</td><td>Help nearby</td><td>The team alone</td></tr>
+            <tr><td>Environment</td><td>Corridors, lifts, scanners</td><td>Vehicle motion, noise, altitude</td></tr>
+            <tr><td>Oxygen and battery margin</td><td>Modest</td><td>Critical: plan with reserve</td></tr>
+            <tr><td>Team</td><td>ICU doctor + nurse</td><td>Retrieval team (doctor + nurse or paramedic)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3 class="difftitle">Helicopter vs Fixed Wing</h3>
+      <div class="table-wrap">
+        <table class="drug-table">
+          <thead><tr><th>Feature</th><th>Helicopter</th><th>Fixed wing</th></tr></thead>
+          <tbody>
+            <tr><td>Range</td><td>40–300 km</td><td>&gt;200 km</td></tr>
+            <tr><td>Road legs</td><td>None, if there is a helipad</td><td>At both ends</td></tr>
+            <tr><td>Pressurised</td><td>No</td><td>Yes (cabin ~3000 ft)</td></tr>
+            <tr><td>Noise and space</td><td>Very noisy, cramped</td><td>Quieter, more room</td></tr>
+            <tr><td>Weather</td><td>More limited</td><td>Can fly in icing conditions</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3 class="difftitle">MR Safe vs MR Conditional vs MR Unsafe</h3>
+      <div class="table-wrap">
+        <table class="drug-table">
+          <thead><tr><th>Label</th><th>Meaning</th></tr></thead>
+          <tbody>
+            <tr><td><strong>MR Safe</strong></td><td>No hazard in any MR environment (non-metallic, non-conducting)</td></tr>
+            <tr><td><strong>MR Conditional</strong></td><td>Safe only under specified conditions (field strength, distance from the bore, settings)</td></tr>
+            <tr><td><strong>MR Unsafe</strong></td><td>A hazard in any MR environment: keep outside Zone IV</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="s15" class="references-section">
+      <span class="sb sbr">📚 15 · References</span>
+      <h2>References</h2>
+      <ol class="ref-list">
+        <li><strong>Fischer R, Mos K.</strong> Transport of critically ill patients. In: Oh's Intensive Care Manual. 2026; Chapter 7.</li>
+        <li><strong>Intensive Care Society &amp; Faculty of Intensive Care Medicine.</strong> Guidance on the transfer of the critically ill adult. London: ICS/FICM; 2019.</li>
+        <li><strong>Warren J, Fromm RE, Orr RA, et al.</strong> Guidelines for the inter- and intrahospital transport of critically ill patients. <em>Crit Care Med.</em> 2004;32:256–262.</li>
+        <li><strong>Australian and New Zealand College of Anaesthetists.</strong> PG52(A) Guideline for transport of critically ill patients. ANZCA; 2015.</li>
+        <li><strong>Murata M, Nakagawa N, Kawasaki T, et al.</strong> Adverse events during intrahospital transport of critically ill patients: a systematic review and meta-analysis. <em>Am J Emerg Med.</em> 2022;52:13–19.</li>
+        <li><strong>Bion JF, Wilson IH, Taylor PA.</strong> Transporting critically ill patients by ambulance: audit by sickness scoring. <em>BMJ.</em> 1988;296:170.</li>
+        <li><strong>Irwin RS, Lilly CM, Mayo PH, Rippe JM (eds).</strong> Irwin &amp; Rippe's Intensive Care Medicine. 9th ed. Wolters Kluwer; 2023.</li>
+      </ol>
+    </section>
+
+  </main>
+</div>
+<footer class="footer">
+  <div class="footer-inner">
+    <span class="footer-brand">Crit<span>Care</span>.in</span>
+    <ul class="footer-links"><li><a href="index.html">Home</a></li><li><a href="topics.html">Topics</a></li><li><a href="scores.html">Scores</a></li><li><a href="abg-calculator.html">ABG</a></li><li><a href="ai-tool.html">AI Tool</a></li></ul>
+    <p>© 2026 Dr. Anmol Srivastava · SGPGIMS Lucknow</p>
+  </div>
+</footer>
+  <nav class="mobile-nav-bar">
+    <a href="index.html"><span class="mn-icon">🏠</span>Home</a>
+    <a href="topics.html"><span class="mn-icon">📚</span>Topics</a>
+    <a href="abg-calculator.html"><span class="mn-icon">🩺</span>ABG</a>
+    <a href="scores.html"><span class="mn-icon">📊</span>Scores</a>
+    <a href="ai-tool.html"><span class="mn-icon">🤖</span>AI Tool</a>
+  </nav>
+  <script src="/pwa.js"></script>
+</body>
+</html>

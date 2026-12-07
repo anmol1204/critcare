@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+  <link rel="manifest" href="/manifest.json"/>
+  <meta name="theme-color" content="#1e6fd9"/>
+  <meta name="apple-mobile-web-app-capable" content="yes"/>
+  <meta name="apple-mobile-web-app-status-bar-style" content="default"/>
+  <meta name="apple-mobile-web-app-title" content="CritCare"/>
+  <link rel="apple-touch-icon" href="/icon-apple.png"/>
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"/>
+  <title>Recognising Deterioration &amp; Rapid Response Systems — CritCare.in</title>
+  <meta name="description" content="Failure to rescue, the three limbs of a rapid response system, track-and-trigger tools, the full NEWS2 chart and response thresholds, MET calling criteria, how to run an RRT call, quality metrics, the evidence (MERIT, SCCM 2023) and building rapid response in an Indian hospital. Led by Oh's Intensive Care Manual (2026)." />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="shared.css"/>
+  <script src="darkmode.js"></script>
+  <script src="access.js"></script>
+  <script type="module" src="cc-cloud.js"></script>
+  <style>
+    .bq{border-left:3px solid var(--blue);padding:.8rem 1.2rem;margin:1rem 0;background:var(--bg-alt);border-radius:0 8px 8px 0;}
+    .bq p{font-size:.9rem;color:var(--slate);line-height:1.7;margin:0;font-style:italic;}
+    .bq cite{font-size:.75rem;font-weight:700;color:var(--blue);font-style:normal;display:block;margin-top:.4rem;}
+    .mb{background:linear-gradient(135deg,#f5f3ff,#ede9fe);border:1px solid #c4b5fd;border-radius:10px;padding:1.2rem;margin:1.2rem 0;}
+    .mb .ml{font-size:.7rem;font-weight:800;text-transform:uppercase;letter-spacing:.1em;color:#5b21b6;margin-bottom:.6rem;}
+    .mb p,.mb ul{font-size:.9rem;color:#3b0764;line-height:1.75;margin:0;}
+    .mb ul{padding-left:1.2rem;}
+    .mb strong{color:#4c1d95;}
+    .mc{background:#fef2f2;border:1px solid #fecaca;border-radius:10px;padding:1rem 1.2rem;margin:.5rem 0;}
+    .mc .ml2{font-size:.68rem;font-weight:700;color:#991b1b;text-transform:uppercase;letter-spacing:.08em;margin-bottom:.4rem;}
+    .mc p{font-size:.88rem;color:#7f1d1d;line-height:1.7;margin:0;}
+    .ec{background:#eff6ff;border:1px solid #bfdbfe;border-radius:10px;padding:.9rem 1.1rem;margin:.4rem 0;}
+    .ec p{font-size:.88rem;color:#1e40af;line-height:1.7;margin:0;}
+    .ec strong{color:#1e3a8a;}
+    .sb{display:inline-flex;align-items:center;gap:.5rem;font-size:.68rem;font-weight:800;text-transform:uppercase;letter-spacing:.1em;padding:.3rem .8rem;border-radius:20px;margin-bottom:.8rem;}
+    .sbw{background:#dbeafe;color:#1e40af;}.sbm{background:#ede9fe;color:#5b21b6;}.sbg{background:#dcfce7;color:#166534;}.sbd{background:#ffedd5;color:#9a3412;}.sbf{background:#f0fdf4;color:#14532d;border:1px solid #86efac;}.sbe{background:#fee2e2;color:#991b1b;}.sbx{background:#fef9c3;color:#854d0e;}.sbc{background:#cffafe;color:#155e75;}.sbr{background:var(--bg-alt);color:var(--slate);border:1px solid var(--line);}
+    .fs{display:flex;gap:.8rem;align-items:flex-start;margin-bottom:.8rem;}
+    .fn{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.9rem;color:#fff;flex-shrink:0;margin-top:.2rem;}
+    .fb{background:var(--bg-alt);border:1px solid var(--line);border-radius:10px;padding:1rem 1.2rem;flex:1;}
+    .fb h4{font-size:.88rem;font-weight:700;color:var(--ink);margin-bottom:.4rem;}
+    .fb p,.fb ul{font-size:.85rem;color:var(--slate);line-height:1.7;margin:0;}
+    .fb ul{padding-left:1.1rem;}
+    .fb strong{color:var(--ink);}
+    .flow-arrow{text-align:center;color:var(--blue);font-size:1.2rem;margin:.1rem 0;}
+    .diff-intro{background:linear-gradient(135deg,#ecfeff,#cffafe);border:1px solid #67e8f9;border-radius:12px;padding:1.1rem 1.3rem;margin:1rem 0 1.4rem;}
+    .diff-intro p{font-size:.9rem;color:#155e75;line-height:1.7;margin:0;}
+    .diff-intro strong{color:#0e7490;}
+    .tick-list,.cross-list{list-style:none;padding-left:0;margin:.4rem 0;}
+    .tick-list li,.cross-list li{position:relative;padding-left:1.6rem;margin-bottom:.5rem;font-size:.9rem;color:var(--slate);line-height:1.65;}
+    .tick-list li::before{content:"✓";position:absolute;left:0;color:#16a34a;font-weight:800;}
+    .cross-list li::before{content:"✕";position:absolute;left:0;color:#dc2626;font-weight:800;}
+    .tick-list strong,.cross-list strong{color:var(--ink);}
+    h3.difftitle{margin-top:1.6rem;}
+  </style>
+  <script src="app-native.js" defer></script>
+</head>
+<body>
+<nav class="nav">
+  <a href="index.html" class="nav-brand"><span class="nav-mark">🫀</span><span class="nav-name">Crit<span>Care</span>.in</span></a>
+  <ul class="nav-menu" id="menu">
+    <li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li>
+    <li><a href="topics.html" class="active">Topics</a></li>
+    <li><a href="scores.html">Scores</a></li><li><a href="abg-calculator.html">ABG</a></li><li><a href="drug-reference.html">Drugs</a></li>
+    <li><a href="ai-tool.html">AI Tool</a></li>
+    <li><a href="dnb.html">DNB Papers</a></li><li><a href="login.html" class="nav-cta">Login</a></li>
+  </ul>
+  <button class="dm-toggle" id="dmToggle" onclick="toggleDarkMode()"><span class="dm-icon">🌙</span><span class="dm-label">Dark Mode</span></button>
+  <button class="nav-toggle" onclick="document.getElementById('menu').classList.toggle('open')">☰</button>
+</nav>
+
+<header class="topic-hero">
+  <div class="wrap">
+    <div class="breadcrumb"><a href="index.html">Home</a> › <a href="topics.html">Topics</a> › Recognising Deterioration &amp; Rapid Response Systems</div>
+    <h1>🚨 Recognising Deterioration &amp; Rapid Response Systems</h1>
+    <div class="guideline-row">
+      <span class="gbadge sccm">Oh's Manual 2026 · Ch 2</span>
+      <span class="gbadge esicm">SCCM Deterioration Guideline 2023</span>
+      <span class="gbadge isccm">RCP NEWS2 2017</span>
+    </div>
+    <div class="topic-hero-meta">
+      <span class="topic-tag red">Failure to rescue</span>
+      <span class="topic-tag">NEWS2 &amp; track-and-trigger</span>
+      <span class="topic-tag">MET / RRT / Outreach</span>
+      <span class="topic-updated">Led by Oh's Intensive Care Manual · with SCCM 2023 &amp; Irwin &amp; Rippe</span>
+    </div>
+    <div class="topic-reviewed"><span class="tr-ic">📅</span> Last reviewed <strong>December 2026</strong> · Next review June 2027 · Compiled by <strong>Dr. Anmol Srivastava</strong> <span class="tr-cred">Anaesthesia, Emergency Medicine &amp; Critical Care Medicine</span> · Reviewed by <strong>Dr. Tanya Chawla</strong> <span class="tr-cred">Anaesthesia &amp; Critical Care</span></div>
+  </div>
+</header>
+
+<div class="topic-layout">
+  <aside class="topic-sidebar">
+    <nav class="toc">
+      <div class="toc-title">On this page</div>
+      <ul class="toc-list">
+        <li><a href="#s1">1. Failure to rescue</a></li>
+        <li><a href="#s2">2. The rapid response system</a></li>
+        <li><a href="#s3">3. Track-and-trigger systems</a></li>
+        <li><a href="#s4">4. NEWS2 in detail</a></li>
+        <li><a href="#s5">5. MET criteria &amp; "worried"</a></li>
+        <li><a href="#s6">6. Attending an RRT call</a></li>
+        <li><a href="#s7">7. Measuring the system</a></li>
+        <li><a href="#s8">8. The evidence</a></li>
+        <li><a href="#s9">9. Emerging trends</a></li>
+        <li><a href="#s10">10. Building it in an Indian hospital</a></li>
+        <li><a href="#s11">11. Common mistakes</a></li>
+        <li><a href="#s12">12. Exam pearls</a></li>
+        <li><a href="#s13">⭐ 13. Key differences</a></li>
+        <li><a href="#s14">14. References</a></li>
+      </ul>
+      <a href="topics.html" class="toc-back">← All topics</a>
+    </nav>
+  </aside>
+  <main class="topic-content">
+
+    <section id="s1">
+      <span class="sb sbw">⏱️ 1 · Failure to Rescue</span>
+      <h2>Critical illness starts on the ward</h2>
+      <div class="bq">
+        <p>"Deteriorating patients can be identified by careful monitoring of physiological signs. Timely escalation to critical care should improve outcomes. Effective responses to acute deterioration are often hindered by human factors."</p>
+        <cite>Key principles, Oh's Intensive Care Manual (2026), Ch 2.</cite>
+      </div>
+      <p>Hospital patients are older, frailer and more complex than before, and ICU beds are scarce, so many high-risk patients stay on wards. There, vital signs are often measured by the least trained staff, and junior doctors cover many patients overnight.</p>
+      <ul class="tick-list">
+        <li>Of patients admitted to the ICU, those coming <strong>from the wards have the highest mortality</strong>, higher than those coming from the ED or theatre.</li>
+        <li><strong>Suboptimal care before ICU transfer is common</strong> and is linked to worse outcomes. In one UK national review, many patients had <strong>up to 72 hours of physiological instability</strong> before transfer to the ICU.</li>
+        <li>Most in-hospital cardiac arrests are <strong>not sudden</strong>. In Schein's classic series, 84% of patients had documented deterioration in the 8 hours before the arrest.</li>
+        <li>About <strong>a quarter of "ICU deaths" happen after discharge back to the ward</strong>.</li>
+        <li>In a UK case-note review of 1000 deaths, about 5% were judged to have had a ≥50% chance of being prevented. Most of these patients were elderly and frail, with an expected survival of less than a year.</li>
+      </ul>
+      <div class="mb"><div class="ml">The 5 failures of "failure to rescue" (Oh's)</div><p>A patient who stays unstable for a long time before anyone responds effectively has suffered <strong>failure to rescue</strong>. It breaks down into five links, and each one is a place to intervene:</p>
+        <ol>
+          <li><strong>Record</strong>: vital signs not measured, or measured incompletely. Respiratory rate is the most often missed.</li>
+          <li><strong>Recognise</strong>: abnormal values not understood as abnormal.</li>
+          <li><strong>Report</strong>: recognised but not escalated, due to hierarchy, fear of "bothering" seniors, or the night shift.</li>
+          <li><strong>Respond</strong>: escalated, but the response is late, junior or ineffective.</li>
+          <li><strong>Repeat</strong>: the monitor–recognise–respond cycle is not repeated after the first intervention.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="s2">
+      <span class="sb sbm">🔗 2 · The Rapid Response System</span>
+      <h2>"Critical care without walls"</h2>
+      <p>A <strong>rapid response system (RRS)</strong> is a whole-hospital system that brings critical care skills to the patient, wherever they are. Its aim is <em>equity of care for all critically ill patients, irrespective of location</em>. It began with Australian medical emergency teams in the 1990s, then UK critical care outreach in 2000 and the US Institute for Healthcare Improvement campaign. It is now mandated by law in places as different as Japan and the Netherlands.</p>
+      <div class="fs"><div class="fn" style="background:#1e6fd9;">A</div><div class="fb"><h4>Afferent limb: detection &amp; triggering</h4><p>Vital-sign monitoring, a <strong>track-and-trigger</strong> tool (e.g. NEWS2 or MET criteria) and an agreed escalation policy. This is the limb that fails most often.</p></div></div>
+      <div class="flow-arrow">▼</div>
+      <div class="fs"><div class="fn" style="background:#9a3412;">E</div><div class="fb"><h4>Efferent limb: the response</h4><p>A designated team (MET, RRT or outreach) that can come <strong>immediately</strong>, assess, resuscitate, triage to a higher level of care, or set limits of treatment.</p></div></div>
+      <div class="flow-arrow">▼</div>
+      <div class="fs"><div class="fn" style="background:#166534;">G</div><div class="fb"><h4>Administrative / governance limb</h4><p>Data collection, audit, education and feedback. This turns individual calls into system learning.</p></div></div>
+      <h3>Team models</h3>
+      <div class="table-wrap">
+        <table class="drug-table">
+          <thead><tr><th>Model</th><th>Typical lead</th><th>Way of working</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Medical Emergency Team (MET)</strong><br><small>Australia</small></td><td>Physician (ICU registrar ± medical registrar)</td><td><strong>"Ramp-down"</strong>: a prescriber is present from the start and de-escalates as appropriate. Can be called by anyone, bypassing hierarchy.</td></tr>
+            <tr><td><strong>Rapid Response Team (RRT)</strong><br><small>USA</small></td><td>Critical care nurse ± respiratory therapist</td><td><strong>"Ramp-up"</strong>: a nurse-led first response that summons a physician if needed.</td></tr>
+            <tr><td><strong>Critical Care Outreach Team (CCOT)</strong><br><small>UK</small></td><td>Critical care nurses</td><td><strong>Proactive</strong> as well as reactive: reviews at-risk patients, follows up ICU discharges, and educates ward staff.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="mb"><div class="ml">Functions of critical care outreach (Oh's Box 2.1)</div><ul>
+        <li>Identify at-risk patients, and support ward staff caring for them and for patients recovering from critical illness.</li>
+        <li>Provide referral pathways and immediate expert resuscitation skills.</li>
+        <li>Make timely transfer to critical care easier when it is needed.</li>
+        <li>Educate ward staff in recognising deterioration and in how to get help promptly.</li>
+        <li>Support patients and families after discharge, and audit and improve standards of acute care across the hospital.</li>
+      </ul></div>
+    </section>
+
+    <section id="s3">
+      <span class="sb sbd">📈 3 · Track-and-Trigger Systems</span>
+      <h2>Turning vital signs into action</h2>
+      <p>Abnormal physiology predicts adverse outcome. This is the same relationship that APACHE is built on (see <a href="topic-severity-scoring.html">Severity Scoring</a>). A track-and-trigger system <strong>tracks</strong> an agreed set of vital signs (SpO₂, pulse, BP, temperature, consciousness ± urine output and pain) and <strong>triggers</strong> a defined response when a threshold is crossed.</p>
+      <div class="table-wrap">
+        <table class="drug-table">
+          <thead><tr><th>Type (Oh's Box 2.2)</th><th>Tracking</th><th>Trigger</th><th>Example</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Single-parameter</strong></td><td>Periodic basic vital signs</td><td>Any one extreme value</td><td>MET criteria</td></tr>
+            <tr><td><strong>Multiple-parameter</strong></td><td>Periodic basic vital signs</td><td>Two or more extreme values</td><td>Some local "call criteria"</td></tr>
+            <tr><td><strong>Aggregate weighted score</strong></td><td>Each value is weighted and summed</td><td>Total score reaches a threshold</td><td>NEWS2, MEWS</td></tr>
+            <tr><td><strong>Combination</strong></td><td>Weighted score plus single-parameter overrides</td><td>Either</td><td>NEWS2 with its "red score" (3 in one parameter)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Single-parameter systems are <strong>simple and specific</strong> but trigger late. Aggregate scores detect <strong>gradual, multi-system drift</strong> earlier and can be trended over time, at the cost of arithmetic and more false alarms.</p>
+      <p><strong>Beyond vital signs:</strong> validated alternatives include laboratory-only scores, combined lab and vital-sign scores, and structured <strong>nurse-worry</strong> tools. The Dutch Early Nurse Worry Indicator Score (DENWIS) captures signs such as noisy breathing, colour change, agitation and "nurse intuition". A 10-item nurse-intuition scale predicted deterioration within 24 h with excellent discrimination.</p>
+    </section>
+
+    <section id="s4">
+      <span class="sb sbg">🧮 4 · NEWS2 in Detail</span>
+      <h2>The National Early Warning Score 2 (RCP 2017)</h2>
+      <p>NEWS (2012) was the UK's attempt to <strong>standardise</strong> one score across all hospitals and ambulances. NEWS2 (2017) added a <strong>second SpO₂ scale</strong> for patients with hypercapnic respiratory failure and scores <strong>new confusion</strong> as an abnormal level of consciousness (ACVPU). <a href="scores.html">Calculate it on the Scores page →</a></p>
+      <div class="table-wrap">
+        <table class="drug-table">
+          <thead><tr><th>Parameter</th><th>3</th><th>2</th><th>1</th><th>0</th><th>1</th><th>2</th><th>3</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Resp rate</strong> /min</td><td>≤8</td><td></td><td>9–11</td><td>12–20</td><td></td><td>21–24</td><td>≥25</td></tr>
+            <tr><td><strong>SpO₂ Scale 1</strong> %</td><td>≤91</td><td>92–93</td><td>94–95</td><td>≥96</td><td></td><td></td><td></td></tr>
+            <tr><td><strong>SpO₂ Scale 2</strong> %<br><small>target 88–92%</small></td><td>≤83</td><td>84–85</td><td>86–87</td><td>88–92<br>≥93 on air</td><td>93–94 on O₂</td><td>95–96 on O₂</td><td>≥97 on O₂</td></tr>
+            <tr><td><strong>Air or oxygen?</strong></td><td></td><td>Oxygen</td><td></td><td>Air</td><td></td><td></td><td></td></tr>
+            <tr><td><strong>Systolic BP</strong> mmHg</td><td>≤90</td><td>91–100</td><td>101–110</td><td>111–219</td><td></td><td></td><td>≥220</td></tr>
+            <tr><td><strong>Pulse</strong> /min</td><td>≤40</td><td></td><td>41–50</td><td>51–90</td><td>91–110</td><td>111–130</td><td>≥131</td></tr>
+            <tr><td><strong>Consciousness</strong></td><td></td><td></td><td></td><td>Alert</td><td></td><td></td><td>New confusion, V, P or U</td></tr>
+            <tr><td><strong>Temperature</strong> °C</td><td>≤35.0</td><td></td><td>35.1–36.0</td><td>36.1–38.0</td><td>38.1–39.0</td><td>≥39.1</td><td></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3>Clinical response to the score</h3>
+      <div class="table-wrap">
+        <table class="drug-table">
+          <thead><tr><th>NEWS2</th><th>Risk</th><th>Minimum observations</th><th>Response</th></tr></thead>
+          <tbody>
+            <tr><td><strong>0</strong></td><td>Low</td><td>12-hourly</td><td>Continue routine monitoring</td></tr>
+            <tr><td><strong>1–4</strong></td><td>Low</td><td>4–6-hourly</td><td>Registered nurse assesses and decides whether to increase frequency or escalate</td></tr>
+            <tr><td><strong>3 in any single parameter</strong> ("red score")</td><td>Low–medium</td><td>Hourly</td><td>Urgent ward-based review by a clinician</td></tr>
+            <tr><td><strong>5–6</strong></td><td>Medium</td><td>Hourly</td><td><strong>Urgent</strong> response by a clinician competent in acute illness. <strong>Key threshold: consider sepsis.</strong></td></tr>
+            <tr><td><strong>≥7</strong></td><td>High</td><td>Continuous</td><td><strong>Emergency</strong> response by a team with critical care skills, including airway management; consider transfer to HDU/ICU</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="ec"><p><strong>Scale 2 is opt-in.</strong> Use it only when a clinician has <em>documented</em> a target SpO₂ of 88–92% for confirmed hypercapnic respiratory failure, e.g. COPD with a raised PaCO₂ on blood gas. Using it by default for every COPD patient under-scores hypoxaemia.</p></div>
+      <div class="ec"><p><strong>Sepsis screening:</strong> the Surviving Sepsis Campaign (2021) recommends <strong>against qSOFA as a single screening tool</strong>, compared with NEWS, MEWS or SIRS. qSOFA is specific but insensitive. It was derived to predict mortality, not to detect sepsis.</p></div>
+    </section>
+
+    <section id="s5">
+      <span class="sb sbd">🚩 5 · MET Criteria &amp; "Worried"</span>
+      <h2>Single-parameter calling criteria</h2>
+      <p>Australian METs trigger on a <strong>single markedly deranged value</strong>, plus staff concern. These are the criteria used in the MERIT trial (Oh's Table 2.2):</p>
+      <div class="table-wrap">
+        <table class="drug-table">
+          <thead><tr><th>Domain</th><th>Call the MET if…</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Airway</strong></td><td>Threatened</td></tr>
+            <tr><td><strong>Breathing</strong></td><td>RR &lt;5 or &gt;36/min, or respiratory arrest</td></tr>
+            <tr><td><strong>Circulation</strong></td><td>Pulse &lt;40 or &gt;140/min; systolic BP &lt;90 mmHg</td></tr>
+            <tr><td><strong>Neurology</strong></td><td>Sudden fall in consciousness (GCS fall &gt;2 points); repeated or prolonged seizures</td></tr>
+            <tr><td><strong>Other</strong></td><td><strong>Any patient you are seriously worried about</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="mb"><div class="ml">The "worried" criterion</div><p>"Worried" is a <strong>legitimate, stand-alone trigger</strong>. Experienced nurses often sense deterioration before the numbers change: the patient looks grey, is restless, "not themselves", or has noisy breathing. A good system protects the person who calls on worry alone and <strong>never criticises a call made in good faith</strong>.</p></div>
+    </section>
+
+    <section id="s6">
+      <span class="sb sbf">🏃 6 · Attending an RRT / MET Call</span>
+      <h2>The first 15 minutes at the bedside</h2>
+      <div class="fs"><div class="fn" style="background:#1e6fd9;">1</div><div class="fb"><h4>Arrive, introduce, take a 30-second handover</h4><p>Who is the patient, what triggered the call, what has been done so far? Check the <strong>resuscitation status and any documented limits</strong> straight away.</p></div></div>
+      <div class="flow-arrow">▼</div>
+      <div class="fs"><div class="fn" style="background:#5b21b6;">2</div><div class="fb"><h4>ABCDE: assess and treat together</h4><p>Airway, Breathing (RR, SpO₂, work of breathing, ABG), Circulation (perfusion, CRT, lactate, IV access, fluid bolus if appropriate), Disability (ACVPU/GCS, glucose, pupils), Exposure (bleeding, rash, wounds, drains, drug chart). The bedside examination is in <a href="topic-clinical-assessment.html">Clinical Assessment</a>.</p></div></div>
+      <div class="flow-arrow">▼</div>
+      <div class="fs"><div class="fn" style="background:#9a3412;">3</div><div class="fb"><h4>Think: why is this patient deteriorating?</h4><p>The common culprits are <strong>sepsis, hypovolaemia or bleeding, respiratory failure (pneumonia, pulmonary oedema, PE), arrhythmia, drugs (opioids, sedatives), and metabolic causes (glucose, Na⁺, K⁺)</strong>. Start time-critical therapy now: antibiotics within 1 h for septic shock, oxygen, reversal agents.</p></div></div>
+      <div class="flow-arrow">▼</div>
+      <div class="fs"><div class="fn" style="background:#166534;">4</div><div class="fb"><h4>Decide on one of three outcomes</h4><p><strong>(a) Stay on the ward</strong> with a written plan, explicit triggers for re-calling, and a reassessment time. <strong>(b) Escalate</strong> to HDU/ICU (see <a href="topic-transport.html">Transport</a>). <strong>(c) Set limits</strong>: a goals-of-care discussion, DNACPR, or a palliative focus where appropriate.</p></div></div>
+      <div class="flow-arrow">▼</div>
+      <div class="fs"><div class="fn" style="background:#155e75;">5</div><div class="fb"><h4>Communicate and document</h4><p>Hand back to the parent team using <strong>SBAR</strong>, document the plan, and arrange <strong>follow-up</strong>. The "repeat" link is where systems quietly fail.</p></div></div>
+      <div class="mb"><div class="ml">SBAR: the structured referral</div><ul>
+        <li><strong>S</strong>ituation: "I'm calling about Mr X, bed 12. His NEWS2 is 8, and I'm worried he's septic."</li>
+        <li><strong>B</strong>ackground: day 3 after a Whipple's, on piperacillin-tazobactam, was stable yesterday.</li>
+        <li><strong>A</strong>ssessment: RR 28, SpO₂ 91% on 4 L, BP 86/50, lactate 4.2, new confusion.</li>
+        <li><strong>R</strong>ecommendation: "I need you to see him within 15 minutes. I think he needs ICU."</li>
+      </ul></div>
+      <div class="ec"><p><strong>About a quarter to a third of calls end in a new treatment limit.</strong> In a 51-hospital, 5-country study, 24% of RRS referrals were transferred urgently to the ICU, new treatment limits were set in 28% of those not transferred, and mortality was 10.1% at just 24 h. The SCCM 2023 guideline therefore <strong>suggests that responders be skilled in eliciting goals of care</strong>.</p></div>
+    </section>
+
+    <section id="s7">
+      <span class="sb sbc">📊 7 · Measuring the System</span>
+      <h2>The administrative limb</h2>
+      <p>An RRS that does not measure itself cannot improve. Oh's recommends collecting:</p>
+      <ul class="tick-list">
+        <li><strong>Process metrics:</strong> number of calls and follow-ups; time, location and trigger of each call; admission type; resuscitation status; interventions; outcome. Also the completeness of observations, the timeliness of escalation, and the speed of response.</li>
+        <li><strong>"Score-to-door" time:</strong> from the patient triggering to arrival in the ICU, or to ICU-level treatment starting on the ward.</li>
+        <li><strong>Outcomes:</strong> cardiac arrests, unplanned ICU admissions, and unexpected deaths.</li>
+      </ul>
+      <div class="mb"><div class="ml">2018 international consensus: 10 quality metrics (key ones)</div><ul>
+        <li><strong>Essential:</strong> the number of cardiac arrests, and the <strong>proportion preceded by documented abnormal vital signs in the previous 24 h</strong>. These are the arrests that a working RRS should have prevented.</li>
+        <li>Timeliness of the response to abnormal vital signs, and of ICU-type treatment.</li>
+        <li><strong>Direct patient and family access</strong> to the RRT.</li>
+      </ul></div>
+      <div class="ec"><p><strong>"MET dose":</strong> several studies show an <strong>inverse relationship between the number of RRS calls and cardiac arrests</strong>. More calls mean earlier detection, and more timely DNACPR and palliative decisions. A high call rate is a sign of a healthy system, not an overloaded one.</p></div>
+    </section>
+
+    <section id="s8">
+      <span class="sb sbw">🔬 8 · The Evidence</span>
+      <h2>Does an RRS work?</h2>
+      <div class="table-wrap">
+        <table class="drug-table">
+          <thead><tr><th>Study</th><th>Design</th><th>Finding</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Priestley et al.</strong> (UK, 2004)</td><td>RCT: phased introduction of 24-h outreach to 16 wards</td><td><strong>Reduced in-hospital mortality</strong> on wards where outreach was running</td></tr>
+            <tr><td><strong>MERIT</strong> (Hillman et al., Lancet 2005)</td><td>Cluster RCT, 23 Australian hospitals</td><td><strong>No difference</strong> in the composite of arrests, unplanned ICU admissions and unexpected deaths. Only <strong>30%</strong> of patients meeting the criteria actually had a MET call. Outcomes improved in both arms, most in hospitals with the weakest baseline.</td></tr>
+            <tr><td><strong>Australian interrupted time series</strong> (~10 million patients, 232 hospitals)</td><td>Population study after RRS roll-out</td><td>Progressive fall in failure to rescue, arrests and mortality, with some benefits appearing only in later years</td></tr>
+            <tr><td><strong>ICU follow-up cohort</strong> (5924 patients)</td><td>Matched cohort</td><td>Outreach follow-up after ICU discharge <strong>reduced length of stay and mortality</strong></td></tr>
+            <tr><td><strong>SCCM 2023 meta-analysis</strong></td><td>6 RCTs + 112 before–after studies</td><td>Pooled RCTs: <strong>mortality reduced (RR 0.74, 95% CI 0.66–0.83)</strong>; non-ICU arrests reduced (moderate certainty)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p><strong>Why MERIT was "negative":</strong> the control hospitals also improved (contamination and secular trends), the system was under-used (70% of eligible patients were never called for), and the trial ran for only 6 months. The lesson Oh's draws is that <strong>a whole-system approach is essential, and changing a hospital takes time</strong>.</p>
+      <h3>SCCM Guidelines on Clinical Deterioration Outside the ICU (2023)</h3>
+      <div class="table-wrap">
+        <table class="drug-table">
+          <thead><tr><th>#</th><th>Recommendation</th><th>Strength</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>Ward staff should obtain a <strong>complete and accurate set of vital signs</strong> when ordered or when concerned, and escalate significant abnormalities urgently</td><td>Good practice statement</td></tr>
+            <tr><td>2</td><td>Routine <strong>continuous vital-sign monitoring</strong> for unselected ward patients</td><td>No recommendation</td></tr>
+            <tr><td>3</td><td>Focused <strong>education</strong> of ward clinicians in recognising early deterioration</td><td>Conditional, low certainty</td></tr>
+            <tr><td>4A</td><td>Patients, families and care partners should be empowered to <strong>alert the RRS</strong></td><td>Good practice statement</td></tr>
+            <tr><td>4B</td><td>Incorporate <strong>family concern</strong> into early warning systems</td><td>Conditional, low certainty</td></tr>
+            <tr><td><strong>5</strong></td><td><strong>Hospital-wide RRS (RRT/MET) with explicit activation criteria</strong></td><td><strong>Strong, moderate certainty</strong></td></tr>
+            <tr><td>6</td><td>Physician-led vs nurse-led; prescriber vs non-prescriber lead</td><td>No recommendation</td></tr>
+            <tr><td>7A</td><td>Palliative care personnel as part of the team</td><td>No recommendation</td></tr>
+            <tr><td>7B</td><td>Responders should have expertise in <strong>eliciting goals of care</strong></td><td>Conditional, low certainty</td></tr>
+            <tr><td>8</td><td>A <strong>quality improvement</strong> process should be part of every RRS</td><td>Good practice statement</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="s9">
+      <span class="sb sbm">🔭 9 · Emerging Trends</span>
+      <h2>Where rapid response is heading</h2>
+      <ul class="tick-list">
+        <li><strong>Two-tier response:</strong> the parent team gives a defined first response, and the MET is called only for more severe illness. This addresses rising demand and the worry that RRTs deskill ward staff.</li>
+        <li><strong>Human factors:</strong> hierarchy, fixed mental models and poorly designed observation charts all cause failure to rescue. Chart design alone changes how reliably deterioration is detected.</li>
+        <li><strong>Automation:</strong> continuous or semi-continuous wireless monitoring with automatic EWS calculation and alerts. The SCCM 2023 panel found the evidence for routine use in unselected patients insufficient.</li>
+        <li><strong>Machine-learning early warning:</strong> Escobar et al. (NEJM 2020, Advance Alert Monitor, 19 hospitals) and Winslow et al. (eCART, multicentre) showed <strong>lower mortality</strong> in at-risk patients when algorithmic alerts were linked to a clinical response pathway.</li>
+        <li><strong>Patient and family-activated escalation:</strong> the Lewis Blackman Act (USA), <strong>Ryan's Rule</strong> (Queensland), <strong>Call 4 Concern</strong> and, more recently, <strong>Martha's Rule</strong> (NHS England, 2024) let those who know the patient best call for a review directly.</li>
+      </ul>
+    </section>
+
+    <section id="s10">
+      <span class="sb sbd">🇮🇳 10 · Building It in an Indian Hospital</span>
+      <h2>From "code blue" to true rapid response</h2>
+      <p>Most Indian hospitals have a <strong>code-blue team that responds to cardiac arrest</strong>. Far fewer have a team that responds <em>before</em> the arrest. High patient-to-nurse ratios, observations charted by attendants or trainees, and few HDU beds make the afferent limb especially fragile. A pragmatic, staged approach (Oh's) is:</p>
+      <div class="fs"><div class="fn" style="background:#1e6fd9;">1</div><div class="fb"><h4>Educate</h4><p>Teach ward nurses and residents recognition of deterioration (ABCDE, NEWS2) and <strong>exactly whom to call, and how</strong>. Make respiratory rate a counted, 60-second vital sign.</p></div></div>
+      <div class="flow-arrow">▼</div>
+      <div class="fs"><div class="fn" style="background:#5b21b6;">2</div><div class="fb"><h4>Introduce a track-and-trigger chart</h4><p>A colour-banded NEWS2 observation chart with a <strong>printed escalation ladder</strong> and phone number on the chart itself. Start with high-risk wards: post-operative, medical, and ICU step-down.</p></div></div>
+      <div class="flow-arrow">▼</div>
+      <div class="fs"><div class="fn" style="background:#9a3412;">3</div><div class="fb"><h4>Extend the code-blue team into a pre-arrest team</h4><p>Use the same pager and an extended remit: call at NEWS2 ≥7, on a MET criterion, or when worried. Add <strong>ICU step-down follow-up</strong>, then grow the hours and the wards covered.</p></div></div>
+      <div class="flow-arrow">▼</div>
+      <div class="fs"><div class="fn" style="background:#166534;">4</div><div class="fb"><h4>Audit</h4><p>Review every ward arrest and unplanned ICU admission for the <strong>preceding 24 h of observations</strong>. Feed the findings back at M&amp;M meetings.</p></div></div>
+      <div class="mb"><div class="ml">Planning checklist (adapted from Oh's Box 2.3)</div><ul>
+        <li>Appoint senior clinical <strong>and</strong> managerial leads.</li>
+        <li>Find out where at-risk patients are, where arrests and unexpected deaths occur, and where unplanned ICU admissions come from.</li>
+        <li>Do a point-prevalence survey of at-risk ward patients.</li>
+        <li>Review unplanned ICU admissions for delayed or poor escalation.</li>
+        <li>Assess training needs, staff skills, likely demand and hours of service.</li>
+        <li>Link with existing services (night teams, pain, respiratory, renal).</li>
+        <li>Plan equipment, IT and funding.</li>
+      </ul></div>
+    </section>
+
+    <section id="s11">
+      <span class="sb sbe">🚫 11 · Common Mistakes</span>
+      <h2>Where the chain breaks</h2>
+      <ul class="cross-list">
+        <li><strong>Estimating respiratory rate</strong> ("18" or "20") instead of counting it. RR is the earliest and most sensitive sign, and the most often invented.</li>
+        <li>Reassurance from a "normal" BP while the patient is tachypnoeic, tachycardic and confused. Hypotension is a <strong>late</strong> sign.</li>
+        <li>Treating the number, not the patient: giving O₂ to "fix" SpO₂ without asking <em>why</em> it fell, which also hides the trend.</li>
+        <li>Using SpO₂ Scale 2 for every COPD patient by default.</li>
+        <li>Being afraid to call: "I didn't want to disturb the senior." Escalation should be a <strong>protocol</strong>, not a favour.</li>
+        <li>Leaving an RRT call without a <strong>written plan, re-call triggers and a review time</strong>.</li>
+        <li>Never asking about goals of care, which leads to futile ICU admissions or missed palliative needs.</li>
+        <li>Discharging from the ICU at night, or without a step-down follow-up plan.</li>
+        <li>Judging an RRS by the number of ICU admissions it "prevents", rather than by arrests preceded by abnormal observations.</li>
+      </ul>
+    </section>
+
+    <section id="s12">
+      <span class="sb sbx">🎓 12 · Exam Pearls: DNB / NEET-SS</span>
+      <h2>High-yield one-liners</h2>
+      <div class="ec"><p><strong>Q: Three limbs of a rapid response system?</strong><br>Afferent (detection and trigger), efferent (response team), and administrative/governance (audit, education, feedback).</p></div>
+      <div class="ec"><p><strong>Q: What does NEWS2 add over NEWS?</strong><br>SpO₂ Scale 2 (target 88–92%) for hypercapnic respiratory failure, and new confusion scored as abnormal consciousness (ACVPU, 3 points).</p></div>
+      <div class="ec"><p><strong>Q: NEWS2 thresholds?</strong><br>5–6 = urgent response (the key threshold for sepsis); ≥7 = emergency response with a critical care team and continuous monitoring; 3 in a single parameter = urgent ward review.</p></div>
+      <div class="ec"><p><strong>Q: MERIT trial result and why?</strong><br>No difference in the composite outcome. Reasons: under-use (only 30% of eligible patients called for), contamination of controls, short implementation period.</p></div>
+      <div class="ec"><p><strong>Q: What is "MET dose"?</strong><br>The inverse relationship between RRS call rate (calls per 1000 admissions) and the cardiac arrest rate.</p></div>
+      <div class="ec"><p><strong>Q: Strongest SCCM 2023 recommendation?</strong><br>Hospital-wide RRS with explicit activation criteria (strong, moderate certainty; RR for mortality 0.74).</p></div>
+      <div class="ec"><p><strong>Q: Ryan's Rule / Martha's Rule?</strong><br>Patient- and family-activated escalation for an urgent clinical review (Queensland; NHS England 2024).</p></div>
+      <div class="ec"><p><strong>Q: Expand SBAR and ISOBAR.</strong><br>Situation, Background, Assessment, Recommendation. ISOBAR adds Identify and Observations.</p></div>
+    </section>
+
+    <section id="s13">
+      <span class="sb sbc">⭐ 13 · Key Differences</span>
+      <h2>Side-by-side comparisons</h2>
+      <h3 class="difftitle">MET vs RRT vs Critical Care Outreach</h3>
+      <div class="table-wrap">
+        <table class="drug-table">
+          <thead><tr><th>Feature</th><th>MET</th><th>RRT</th><th>CCOT</th></tr></thead>
+          <tbody>
+            <tr><td>Origin</td><td>Australia (1990s)</td><td>USA (IHI)</td><td>UK (2000)</td></tr>
+            <tr><td>Lead</td><td>Physician</td><td>ICU nurse ± RT</td><td>ICU nurse</td></tr>
+            <tr><td>Model</td><td>Ramp-down</td><td>Ramp-up</td><td>Proactive + reactive</td></tr>
+            <tr><td>Trigger</td><td>Single-parameter criteria + worry</td><td>Criteria or EWS</td><td>EWS + ICU discharge follow-up</td></tr>
+            <tr><td>Prescribing on arrival</td><td>Yes</td><td>Usually not</td><td>Varies</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3 class="difftitle">NEWS2 vs qSOFA</h3>
+      <div class="table-wrap">
+        <table class="drug-table">
+          <thead><tr><th>Feature</th><th>NEWS2</th><th>qSOFA</th></tr></thead>
+          <tbody>
+            <tr><td>Purpose</td><td>Detect deterioration of <strong>any</strong> cause and grade the response</td><td>Flag infected patients at risk of death</td></tr>
+            <tr><td>Variables</td><td>7 (RR, SpO₂, O₂, SBP, HR, ACVPU, temperature)</td><td>3 (RR ≥22, SBP ≤100, altered mentation)</td></tr>
+            <tr><td>Sensitivity for sepsis</td><td>Higher</td><td>Low (specific, late)</td></tr>
+            <tr><td>SSC 2021 stance</td><td>Preferred screening tool (with SIRS/MEWS)</td><td>Not to be used alone for screening</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3 class="difftitle">Single-parameter vs Aggregate Weighted Systems</h3>
+      <div class="table-wrap">
+        <table class="drug-table">
+          <thead><tr><th>Feature</th><th>Single-parameter (MET)</th><th>Aggregate (NEWS2)</th></tr></thead>
+          <tbody>
+            <tr><td>Ease of use</td><td>Very simple</td><td>Needs calculation (or e-charting)</td></tr>
+            <tr><td>Detects</td><td>Marked, late derangement</td><td>Early, multi-system drift</td></tr>
+            <tr><td>Trend over time</td><td>Poor</td><td>Good: the score is tracked</td></tr>
+            <tr><td>False alarms</td><td>Fewer</td><td>More at low thresholds</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="s14" class="references-section">
+      <span class="sb sbr">📚 14 · References</span>
+      <h2>References</h2>
+      <ol class="ref-list">
+        <li><strong>Welch JR, Subbe CP.</strong> Rapid response systems: care of critically ill patients outside of critical care. In: Oh's Intensive Care Manual. 2026; Chapter 2.</li>
+        <li><strong>Honarmand K, Wax RS, Penoyer D, et al.</strong> Society of Critical Care Medicine Guidelines on Recognizing and Responding to Clinical Deterioration Outside the ICU: 2023. <em>Crit Care Med.</em> 2024;52:314–330.</li>
+        <li><strong>Royal College of Physicians.</strong> National Early Warning Score (NEWS) 2: Standardising the assessment of acute-illness severity in the NHS. London: RCP; 2017.</li>
+        <li><strong>Hillman K, Chen J, Cretikos M, et al. (MERIT).</strong> Introduction of the medical emergency team (MET) system: a cluster-randomised controlled trial. <em>Lancet.</em> 2005;365:2091–2097.</li>
+        <li><strong>Priestley G, Watson W, Rashidian A, et al.</strong> Introducing critical care outreach: a ward-randomised trial of phased introduction in a general hospital. <em>Intensive Care Med.</em> 2004;30:1398–1404.</li>
+        <li><strong>Schein RM, Hazday N, Pena M, et al.</strong> Clinical antecedents to in-hospital cardiopulmonary arrest. <em>Chest.</em> 1990;98:1388–1392.</li>
+        <li><strong>Subbe CP, Bannard-Smith J, Bunch J, et al.</strong> Quality metrics for the evaluation of rapid response systems: proceedings from the third international consensus conference on RRS. <em>Resuscitation.</em> 2019;141:1–12.</li>
+        <li><strong>Escobar GJ, Liu VX, Schuler A, et al.</strong> Automated identification of adults at risk for in-hospital clinical deterioration. <em>N Engl J Med.</em> 2020;383:1951–1960.</li>
+        <li><strong>Evans L, Rhodes A, Alhazzani W, et al.</strong> Surviving Sepsis Campaign: international guidelines for management of sepsis and septic shock 2021. <em>Crit Care Med.</em> 2021;49:e1063–e1143.</li>
+        <li><strong>Irwin RS, Lilly CM, Mayo PH, Rippe JM (eds).</strong> Irwin &amp; Rippe's Intensive Care Medicine. 9th ed. Wolters Kluwer; 2023. (Routine monitoring of critically ill patients.)</li>
+      </ol>
+    </section>
+
+  </main>
+</div>
+<footer class="footer">
+  <div class="footer-inner">
+    <span class="footer-brand">Crit<span>Care</span>.in</span>
+    <ul class="footer-links"><li><a href="index.html">Home</a></li><li><a href="topics.html">Topics</a></li><li><a href="scores.html">Scores</a></li><li><a href="abg-calculator.html">ABG</a></li><li><a href="ai-tool.html">AI Tool</a></li></ul>
+    <p>© 2026 Dr. Anmol Srivastava · SGPGIMS Lucknow</p>
+  </div>
+</footer>
+  <nav class="mobile-nav-bar">
+    <a href="index.html"><span class="mn-icon">🏠</span>Home</a>
+    <a href="topics.html"><span class="mn-icon">📚</span>Topics</a>
+    <a href="abg-calculator.html"><span class="mn-icon">🩺</span>ABG</a>
+    <a href="scores.html"><span class="mn-icon">📊</span>Scores</a>
+    <a href="ai-tool.html"><span class="mn-icon">🤖</span>AI Tool</a>
+  </nav>
+  <script src="/pwa.js"></script>
+</body>
+</html>
