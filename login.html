@@ -11,6 +11,15 @@
   <link rel="apple-touch-icon" href="/icon-apple.png"/>
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"/>
   <title>Login — CritCare.in</title>
+  <!-- Faster sign-in: open connections to Firebase/Google early and fetch the
+       auth SDK in parallel with the page instead of after it. -->
+  <link rel="preconnect" href="https://www.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://identitytoolkit.googleapis.com" crossorigin />
+  <link rel="preconnect" href="https://securetoken.googleapis.com" crossorigin />
+  <link rel="preconnect" href="https://ccm-website-c16c0.firebaseapp.com" crossorigin />
+  <link rel="preconnect" href="https://apis.google.com" crossorigin />
+  <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js" crossorigin />
+  <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="shared.css" />
   <style>
@@ -55,6 +64,7 @@
     .fg input, .fg select { width: 100%; padding: 0.8rem 1rem; border: 1.5px solid var(--line); border-radius: 8px; font-family: var(--font-body); font-size: 0.9rem; color: var(--ink); outline: none; transition: border-color 0.2s; }
     .fg input:focus, .fg select:focus { border-color: var(--blue); }
     .submit-btn { width: 100%; margin-top: 0.5rem; }
+    .is-busy { opacity: 0.65; pointer-events: none; cursor: progress; }
     .lb-note { margin-top: 1.2rem; padding: 0.85rem 1rem; background: var(--blue-soft); border-radius: 8px; font-size: 0.78rem; color: var(--blue-dark); text-align: center; line-height: 1.55; }
 
     /* Logged-in state */
@@ -144,7 +154,7 @@
         <div class="lb-sub" id="formSub">Sign in to access your account</div>
 
         <!-- Google sign-in -->
-        <button class="google-btn" onclick="googleLogin()">
+        <button class="google-btn" id="googleBtn" onclick="googleLogin()">
           <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="Google" />
           Continue with Google
         </button>
@@ -178,7 +188,7 @@
           <input type="password" id="passwordInput" placeholder="••••••••" />
         </div>
         <button class="btn btn-blue submit-btn" id="submitBtn" onclick="emailAuth()">Sign In →</button>
-        <div class="lb-note" id="authNote">Signing in with Google is the fastest way to get started.</div>
+        <div class="lb-note" id="authNote">Use your official email ID, or tap Continue with Google: it takes a few seconds.</div>
       </div>
 
     </div>
@@ -189,7 +199,7 @@
   <div class="footer-inner">
     <span class="footer-brand">Crit<span>Care</span>.in</span>
     <ul class="footer-links"><li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="topics.html">Topics</a></li><li><a href="scores.html">Scores</a></li><li><a href="abg-calculator.html">ABG</a></li><li><a href="ai-tool.html">AI Tool</a></li></ul>
-    <p>© 2026 Dr. Anmol Srivastava · Lucknow</p>
+    <p>© 2026 Dr. Anmol Srivastava · Kailash Hospital, Noida</p>
   </div>
 </footer>
 
@@ -201,8 +211,6 @@
     createUserWithEmailAndPassword, signInWithEmailAndPassword,
     updateProfile, onAuthStateChanged, signOut as fbSignOut
   } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js';
-  import { getFirestore, doc, setDoc, serverTimestamp }
-    from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js';
 
   // ============================================================
   // STEP 1: Replace the values below with YOUR Firebase config.
@@ -227,18 +235,35 @@
 
   const app = initializeApp(firebaseConfig);
   const auth = getAuth(app);
-  const db = getFirestore(app);
   const provider = new GoogleAuthProvider();
+  provider.setCustomParameters({ prompt: 'select_account' });
 
-  // Write/merge the user's profile document in Firestore so it follows
-  // them across devices. Silently no-ops if Firestore isn't enabled yet.
-  async function saveProfile(user, fields) {
+  // Save the profile on this device only. Sign-in no longer waits for a
+  // Firestore round-trip (that wait was the main cause of slow logins):
+  // cc-cloud.js runs on the page we redirect to, sees the local profile
+  // that the cloud is missing, and uploads it in the background.
+  function saveProfile(user, fields) {
     fields = fields || {};
-    var profile = { email: user.email || '', updatedAt: serverTimestamp() };
-    if (fields.name)             { profile.name = fields.name;            try { localStorage.setItem('critcare-name', fields.name); } catch(e){} }
-    if (fields.specialty)        { profile.specialty = fields.specialty;  try { localStorage.setItem('critcare-specialty', fields.specialty); } catch(e){} }
-    if (fields.institute != null){ profile.institute = fields.institute;  try { localStorage.setItem('critcare-institute', fields.institute); } catch(e){} }
-    try { await setDoc(doc(db, 'users', user.uid), profile, { merge: true }); } catch (e) {}
+    try {
+      if (user.email)               localStorage.setItem('critcare-email', user.email);
+      if (fields.name)              localStorage.setItem('critcare-name', fields.name);
+      if (fields.specialty)         localStorage.setItem('critcare-specialty', fields.specialty);
+      if (fields.institute != null && fields.institute !== '') localStorage.setItem('critcare-institute', fields.institute);
+    } catch (e) {}
+  }
+
+  function setBusy(on, label) {
+    var g = document.getElementById('googleBtn');
+    var b = document.getElementById('submitBtn');
+    [g, b].forEach(function (el) { if (el) el.classList.toggle('is-busy', !!on); });
+    if (on && label) setNote(label, false);
+  }
+
+  // In-app browsers (WhatsApp, Instagram, Facebook, LinkedIn…) block Google's
+  // sign-in window, which looks like a login that never finishes.
+  function inAppBrowser() {
+    var ua = navigator.userAgent || '';
+    return /FBAN|FBAV|Instagram|WhatsApp|LinkedInApp|Line\/|; wv\)/i.test(ua);
   }
 
   // Redirect target after an explicit login (respects ?next=, else dashboard)
@@ -277,14 +302,24 @@
   });
 
   window.googleLogin = async () => {
+    if (inAppBrowser()) {
+      return setNote('Google sign-in doesn\u2019t work inside WhatsApp or Instagram. Open critcare.in in Chrome or Safari, or sign in with your email below.', true);
+    }
+    setBusy(true, 'Opening Google sign-in…');
     try {
       const cred = await signInWithPopup(auth, provider);
       cacheUser(cred.user);
-      // record/update the profile; specialty stays blank → dashboard will prompt
-      await saveProfile(cred.user, { name: cred.user.displayName || '' });
+      // specialty stays blank → dashboard will prompt
+      saveProfile(cred.user, { name: cred.user.displayName || '' });
+      setNote('Signed in. Taking you in…', false);
       gotoNext();
     } catch (err) {
-      setNote('⚠️ ' + (err.message || 'Google sign-in failed. Check Firebase config.'), true);
+      setBusy(false);
+      var code = err && err.code || '';
+      if (code === 'auth/popup-closed-by-user' || code === 'auth/cancelled-popup-request') return setNote('Sign-in window closed. Tap Continue with Google to try again.', false);
+      if (code === 'auth/popup-blocked') return setNote('Your browser blocked the Google window. Allow pop-ups for critcare.in, or sign in with your email below.', true);
+      if (code === 'auth/network-request-failed') return setNote('Network problem. Check your connection and try again.', true);
+      setNote('⚠️ ' + (err.message || 'Google sign-in failed.'), true);
     }
   };
 
@@ -297,19 +332,32 @@
     const specialty = document.getElementById('specSelect') ? document.getElementById('specSelect').value : '';
     const institute = document.getElementById('instInput') ? document.getElementById('instInput').value.trim() : '';
     if (isReg && !specialty) return setNote('Please select your specialty.', true);
+    setBusy(true, isReg ? 'Creating your account…' : 'Signing in…');
     try {
       let cred;
       if (isReg) {
-        cred = await createUserWithEmailAndPassword(auth, email, password);
+        cred = await createUserWithEmailAndPassword(auth, email.trim(), password);
+        saveProfile(cred.user, { name: name, specialty: specialty, institute: institute });
         if (name) { try { await updateProfile(cred.user, { displayName: name }); } catch (e) {} }
-        await saveProfile(cred.user, { name: name, specialty: specialty, institute: institute });
       } else {
-        cred = await signInWithEmailAndPassword(auth, email, password);
+        cred = await signInWithEmailAndPassword(auth, email.trim(), password);
       }
       cacheUser(cred.user);
       gotoNext();
     } catch (err) {
-      setNote('⚠️ ' + err.message, true);
+      setBusy(false);
+      var code = err && err.code || '';
+      var msg = {
+        'auth/invalid-credential': 'Email or password is incorrect.',
+        'auth/wrong-password': 'Email or password is incorrect.',
+        'auth/user-not-found': 'No account with this email yet. Tap Register to create one.',
+        'auth/email-already-in-use': 'This email already has an account. Tap Sign In instead.',
+        'auth/weak-password': 'Password should be at least 6 characters.',
+        'auth/invalid-email': 'Please enter a valid email address.',
+        'auth/network-request-failed': 'Network problem. Check your connection and try again.',
+        'auth/too-many-requests': 'Too many attempts. Please wait a minute and try again.'
+      }[code];
+      setNote('⚠️ ' + (msg || err.message), true);
     }
   };
 
@@ -324,6 +372,9 @@
 </script>
 
 <script>
+  // Placeholders until the Firebase module loads (replaced by the real handlers).
+  if (!window.googleLogin) window.googleLogin = function () { var n = document.getElementById('authNote'); if (n) n.textContent = 'Still loading sign-in — tap again in a second.'; };
+  if (!window.emailAuth)  window.emailAuth  = window.googleLogin;
   function switchTab(mode) {
     var isReg = mode === 'register';
     document.getElementById('tabLogin').classList.toggle('active', !isReg);
