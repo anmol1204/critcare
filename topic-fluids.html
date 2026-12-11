@@ -72,6 +72,9 @@
     details.box .cols{columns:2 260px;column-gap:1.6rem;margin-top:.7rem;font-size:.86rem;}
     details.box .cols h5{margin:.6rem 0 .25rem;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:var(--blue);break-after:avoid;}
     details.box .cols ul{margin:0 0 .4rem 1rem;padding:0;}
+    .booktag.ir{color:#7c3aed;border-color:#7c3aed;}
+    html.dark .booktag.ir{color:#b69cff;border-color:#b69cff;}
+    .srcline{font-size:.8rem;color:var(--slate);margin:.4rem 0 1rem;}
     .eq{font-family:ui-monospace,Menlo,monospace;background:var(--bg-alt);border:1px solid var(--line);border-radius:10px;padding:.8rem 1rem;margin:.8rem 0;font-size:.88rem;color:var(--ink);line-height:1.8;overflow-x:auto;}
     .eq b{color:var(--blue);}
     .kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:.6rem;margin:1rem 0;}
@@ -101,14 +104,14 @@
     <h1>💧 Body Water, Sodium &amp; Fluid Therapy</h1>
     <div class="guideline-row">
       <span class="gbadge sccm">Oh's Manual 2026 · Ch 58</span>
-      <span class="gbadge esicm">SSC 2026 · NICE CG174</span>
+      <span class="gbadge esicm">Irwin &amp; Rippe 9e · Ch 36, 38</span>
       <span class="gbadge isccm">SMART · PLUS · CLASSIC</span>
     </div>
     <div class="topic-hero-meta">
       <span class="topic-tag">Compartments</span>
       <span class="topic-tag">Balanced vs saline</span>
       <span class="topic-tag">ROSE phases</span>
-      <span class="topic-updated">Led by Oh’s Intensive Care Manual · Stage 1 · Chapter 1.4</span>
+      <span class="topic-updated">Oh’s 2026 + Irwin &amp; Rippe 9e · Stage 1 · Chapter 1.4</span>
     </div>
     <div class="topic-reviewed"><span class="tr-ic">📅</span> Last reviewed <strong>December 2026</strong> · Next review June 2027 · Compiled by <strong>Dr. Anmol Srivastava</strong> <span class="tr-cred">Anaesthesia, Emergency Medicine &amp; Critical Care Medicine</span></div>
   </div>
@@ -143,6 +146,7 @@
     <section id="s1">
       <span class="sb sbw">💧 1 · Overview</span>
       <h2>Fluids are drugs</h2>
+<p class="srcline">Sources: <span class="booktag">Oh’s</span> Oh’s Intensive Care Manual 2026 · <span class="booktag ir">Irwin</span> Irwin &amp; Rippe’s Intensive Care Medicine 9e · plus trials and guidelines cited inline.</p>
       <div class="bq"><p>The current evidence would suggest that crystalloids are generally the first-line fluid of choice for resuscitation and fluid therapy compared with colloids, for critically ill patients.</p><cite>Oh’s Intensive Care Manual 2026, Ch 58</cite></div>
       <p>Almost every ICU patient receives intravenous fluid, and fluid is the commonest drug you will prescribe. Like any drug it has <strong>indications, a dose, side effects and a duration</strong>. Too little causes hypoperfusion; too much causes oedema of lungs, gut, kidneys and brain, and a positive cumulative balance is independently associated with death in sepsis, ARDS and AKI.</p>
       <p>This chapter covers the physiology of body water and sodium (Oh's Ch 58, all tables on compartments, water and composition), the fluids themselves, the trials that decide between them, and how to prescribe them in phases. Individual electrolyte disorders (Oh's Tables 58.7–58.11 and Boxes 58.1–58.16) are in <a href="topic-electrolytes.html">Electrolyte emergencies</a>.</p>
@@ -265,12 +269,30 @@
       <h3 class="difftitle">De-resuscitation</h3>
       <p>Once shock has resolved, actively aim for a <strong>neutral then negative balance</strong>: stop maintenance fluids, concentrate infusions, feed enterally, and use diuretics or ultrafiltration if needed. A positive balance beyond day 3 is associated with higher mortality in many cohorts (e.g. Vincent, SOAP study).</p>
 
+      <h3 class="difftitle">Why boluses disappoint in sepsis (Irwin)</h3>
+      <p><span class="booktag ir">Irwin Ch 38</span>Irwin's sepsis chapter explains the physiology behind "less is more":</p>
+      <ul class="tick-list">
+        <li><strong>Fluid responsiveness</strong> = stroke volume rises ≥ 10% after ~ 500 mL. Only <strong>about half</strong> of unstable patients respond; in septic shock fewer, because diastolic compliance falls and unstressed volume rises.</li>
+        <li><strong>The effect is small and brief</strong>: in a systematic review MAP rose ~ 8 mmHg after a bolus but was back near baseline at 1 h, with no extra urine. About 90–95% of the fluid leaks into tissues.</li>
+        <li>Big boluses raise CVP more than mean systemic filling pressure, so the <strong>gradient for venous return can fall</strong>; the high CVP is transmitted backwards as <strong>venous congestion</strong> to encapsulated organs (kidney, liver).</li>
+        <li>10–15 L in early sepsis ("iatrogenic salt-water drowning") is linked with worse ARDS, AKI and death. Give the initial ~ 30 mL/kg (2–3 L) within 3 h, then only with evidence of responsiveness (PLR or bolus with SV monitoring). CXR, CVP and ScvO₂ do not predict response.</li>
+        <li>Balanced crystalloids reduced the composite of death, new dialysis or persistent renal dysfunction in SMART.</li>
+      </ul>
+
     </section>
 
     <section id="s10">
       <span class="sb sbd">🎯 10 · Special Situations</span>
       <h2>Special situations</h2>
 <h3 class="difftitle">Fluid choice by clinical scenario</h3><div class="table-wrap"><table class="drug-table"><thead><tr><th>Situation</th><th>Preferred approach</th><th>Avoid</th></tr></thead><tbody><tr><td><strong>Traumatic brain injury</strong></td><td>0.9% saline; keep Na⁺ 140–150 if ICP high; hypertonic saline for raised ICP</td><td>Albumin (SAFE-TBI), hypotonic fluids, RL in large volumes, 5% dextrose</td></tr><tr><td><strong>Haemorrhagic shock</strong></td><td>Blood products early (1:1:1), permissive hypotension until control (not in TBI)</td><td>Large crystalloid volumes (dilutional coagulopathy)</td></tr><tr><td><strong>Septic shock</strong></td><td>30 mL/kg crystalloid as a guide in the first 3 h, then responsiveness-guided; balanced; albumin if large volumes</td><td>HES; gelatins; blind repeated boluses</td></tr><tr><td><strong>DKA</strong></td><td>0.9% saline or balanced crystalloid initially; add dextrose when glucose &lt; 250 mg/dL</td><td>Hypotonic fluid too early (cerebral oedema in young)</td></tr><tr><td><strong>Burns</strong></td><td>Parkland 2–4 mL/kg/%TBSA in 24 h (half in first 8 h), RL, titrated to urine 0.5 mL/kg/h</td><td>Over-resuscitation ("fluid creep", compartment syndromes)</td></tr><tr><td><strong>Cirrhosis</strong></td><td>Albumin for SBP, after large-volume paracentesis (6–8 g/L removed), and with terlipressin in HRS-AKI</td><td>Excess saline (ascites)</td></tr><tr><td><strong>Dengue shock</strong></td><td>WHO 2009 graded crystalloid protocol, 5–10 mL/kg/h stepped down by haematocrit and clinical response</td><td>Free fluids in the leak phase without monitoring; continuing fluids after defervescence (reabsorption overload)</td></tr><tr><td><strong>Heart failure / ARDS</strong></td><td>Conservative strategy once shock resolved (FACTT: more ventilator-free days)</td><td>Maintenance fluids by habit</td></tr><tr><td><strong>Children</strong></td><td>Isotonic maintenance fluids (Na ~ 140)</td><td>Hypotonic maintenance (hyponatraemic encephalopathy)</td></tr></tbody></table></div>
+      <h3 class="difftitle">Bleeding is different: damage control resuscitation (Irwin)</h3>
+      <p><span class="booktag ir">Irwin Ch 36</span>In haemorrhage the patient has lost blood, not salt water. Coagulopathy is present on arrival in many trauma patients and <strong>quadruples mortality</strong>; crystalloid dilutes what is left and worsens fibrinolysis.</p>
+<h3 class="difftitle">Damage control resuscitation</h3><div class="table-wrap"><table class="drug-table"><thead><tr><th>Goal</th><th>How</th></tr></thead><tbody><tr><td><strong>Permissive hypotension</strong> until bleeding is controlled</td><td>SBP ~ 90 mmHg (not in TBI): keeps clot in place and peripheral vasoconstriction intact</td></tr><tr><td><strong>Treat the coagulopathy from the start</strong></td><td>Plasma and platelets early, balanced 1:1:1 (PROPPR) or <strong>whole blood</strong>; tranexamic acid within <strong>3 h</strong> of injury; consider PCC and fibrinogen</td></tr><tr><td><strong>Minimise crystalloid</strong></td><td>Only as drug carrier or flush before haemostasis</td></tr><tr><td><strong>Stop the bleeding</strong></td><td>Pressure, tourniquet, haemostatic dressings, REBOA, then surgery or angioembolisation</td></tr><tr><td><strong>Use the right endpoints</strong></td><td>Base deficit and lactate (and their clearance), viscoelastic tests; heart rate and urine output mislead (pain, β-blockers, contrast nephropathy, DI)</td></tr></tbody></table></div>
+      <ul class="tick-list">
+        <li><strong>Hypertonic saline</strong> (3–7.5%) expands plasma quickly from small volumes and may dampen inflammation, but its pressor effect lasts only 15–75 min; watch sodium.</li>
+        <li><strong>Vasopressors</strong> have a limited, selective role in haemorrhage, after volume is restored.</li>
+      </ul>
+
     </section>
 
     <section id="s11">
@@ -304,6 +326,8 @@
     <section id="s13">
       <span class="sb sbw">🎓 13 · Exam Pearls</span>
       <h2>Exam pearls</h2>
+      <div class="ec"><p><strong>Q: Define fluid responsiveness. What proportion of shocked patients respond?</strong><br>≥ 10% rise in stroke volume after ~ 500 mL (or PLR); only about 50% (Irwin).</p></div>
+      <div class="ec"><p><strong>Q: Principles of damage control resuscitation?</strong><br>Permissive hypotension (SBP ~ 90, not in TBI), early plasma/platelets 1:1:1 or whole blood, TXA within 3 h, minimal crystalloid, rapid haemorrhage control.</p></div>
       <div class="ec"><p><strong>Q: Body water compartments in a 70-kg man?</strong><br>TBW 42 L (60%); ICF 25 L (35% weight); ECF 17 L (25%), of which interstitial 14 L and plasma 3 L. Blood volume 75 mL/kg (Oh’s Table 58.1).</p></div>
       <div class="ec"><p><strong>Q: Osmolality thresholds for ADH?</strong><br>Suppressed at ~ 280 mOsm/kg; maximal at ~ 295. Released with &gt; 30% volume loss regardless of osmolality.</p></div>
       <div class="ec"><p><strong>Q: Effect of 1 L water excess on Na⁺?</strong><br>Falls 3.0–3.5 mmol/L (ECF +400 mL, ICF +600 mL).</p></div>
@@ -329,9 +353,13 @@
     <section id="s15" class="references-section">
       <span class="sb sbr">📚 15 · References</span>
       <h2>References</h2>
-      <p style="font-size:.85rem;color:var(--slate);">Oh’s Tables 58.1–58.6 and 58.12 and Fig 58.1 are reproduced or redrawn here. Tables 58.7–58.11 and Boxes 58.1–58.16 (individual electrolyte disorders) belong to the Electrolyte emergencies chapter.</p>
+      <p style="font-size:.85rem;color:var(--slate);">Irwin &amp; Rippe Ch 36 (haemorrhagic shock) and Ch 38 (sepsis fluid therapy) are blended in. Oh’s Tables 58.1–58.6 and 58.12 and Fig 58.1 are reproduced or redrawn here. Tables 58.7–58.11 and Boxes 58.1–58.16 (individual electrolyte disorders) belong to the Electrolyte emergencies chapter.</p>
       <ol class="ref-list">
         <li><strong>Delaney A, Nair P, Hammond NE, Finfer S, Myburgh J.</strong> Fluid and electrolyte therapy. In: Oh’s Intensive Care Manual. 2026; Chapter 58.</li>
+        <li><strong>Quick JA, Smith AA, Jenkins DH, Holcomb JB, Barnes SL, Koenig SJ.</strong> Resuscitation from shock following hemorrhage. In: Irwin &amp; Rippe’s Intensive Care Medicine. 9th ed; Chapter 36.</li>
+        <li><strong>Antonescu I, Mani V, Agarwal SM.</strong> Management of sepsis. In: Irwin &amp; Rippe’s Intensive Care Medicine. 9th ed; Chapter 38.</li>
+        <li><strong>Glassford NJ, Eastwood GM, Bellomo R.</strong> Physiological changes after fluid bolus therapy in sepsis: a systematic review of contemporary data. <em>Crit Care.</em> 2014;18:696.</li>
+        <li><strong>Holcomb JB, Tilley BC, Baraniuk S, et al.</strong> Transfusion of plasma, platelets, and red blood cells in a 1:1:1 vs a 1:1:2 ratio and mortality in patients with severe trauma (PROPPR). <em>JAMA.</em> 2015;313:471–82.</li>
         <li><strong>Myburgh JA, Mythen MG.</strong> Resuscitation fluids. <em>N Engl J Med.</em> 2013;369:1243–51.</li>
         <li><strong>Finfer S, Bellomo R, Boyce N, et al. (SAFE).</strong> A comparison of albumin and saline for fluid resuscitation in the ICU. <em>N Engl J Med.</em> 2004;350:2247–56.</li>
         <li><strong>SAFE Study Investigators.</strong> Saline or albumin for fluid resuscitation in patients with traumatic brain injury. <em>N Engl J Med.</em> 2007;357:874–84.</li>

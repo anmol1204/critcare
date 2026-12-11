@@ -72,6 +72,9 @@
     details.box .cols{columns:2 260px;column-gap:1.6rem;margin-top:.7rem;font-size:.86rem;}
     details.box .cols h5{margin:.6rem 0 .25rem;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:var(--blue);break-after:avoid;}
     details.box .cols ul{margin:0 0 .4rem 1rem;padding:0;}
+    .booktag.ir{color:#7c3aed;border-color:#7c3aed;}
+    html.dark .booktag.ir{color:#b69cff;border-color:#b69cff;}
+    .srcline{font-size:.8rem;color:var(--slate);margin:.4rem 0 1rem;}
     .eq{font-family:ui-monospace,Menlo,monospace;background:var(--bg-alt);border:1px solid var(--line);border-radius:10px;padding:.8rem 1rem;margin:.8rem 0;font-size:.88rem;color:var(--ink);line-height:1.8;overflow-x:auto;}
     .eq b{color:var(--blue);}
     .kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:.6rem;margin:1rem 0;}
@@ -101,14 +104,14 @@
     <h1>🫁 Respiratory Physiology at the Bedside</h1>
     <div class="guideline-row">
       <span class="gbadge sccm">Oh's Manual 2026 · Ch 36</span>
-      <span class="gbadge esicm">West / Nunn &amp; Lumb</span>
+      <span class="gbadge esicm">Irwin &amp; Rippe 9e · Ch 163, 165</span>
       <span class="gbadge isccm">Marino 5e</span>
     </div>
     <div class="topic-hero-meta">
       <span class="topic-tag">Shunt &amp; dead space</span>
       <span class="topic-tag">Iso-shunt diagram</span>
       <span class="topic-tag">Compliance &amp; resistance</span>
-      <span class="topic-updated">Led by Oh’s Intensive Care Manual · Stage 1 · Chapter 1.1</span>
+      <span class="topic-updated">Oh’s 2026 + Irwin &amp; Rippe 9e · Stage 1 · Chapter 1.1</span>
     </div>
     <div class="topic-reviewed"><span class="tr-ic">📅</span> Last reviewed <strong>December 2026</strong> · Next review June 2027 · Compiled by <strong>Dr. Anmol Srivastava</strong> <span class="tr-cred">Anaesthesia, Emergency Medicine &amp; Critical Care Medicine</span></div>
   </div>
@@ -142,6 +145,7 @@
     <section id="s1">
       <span class="sb sbw">🫁 1 · Overview</span>
       <h2>Why physiology comes before the ventilator</h2>
+<p class="srcline">Sources: <span class="booktag">Oh’s</span> Oh’s Intensive Care Manual 2026 · <span class="booktag ir">Irwin</span> Irwin &amp; Rippe’s Intensive Care Medicine 9e · plus trials and guidelines cited inline.</p>
       <div class="bq"><p>The ventilator does not treat the lung. It buys time while the lung heals, and every setting you choose is a physiological decision with a physiological cost.</p><cite>The principle behind lung-protective ventilation</cite></div>
       <p>Every respiratory decision you will make in the ICU rests on a handful of ideas: how oxygen gets from the air to the blood, why it sometimes fails to, how carbon dioxide is cleared, and how much work it takes to move gas in and out. If you understand <strong>shunt, dead space, compliance, resistance and the oxygen dissociation curve</strong>, then ARDS, asthma, COPD, PEEP, prone positioning and weaning stop being separate facts and become applications of the same five ideas.</p>
       <p>This chapter is built on Oh's Chapter 36 (<em>Overview of respiratory failure in ICU</em>) and reproduces all of its tables and figures. It assumes nothing beyond MBBS physiology.</p>
@@ -287,6 +291,10 @@
       <h3 class="difftitle">Work of breathing</h3>
       <p>Work of breathing is pressure × volume summed over each breath: about <strong>65% elastic</strong> and <strong>35% non-elastic</strong> (80% airflow resistance, 20% tissue viscous resistance). At rest it uses only 1–2% of total VO₂, but in respiratory failure it can take a large share of cardiac output. Ventilating a shocked patient therefore frees oxygen for other organs.</p>
 
+      <h3 class="difftitle">Physiology in action: how ARDS breaks every link (Irwin)</h3>
+      <p><span class="booktag ir">Irwin Ch 163</span>ARDS is the best worked example of this chapter's physiology, because it produces shunt, dead space, low compliance and pulmonary hypertension at the same time.</p>
+<h3 class="difftitle">ARDS pathophysiology (Irwin &amp; Rippe Ch 163)</h3><div class="table-wrap"><table class="drug-table"><thead><tr><th>Derangement</th><th>Mechanism</th><th>What you see</th></tr></thead><tbody><tr><td><strong>Shunt</strong></td><td>Blood flows past alveoli that are flooded with protein-rich oedema or collapsed (surfactant lost); <strong>hypoxic pulmonary vasoconstriction fails</strong> in diseased regions</td><td>Refractory hypoxaemia that responds poorly to FiO₂ but improves with PEEP and proning</td></tr><tr><td><strong>Dead space</strong></td><td>Vasoconstriction and <strong>microthrombi</strong> cut perfusion to aerated lung</td><td>High minute ventilation needed to hold PaCO₂; high V<sub>D</sub>/V<sub>T</sub> predicts death</td></tr><tr><td><strong>Low compliance</strong></td><td>Stiff aerated lung (interstitial oedema, high surface tension as plasma proteins inhibit surfactant) plus a small resting volume: the <strong>"baby lung"</strong></td><td>The normal-sized tidal volume over-stretches the little lung left: hence V<sub>T</sub> 6 mL/kg PBW and driving pressure limits</td></tr><tr><td><strong>Chest wall</strong></td><td>Oedema, trauma, peritonitis, abdominal hypertension</td><td>Plateau pressure overstates lung stress (see <a href="topic-resp-monitoring.html">Respiratory monitoring</a>)</td></tr><tr><td><strong>Pulmonary hypertension</strong></td><td>Vasoconstriction, thrombosis and compression raise PVR</td><td>RV strain or acute cor pulmonale; associated with higher mortality</td></tr></tbody></table></div>
+
     </section>
 
     <section id="s8">
@@ -324,6 +332,11 @@
       </div></details>
       <p style="font-size:.8rem;color:var(--slate)">Content of Oh’s Table 36.6 (acute vs insidious onset), regrouped by mechanism for readability.</p>
 
+      <h3 class="difftitle">When the lungs are fine but the pump fails (Irwin)</h3>
+      <p><span class="booktag ir">Irwin Ch 165</span><strong>Extrapulmonary respiratory failure</strong> always works through <strong>hypoventilation</strong>: high PaCO₂ with a <strong>normal or near-normal A–a gradient on room air</strong>. Either the system cannot generate force, or the impedance to airflow and chest expansion is too high.</p>
+<h3 class="difftitle">Extrapulmonary causes of respiratory failure, condensed from Irwin &amp; Rippe Tables 165.1–165.4</h3><div class="table-wrap"><table class="drug-table"><thead><tr><th>Compartment</th><th>Examples</th><th>Clues</th></tr></thead><tbody><tr><td><strong>Central nervous system</strong></td><td>Sedative or opioid overdose, myxoedema, starvation, metabolic alkalosis, brainstem stroke, tumour or infection, primary alveolar hypoventilation (Ondine’s curse), central sleep apnoea</td><td>Pinpoint pupils, needle marks; blunted CO₂ response; polycythaemia and cor pulmonale in chronic forms</td></tr><tr><td><strong>Spinal cord and nerves</strong></td><td>Cord injury, transverse myelitis, tetanus, strychnine, ALS, polio, GBS, critical illness polyneuropathy</td><td><strong>Above C5</strong>: diaphragm lost. <strong>Below C5</strong>: diaphragm kept, intercostal and abdominal muscles lost. <strong>Below T5</strong>: weak cough only</td></tr><tr><td><strong>Neuromuscular junction and muscle</strong></td><td>Myasthenia, botulism, organophosphates, aminoglycosides, muscular dystrophies, myopathy, low K⁺/PO₄/Mg²⁺</td><td>Fatigable or proximal weakness; electrolytes</td></tr><tr><td><strong>Chest wall and pleura</strong></td><td>Kyphoscoliosis (curve ≥ 120°), obesity hypoventilation, flail chest, large effusions, fibrothorax</td><td>Restriction on PFTs; slowly progressive breathlessness</td></tr><tr><td><strong>Upper airway</strong></td><td>Epiglottitis, angioedema, tumour, vocal cord paralysis, obstructive sleep apnoea</td><td>Stridor, voice change, positional symptoms</td></tr></tbody></table></div>
+      <div class="mb"><div class="ml">Bedside predictors of hypercapnia (Irwin)</div><ul><li><strong>MIP</strong> weaker than <strong>−30 cmH₂O</strong> (or &lt; 30% of predicted): the best single predictor.</li><li><strong>Vital capacity &lt; 1 L or &lt; 15 mL/kg</strong>: less sensitive.</li><li>Measure them serially in GBS and myasthenia; do not wait for the PaCO₂ to rise, because it rises late.</li></ul></div>
+
     </section>
 
     <section id="s10">
@@ -357,6 +370,9 @@
     <section id="s12">
       <span class="sb sbw">🎓 12 · Exam Pearls</span>
       <h2>Exam pearls</h2>
+      <div class="ec"><p><strong>Q: How does the A–a gradient separate pump failure from lung failure?</strong><br>Pure hypoventilation (extrapulmonary failure) raises PaCO₂ with a normal A–a gradient on room air; lung disease widens it (Irwin).</p></div>
+      <div class="ec"><p><strong>Q: Best bedside predictor of hypercapnia in neuromuscular disease?</strong><br>MIP weaker than −30 cmH₂O (&lt; 30% predicted); VC &lt; 15 mL/kg or &lt; 1 L is less sensitive.</p></div>
+      <div class="ec"><p><strong>Q: Why is a "normal" tidal volume harmful in ARDS?</strong><br>The aerated "baby lung" is small, so a normal V<sub>T</sub> over-distends it: ventilate to the size of the remaining lung.</p></div>
       <div class="ec"><p><strong>Q: Five causes of hypoxaemia, and which has a normal A–a gradient?</strong><br>Hypoventilation and low PiO₂ (normal gradient); V/Q mismatch, shunt and diffusion limitation (raised gradient). Low mixed venous O₂ worsens any of them.</p></div>
       <div class="ec"><p><strong>Q: Above what shunt fraction is PaO₂ independent of FiO₂?</strong><br>About 50% (Oh’s, Fig 36.1). From ~ 30% the response is minimal.</p></div>
       <div class="ec"><p><strong>Q: Normal dead space and the threshold for hypercapnia?</strong><br>VD/VT 20–30%; hypercapnia usually when VD/VT &gt; 50%. Measured with the Bohr–Enghoff equation.</p></div>
@@ -385,9 +401,12 @@
     <section id="s14" class="references-section">
       <span class="sb sbr">📚 14 · References</span>
       <h2>References</h2>
-      <p style="font-size:.85rem;color:var(--slate);">All of Oh’s Ch 36 tables (36.1, 36.2, 36.4, 36.5, 36.6) and figures (36.1–36.3) are reproduced or redrawn. Table 36.3 is blank in our copy of the book.</p>
+      <p style="font-size:.85rem;color:var(--slate);">Irwin &amp; Rippe Ch 163 (ARDS pathophysiology) and Ch 165 (extrapulmonary respiratory failure, Tables 165.1–165.4) are blended in. All of Oh’s Ch 36 tables (36.1, 36.2, 36.4, 36.5, 36.6) and figures (36.1–36.3) are reproduced or redrawn. Table 36.3 is blank in our copy of the book.</p>
       <ol class="ref-list">
         <li><strong>Bihari S, Bersten A.</strong> Overview of respiratory failure in ICU. In: Oh’s Intensive Care Manual. 2026; Chapter 36.</li>
+        <li><strong>Antkowiak MC, Allen GB.</strong> Acute respiratory failure due to acute respiratory distress syndrome and pulmonary edema. In: Irwin &amp; Rippe’s Intensive Care Medicine. 9th ed; Chapter 163.</li>
+        <li><strong>Wilson MM, Irwin RS.</strong> Extrapulmonary causes of respiratory failure. In: Irwin &amp; Rippe’s Intensive Care Medicine. 9th ed; Chapter 165.</li>
+        <li><strong>Gattinoni L, Pesenti A.</strong> The concept of “baby lung”. <em>Intensive Care Med.</em> 2005;31:776–84.</li>
         <li><strong>Marino PL.</strong> Marino’s The ICU Book. 5th ed. Wolters Kluwer; 2024 (chapters on respiratory gas exchange and oximetry/capnography).</li>
         <li><strong>West JB, Luks AM.</strong> West’s Respiratory Physiology: The Essentials. 11th ed. Wolters Kluwer; 2021.</li>
         <li><strong>Lumb AB, Thomas C.</strong> Nunn and Lumb’s Applied Respiratory Physiology. 9th ed. Elsevier; 2020.</li>

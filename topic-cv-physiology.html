@@ -72,6 +72,9 @@
     details.box .cols{columns:2 260px;column-gap:1.6rem;margin-top:.7rem;font-size:.86rem;}
     details.box .cols h5{margin:.6rem 0 .25rem;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:var(--blue);break-after:avoid;}
     details.box .cols ul{margin:0 0 .4rem 1rem;padding:0;}
+    .booktag.ir{color:#7c3aed;border-color:#7c3aed;}
+    html.dark .booktag.ir{color:#b69cff;border-color:#b69cff;}
+    .srcline{font-size:.8rem;color:var(--slate);margin:.4rem 0 1rem;}
     .eq{font-family:ui-monospace,Menlo,monospace;background:var(--bg-alt);border:1px solid var(--line);border-radius:10px;padding:.8rem 1rem;margin:.8rem 0;font-size:.88rem;color:var(--ink);line-height:1.8;overflow-x:auto;}
     .eq b{color:var(--blue);}
     .kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:.6rem;margin:1rem 0;}
@@ -101,14 +104,14 @@
     <h1>🫀 Cardiovascular Physiology &amp; Heart–Lung Interactions</h1>
     <div class="guideline-row">
       <span class="gbadge sccm">Oh's Manual 2026 · Ch 23</span>
-      <span class="gbadge esicm">Guyton · Pinsky</span>
+      <span class="gbadge esicm">Irwin &amp; Rippe 9e · Ch 28, 191</span>
       <span class="gbadge isccm">Marino 5e</span>
     </div>
     <div class="topic-hero-meta">
       <span class="topic-tag">PV loop</span>
       <span class="topic-tag">Venous return</span>
       <span class="topic-tag">Heart–lung interactions</span>
-      <span class="topic-updated">Led by Oh’s Intensive Care Manual · Stage 1 · Chapter 1.2</span>
+      <span class="topic-updated">Oh’s 2026 + Irwin &amp; Rippe 9e · Stage 1 · Chapter 1.2</span>
     </div>
     <div class="topic-reviewed"><span class="tr-ic">📅</span> Last reviewed <strong>December 2026</strong> · Next review June 2027 · Compiled by <strong>Dr. Anmol Srivastava</strong> <span class="tr-cred">Anaesthesia, Emergency Medicine &amp; Critical Care Medicine</span></div>
   </div>
@@ -141,6 +144,7 @@
     <section id="s1">
       <span class="sb sbw">🫀 1 · Overview</span>
       <h2>The circulation has one job</h2>
+<p class="srcline">Sources: <span class="booktag">Oh’s</span> Oh’s Intensive Care Manual 2026 · <span class="booktag ir">Irwin</span> Irwin &amp; Rippe’s Intensive Care Medicine 9e · plus trials and guidelines cited inline.</p>
       <div class="bq"><p>The unifying feature of shock, irrespective of the initiating disease or clinical features, is acute circulatory failure associated with inadequate oxygen utilisation by the cells.</p><cite>Oh’s Intensive Care Manual 2026, Ch 23</cite></div>
       <p>The heart and vessels exist to deliver oxygen to mitochondria and to take CO₂ away. Blood pressure is not the goal; it is the <strong>driving pressure</strong> that makes flow possible. In the ICU you will constantly be asked whether to give fluid, a vasopressor or an inotrope. Each of those acts on a different part of the circulation, and this chapter explains which part.</p>
       <div class="eq"><b>DO₂</b> = CO × CaO₂ × 10 &nbsp;&nbsp;=&nbsp;&nbsp; (HR × SV) × (1.34 × Hb × SaO₂ + 0.003 × PaO₂) × 10<br><b>SV</b> depends on <b>preload</b>, <b>afterload</b> and <b>contractility</b> &nbsp;·&nbsp; <b>MAP</b> ≈ CO × SVR + CVP</div>
@@ -232,6 +236,10 @@
       </ul>
       <p>See <a href="topic-oxygen-delivery.html">Oxygen delivery &amp; tissue oxygenation</a> for calculations and lactate interpretation.</p>
 
+      <h3 class="difftitle">Reading the balance at the bedside: ScvO₂, lactate and the CO₂ gap (Irwin)</h3>
+      <p><span class="booktag ir">Irwin Ch 28</span>Each marker looks at the DO₂/VO₂ balance from a different side, so each fails differently.</p>
+<h3 class="difftitle">Perfusion markers (Irwin &amp; Rippe Ch 28)</h3><div class="table-wrap"><table class="drug-table"><thead><tr><th>Marker</th><th>Physiology</th><th>Use and limits</th></tr></thead><tbody><tr><td><strong>ScvO₂</strong> (SVC)</td><td>Falls when DO₂ falls and tissues extract more. Slightly lower than SvO₂ normally</td><td>In septic cardiomyopathy (up to 60% of septic shock) ScvO₂ &lt; 64% predicted a low cardiac index. <strong>High</strong> ScvO₂ can mean failed extraction (mitochondrial or microcirculatory failure): both low and high values carry higher mortality. Rivers (ScvO₂ ≥ 70%) helped; ProCESS, ARISE and ProMISe did not. Useful later, in persistent shock, to find patients who need an inotrope</td></tr><tr><td><strong>Lactate</strong></td><td>Rises with anaerobic glycolysis, but also adrenergic stimulation and reduced clearance</td><td>Prognostic even without hypotension. Survivors cleared 38% vs 12% by 6 h; each 10% of clearance ≈ 11% lower mortality (Nguyen). Lags behind changes in flow. ANDROMEDA-SHOCK: targeting capillary refill was at least as good as targeting lactate</td></tr><tr><td><strong>PCO₂ gap</strong> (PcvCO₂ − PaCO₂)</td><td>By the Fick principle, for a fixed VCO₂ the gap rises as cardiac output falls; it reflects flow (washout), <strong>not</strong> tissue hypoxia</td><td>&gt; 6 mmHg suggests inadequate flow even when ScvO₂ looks normal; changes in real time, unlike lactate. Not yet proven as a resuscitation target</td></tr></tbody></table></div>
+
     </section>
 
     <section id="s8">
@@ -258,6 +266,15 @@
       </div></details>
       <p>Clinically (Oh's), shock shows as <strong>tachycardia</strong> (early; absent with β-blockers, heart block or neurogenic shock), <strong>tachypnoea</strong>, <strong>oliguria</strong>, <strong>altered mentation</strong>, and peripheral perfusion that hints at the mechanism: <strong>cold and mottled</strong> in hypovolaemic and cardiogenic shock, <strong>warm</strong> in distributive. Hypotension is a <em>late</em> sign, and young patients compensate until they crash. The full approach is in <a href="topic-shock.html">Shock: classification &amp; approach</a>.</p>
 
+      <h3 class="difftitle">From physiology to drug choice (Irwin)</h3>
+      <p><span class="booktag ir">Irwin Ch 191</span>Real shock is often mixed: septic shock combines <strong>vasoplegia, a transient cardiomyopathy and venous under-filling</strong>. Drugs act on receptors, so match the receptor to the broken link.</p>
+<div class="table-wrap"><table class="drug-table"><thead><tr><th>Receptor</th><th>Where</th><th>Effect</th></tr></thead><tbody><tr><td><strong>α₁</strong></td><td>Arterioles (skin, mucosa, muscle, kidney), veins; some in myocardium</td><td>Vasoconstriction (raises SVR and venous tone, so stressed volume); mild inotropy</td></tr><tr><td><strong>β₁</strong></td><td>Heart</td><td>Inotropy, chronotropy, lusitropy</td></tr><tr><td><strong>β₂</strong></td><td>Bronchial, GI and uterine smooth muscle; muscle arterioles</td><td>Relaxation, vasodilatation. Low-dose adrenaline is β₂-dominant (SVR may fall); high dose becomes α₁</td></tr><tr><td><strong>DA₁ / DA₂</strong></td><td>Renal, mesenteric, coronary, cerebral vessels</td><td>Vasodilatation, natriuresis</td></tr><tr><td><strong>V₁</strong> (vasopressin)</td><td>Vascular smooth muscle</td><td>Catecholamine-independent vasoconstriction</td></tr></tbody></table></div><h3 class="difftitle">Adapted from Irwin &amp; Rippe Table 191.3</h3><div class="table-wrap"><table class="drug-table"><thead><tr><th>Cause of hypotension</th><th>PCWP</th><th>CO</th><th>SVR</th><th>First-line agent(s)</th></tr></thead><tbody><tr><td>Unknown</td><td>?</td><td>?</td><td>?</td><td>Noradrenaline (dopamine)</td></tr><tr><td>Hypovolaemia</td><td>↓</td><td>↓</td><td>↑</td><td>None: give fluid or blood</td></tr><tr><td>Acute heart failure</td><td>↑</td><td>↓</td><td>↑</td><td>Dobutamine, milrinone (watch BP)</td></tr><tr><td>Cardiogenic shock</td><td>↑</td><td>↓</td><td>↑</td><td>Noradrenaline</td></tr><tr><td>Hyperdynamic (septic) shock</td><td>↓ or ↔</td><td>↑</td><td>↓</td><td>Noradrenaline, vasopressin</td></tr><tr><td>Sepsis with depressed heart</td><td>?</td><td>↓</td><td>↓</td><td>Noradrenaline + dobutamine</td></tr><tr><td>Anaphylaxis</td><td>?</td><td>?</td><td>↓</td><td>Adrenaline</td></tr><tr><td>Anaesthesia-induced</td><td>?</td><td>?</td><td>↓</td><td>Phenylephrine, ephedrine (obstetrics)</td></tr></tbody></table></div>
+      <ul class="tick-list">
+        <li><strong>Reflexes modify receptor effects</strong>: noradrenaline stimulates β₁ but its α₁ pressor effect triggers a vagal reflex, so heart rate barely changes.</li>
+        <li><strong>Milrinone</strong> bypasses β-receptors (PDE-3 inhibition): useful in patients on β-blockers or with down-regulated receptors in advanced heart failure.</li>
+        <li>Dopamine and ephedrine act partly by releasing stored noradrenaline, so their effect wanes when stores are depleted.</li>
+      </ul>
+
     </section>
 
     <section id="s10">
@@ -278,6 +295,9 @@
     <section id="s11">
       <span class="sb sbw">🎓 11 · Exam Pearls</span>
       <h2>Exam pearls</h2>
+      <div class="ec"><p><strong>Q: Why can a high ScvO₂ be bad news in sepsis?</strong><br>Tissues may be unable to extract oxygen (mitochondrial or microcirculatory failure); both low and high ScvO₂ are associated with higher mortality (Irwin).</p></div>
+      <div class="ec"><p><strong>Q: What does a PCO₂ gap &gt; 6 mmHg mean?</strong><br>Inadequate cardiac output (CO₂ washout), even if ScvO₂ is normal.</p></div>
+      <div class="ec"><p><strong>Q: Why does noradrenaline not cause tachycardia despite β₁ activity?</strong><br>The α₁-mediated rise in BP triggers a reflex increase in vagal tone.</p></div>
       <div class="ec"><p><strong>Q: Determinants of stroke volume?</strong><br>Preload, afterload, contractility (plus heart rate and rhythm for cardiac output).</p></div>
       <div class="ec"><p><strong>Q: Normal DO₂, VO₂ and extraction ratio?</strong><br>~ 1000 mL/min, ~ 250 mL/min, ~ 25%. Critical DO₂ ≈ 300 mL/min (Oh’s).</p></div>
       <div class="ec"><p><strong>Q: What is mean systemic filling pressure?</strong><br>The pressure throughout the vascular system when flow stops; set by stressed volume and venous compliance. Venous return = (Pmsf − RAP)/RVR.</p></div>
@@ -303,9 +323,13 @@
     <section id="s13" class="references-section">
       <span class="sb sbr">📚 13 · References</span>
       <h2>References</h2>
-      <p style="font-size:.85rem;color:var(--slate);">Oh’s Fig 23.1 is redrawn and Boxes 23.1–23.4 are reproduced as lists. The PV loop, Starling, Guyton and PPV figures are original schematics.</p>
+      <p style="font-size:.85rem;color:var(--slate);">Irwin &amp; Rippe Ch 28 (perfusion markers) and Ch 191 (Table 191.3, receptor physiology) are blended in. Oh’s Fig 23.1 is redrawn and Boxes 23.1–23.4 are reproduced as lists. The PV loop, Starling, Guyton and PPV figures are original schematics.</p>
       <ol class="ref-list">
         <li><strong>Maiden MJ, See EJ, Peake SL.</strong> Overview of shock. In: Oh’s Intensive Care Manual. 2026; Chapter 23.</li>
+        <li><strong>Shah N, Petkovich B, Malhotra A, Goodwin AJ.</strong> Minimally invasive hemodynamic monitoring. In: Irwin &amp; Rippe’s Intensive Care Medicine. 9th ed; Chapter 28.</li>
+        <li><strong>Givertz MM, Fang JC.</strong> Pharmacological management of shock and hypotension. In: Irwin &amp; Rippe’s Intensive Care Medicine. 9th ed; Chapter 191.</li>
+        <li><strong>Nguyen HB, Rivers EP, Knoblich BP, et al.</strong> Early lactate clearance is associated with improved outcome in severe sepsis and septic shock. <em>Crit Care Med.</em> 2004;32:1637–42.</li>
+        <li><strong>Hernández G, Ospina-Tascón GA, Damiani LP, et al.</strong> Effect of a resuscitation strategy targeting peripheral perfusion status vs serum lactate levels on 28-day mortality among patients with septic shock (ANDROMEDA-SHOCK). <em>JAMA.</em> 2019;321:654–64.</li>
         <li><strong>Bihari S, Bersten A.</strong> Overview of respiratory failure in ICU. In: Oh’s Intensive Care Manual. 2026; Chapter 36 (oxygen delivery, critical DO₂).</li>
         <li><strong>Marino PL.</strong> Marino’s The ICU Book. 5th ed. Wolters Kluwer; 2024 (cardiac performance; systemic oxygenation).</li>
         <li><strong>Guyton AC, Lindsey AW, Kaufmann BN.</strong> Effect of mean circulatory filling pressure and other peripheral circulatory factors on cardiac output. <em>Am J Physiol.</em> 1955;180:463–8.</li>

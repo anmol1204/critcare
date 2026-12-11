@@ -72,6 +72,9 @@
     details.box .cols{columns:2 260px;column-gap:1.6rem;margin-top:.7rem;font-size:.86rem;}
     details.box .cols h5{margin:.6rem 0 .25rem;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:var(--blue);break-after:avoid;}
     details.box .cols ul{margin:0 0 .4rem 1rem;padding:0;}
+    .booktag.ir{color:#7c3aed;border-color:#7c3aed;}
+    html.dark .booktag.ir{color:#b69cff;border-color:#b69cff;}
+    .srcline{font-size:.8rem;color:var(--slate);margin:.4rem 0 1rem;}
     .eq{font-family:ui-monospace,Menlo,monospace;background:var(--bg-alt);border:1px solid var(--line);border-radius:10px;padding:.8rem 1rem;margin:.8rem 0;font-size:.88rem;color:var(--ink);line-height:1.8;overflow-x:auto;}
     .eq b{color:var(--blue);}
     .kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:.6rem;margin:1rem 0;}
@@ -101,14 +104,14 @@
     <h1>💊 Pharmacokinetics &amp; Drug Dosing in Critical Illness</h1>
     <div class="guideline-row">
       <span class="gbadge sccm">Oh's Manual 2026 · Ch 119</span>
-      <span class="gbadge esicm">ESICM TDM position paper</span>
+      <span class="gbadge esicm">Irwin &amp; Rippe 9e · Ch 203</span>
       <span class="gbadge isccm">BLING III 2024</span>
     </div>
     <div class="topic-hero-meta">
       <span class="topic-tag">Vd &amp; loading</span>
       <span class="topic-tag">ARC</span>
       <span class="topic-tag">PK/PD &amp; TDM</span>
-      <span class="topic-updated">Led by Oh’s Intensive Care Manual · Stage 1 · Chapter 1.7</span>
+      <span class="topic-updated">Oh’s 2026 + Irwin &amp; Rippe 9e · Stage 1 · Chapter 1.7</span>
     </div>
     <div class="topic-reviewed"><span class="tr-ic">📅</span> Last reviewed <strong>December 2026</strong> · Next review June 2027 · Compiled by <strong>Dr. Anmol Srivastava</strong> <span class="tr-cred">Anaesthesia, Emergency Medicine &amp; Critical Care Medicine</span></div>
   </div>
@@ -141,6 +144,7 @@
     <section id="s1">
       <span class="sb sbw">💊 1 · Overview</span>
       <h2>Why standard doses fail in the ICU</h2>
+<p class="srcline">Sources: <span class="booktag">Oh’s</span> Oh’s Intensive Care Manual 2026 · <span class="booktag ir">Irwin</span> Irwin &amp; Rippe’s Intensive Care Medicine 9e · plus trials and guidelines cited inline.</p>
       <div class="bq"><p>PK and PD are neither simple nor straightforward, and rarely does one dosage regimen fit all. To ensure best practice and avoid any unnecessary harm to patients, it is wise to involve an ICU pharmacist in drug dosing decisions.</p><cite>Chung &amp; Roberts, Oh’s Intensive Care Manual 2026, Ch 119</cite></div>
       <p><strong>Pharmacokinetics (PK)</strong> is what the body does to the drug: absorption, distribution, metabolism, excretion. <strong>Pharmacodynamics (PD)</strong> is what the drug does to the body (or, for antimicrobials, to the organism). Manufacturers' doses come from stable volunteers and ward patients. Critically ill patients differ in almost every PK variable at once: they are fluid-loaded, hypoalbuminaemic, sometimes hyperdynamic with <strong>augmented renal clearance</strong>, sometimes in multi-organ failure, and often on RRT or ECMO. Their physiology also changes day by day.</p>
       <p>The result is predictable: <strong>under-dosing of antibiotics early</strong> (when it matters most) and <strong>accumulation of sedatives late</strong>. This chapter gives you the five equations and the handful of rules that prevent both.</p>
@@ -150,6 +154,8 @@
         <div><b>4–5 t½</b><span>to reach steady state, and to eliminate a drug</span></div>
         <div><b>CrCl ≥ 130</b><span>mL/min/1.73 m²: augmented renal clearance, common in young trauma, burns and sepsis</span></div>
       </div>
+
+      <p><span class="booktag ir">Irwin Ch 203</span><strong>Why it matters, in numbers</strong>: ICU patients are <strong>twice as likely</strong> to suffer an adverse drug event as ward patients (twice as many drugs, mostly IV, sedated so they cannot report side effects, changing organ function). AKI affects up to half of ICU patients; in one study up to 45% of patients with CrCl &lt; 40 mL/min received doses up to 2.5 times the maximum recommended. ADEs occurred in 24% of patients with urea nitrogen &gt; 40 mg/dL vs 9% with &lt; 20 mg/dL.</p>
 
     </section>
 
@@ -267,6 +273,18 @@
 <h3 class="difftitle">Dose adjustment by clinical context</h3><div class="table-wrap"><table class="drug-table"><thead><tr><th>Situation</th><th>What changes</th><th>Practical rule</th></tr></thead><tbody><tr><td><strong>Sepsis, early (day 1–2)</strong></td><td>↑ Vd (hydrophilic); often ARC</td><td>Full or higher loading dose; frequent or prolonged dosing; do not reduce for "AKI" in the first 24–48 h</td></tr><tr><td><strong>AKI</strong></td><td>↓ Renal clearance; accumulation of drug and metabolites (morphine-6-glucuronide, midazolam glucuronide, normeperidine)</td><td>Load normally; reduce maintenance dose (time-dependent) or extend interval (concentration-dependent); prefer fentanyl over morphine</td></tr><tr><td><strong>CRRT</strong></td><td>Extra clearance depends on effluent rate, sieving coefficient, protein binding</td><td>At usual doses (25–30 mL/kg/h) CRRT clearance ≈ 25–40 mL/min: dose most renal drugs as for CrCl 30–50. Check drug-specific references.</td></tr><tr><td><strong>Intermittent HD / SLED</strong></td><td>Large clearance during session</td><td>Give after dialysis, or supplement</td></tr><tr><td><strong>Liver failure</strong></td><td>↓ Metabolism (especially low-ER drugs); ↓ albumin; ↓ first pass; encephalopathy sensitivity</td><td>Avoid long-acting benzodiazepines; reduce opioids; Child–Pugh-based adjustments; beware paracetamol &gt; 2–3 g/day</td></tr><tr><td><strong>ECMO</strong></td><td>Circuit sequesters lipophilic and protein-bound drugs; ↑ Vd from priming fluid</td><td>Higher sedative doses (fentanyl, midazolam, propofol); TDM for vancomycin, voriconazole</td></tr><tr><td><strong>Obesity</strong></td><td>↑ Vd for lipophilic drugs; lean mass determines clearance</td><td>Load lipophilic drugs on total body weight; hydrophilic on ideal or adjusted weight (aminoglycosides: adjusted BW); maintenance on lean weight; LMWH with anti-Xa</td></tr><tr><td><strong>Hypothermia (TTM)</strong></td><td>↓ Enzyme activity and clearance</td><td>Sedatives and NMBAs last longer; slow reduction on rewarming</td></tr><tr><td><strong>Hypoalbuminaemia</strong></td><td>↑ Free fraction of highly bound drugs; ↑ clearance of free drug</td><td>Measure free levels (phenytoin); highly bound antibiotics (ceftriaxone, ertapenem) may need more frequent dosing</td></tr></tbody></table></div>
       <h3 class="difftitle">Practical dosing of common ICU drugs</h3>
 <h3 class="difftitle">Starting points (check local protocols and levels)</h3><div class="table-wrap"><table class="drug-table"><thead><tr><th>Drug</th><th>Loading</th><th>Maintenance pearl</th></tr></thead><tbody><tr><td><strong>Vancomycin</strong></td><td>25–30 mg/kg (actual body weight; max ~ 3 g)</td><td>AUC-guided; continuous infusion is practical in ICU (target Css 20–25)</td></tr><tr><td><strong>Meropenem</strong></td><td>1–2 g over 30 min</td><td>Then extended infusion (e.g. 1–2 g 8-hourly over 3 h); higher for resistant Gram-negatives or ARC</td></tr><tr><td><strong>Piperacillin–tazobactam</strong></td><td>4.5 g over 30 min</td><td>Then 4.5 g 6-hourly extended over 3–4 h, or 16–18 g/24 h continuous</td></tr><tr><td><strong>Colistin (CMS)</strong></td><td>9 million IU</td><td>4.5 MU 12-hourly; renal adjustment of maintenance only (international consensus 2019)</td></tr><tr><td><strong>Polymyxin B</strong></td><td>2–2.5 mg/kg (≈ 20,000–25,000 IU/kg)</td><td>1.25–1.5 mg/kg 12-hourly; not renally adjusted</td></tr><tr><td><strong>Amikacin</strong></td><td>25–30 mg/kg once daily in septic shock</td><td>Re-dose by level; aim trough &lt; 2.5 mg/L</td></tr><tr><td><strong>Levetiracetam</strong></td><td>60 mg/kg (max 4.5 g) for status</td><td>ARC may need 1.5 g 12-hourly or more</td></tr></tbody></table></div>
+      <h3 class="difftitle">Estimating renal function for dosing (Irwin)</h3>
+      <p><span class="booktag ir">Irwin Ch 203</span>Every equation assumes a steady-state creatinine, which the ICU patient rarely has.</p>
+<div class="table-wrap"><table class="drug-table"><thead><tr><th>Method</th><th>Strength</th><th>Weakness in the ICU</th></tr></thead><tbody><tr><td><strong>Cockcroft–Gault</strong> (CrCl)</td><td>Most drug labels use it</td><td>Derived in few, young men; over-estimates GFR (measures CrCl); skewed at extremes of weight; may under-estimate in the elderly</td></tr><tr><td><strong>MDRD</strong></td><td>More precise than C–G in CKD</td><td>Under-estimates normal or augmented function; disagrees with C–G on the dose in up to <strong>36%</strong> of cases</td></tr><tr><td><strong>CKD-EPI</strong></td><td>Least bias; KDIGO-preferred for laboratories</td><td>Still needs stable creatinine</td></tr><tr><td><strong>Jelliffe</strong></td><td>Built for <strong>changing</strong> creatinine</td><td>Rarely used</td></tr><tr><td><strong>Cystatin C</strong></td><td>Not affected by muscle mass or diet</td><td>Not widely available</td></tr><tr><td><strong>Measured urinary CrCl</strong> (timed collection)</td><td>Best bedside option in unstable or augmented clearance</td><td>Collection errors</td></tr></tbody></table></div>
+      <ul class="tick-list">
+        <li>The kidney clears drugs by <strong>filtration</strong> (only unbound drug, proportional to GFR), <strong>tubular secretion</strong> (can exceed filtration; uraemic acids compete for transporters, unpredictably) and <strong>reabsorption</strong> (urine alkalinisation traps weak acids such as barbiturates and salicylates).</li>
+        <li><strong>Renal failure changes absorption too</strong>: gut oedema, uraemic vomiting and gastroparesis; phosphate binders and antacids chelate drugs (separate by ≥ 2 h).</li>
+        <li>Dose for the <strong>modality</strong>: intermittent HD, SLED and CRRT clear drugs very differently; check the type, frequency, duration and effluent rate.</li>
+      </ul>
+      <h3 class="difftitle">The liver: what fails first (Irwin)</h3>
+<h3 class="difftitle">Hepatic failure and drug handling (Irwin &amp; Rippe Ch 203)</h3><div class="table-wrap"><table class="drug-table"><thead><tr><th>Change in liver failure</th><th>Consequence</th><th>Example</th></tr></thead><tbody><tr><td>Less first-pass metabolism; portosystemic shunts</td><td><strong>Higher oral bioavailability</strong></td><td>Enteral morphine, midazolam, labetalol</td></tr><tr><td>Low albumin and α₁-acid glycoprotein; ascites, oedema</td><td>Higher free fraction; larger V<sub>d</sub> for water-soluble drugs</td><td>Higher loading doses, lower maintenance</td></tr><tr><td><strong>Phase I (CYP450) falls before phase II</strong> (conjugation)</td><td>Oxidised drugs accumulate; glucuronidated ones less so</td><td>Midazolam clearance falls; <strong>lorazepam</strong> largely unaffected</td></tr><tr><td>Reduced hepatic blood flow</td><td>High-extraction drugs accumulate</td><td>Lidocaine, propranolol, morphine</td></tr><tr><td>Critical illness itself alters enzymes</td><td>Unpredictable; sometimes faster metabolism</td><td>Phenytoin clearance rises after severe head injury</td></tr></tbody></table></div>
+      <p><strong>Child–Pugh</strong> predicts mortality but does not measure the liver's ability to metabolise a given drug. Label adjustments use it anyway, for example caspofungin 70 mg load then <strong>35 mg</strong> daily in Child–Pugh B, and nimodipine 30 mg 4-hourly in cirrhosis. Combine the class with drug levels and clinical response.</p>
+
     </section>
 
     <section id="s9">
@@ -300,6 +318,9 @@
     <section id="s11">
       <span class="sb sbw">🎓 11 · Exam Pearls</span>
       <h2>Exam pearls</h2>
+      <div class="ec"><p><strong>Q: Which benzodiazepine is preferred in liver failure, and why?</strong><br>Lorazepam (or oxazepam): cleared by phase II glucuronidation, which is preserved longer than phase I (CYP450) that clears midazolam.</p></div>
+      <div class="ec"><p><strong>Q: Why does Cockcroft–Gault over-estimate GFR?</strong><br>It estimates creatinine clearance, which includes tubular secretion of creatinine.</p></div>
+      <div class="ec"><p><strong>Q: When should a drug level be drawn after an IV dose?</strong><br>After the α (distribution) phase is complete, and for dose decisions usually at steady state (~ 4–5 half-lives).</p></div>
       <div class="ec"><p><strong>Q: Equation for loading dose?</strong><br>LD = Cpss × Vd ÷ (S × F). Independent of clearance.</p></div>
       <div class="ec"><p><strong>Q: Half-life equation and time to steady state?</strong><br>t½ = 0.693 × Vd / CL; steady state after 4–5 half-lives.</p></div>
       <div class="ec"><p><strong>Q: Give two high-ER and two low-ER drugs.</strong><br>High: propranolol, morphine, fentanyl. Low: lorazepam, theophylline, phenytoin (Oh’s Table 119.1).</p></div>
@@ -326,9 +347,11 @@
     <section id="s13" class="references-section">
       <span class="sb sbr">📚 13 · References</span>
       <h2>References</h2>
-      <p style="font-size:.85rem;color:var(--slate);">All of Oh’s Ch 119 tables (119.1–119.3) and figures (119.1–119.4) are reproduced or redrawn here.</p>
+      <p style="font-size:.85rem;color:var(--slate);">Irwin &amp; Rippe Ch 203 (dosing in renal and hepatic failure) is blended in. All of Oh’s Ch 119 tables (119.1–119.3) and figures (119.1–119.4) are reproduced or redrawn here.</p>
       <ol class="ref-list">
         <li><strong>Chung C, Roberts JA.</strong> Pharmacokinetics, pharmacodynamics and drug monitoring in acute illness. In: Oh’s Intensive Care Manual. 2026; Chapter 119.</li>
+        <li><strong>Li I, Golenia PS, Servati NA, Piché M, Wallis NP, Nathan R.</strong> Drug dosing in renal and hepatic failure: a pharmacokinetic approach to the critically ill patient. In: Irwin &amp; Rippe’s Intensive Care Medicine. 9th ed; Chapter 203.</li>
+        <li><strong>Levey AS, Stevens LA, Schmid CH, et al.</strong> A new equation to estimate glomerular filtration rate (CKD-EPI). <em>Ann Intern Med.</em> 2009;150:604–12.</li>
         <li><strong>Roberts JA, Lipman J.</strong> Pharmacokinetic issues for antibiotics in the critically ill patient. <em>Crit Care Med.</em> 2009;37:840–51.</li>
         <li><strong>Udy AA, Roberts JA, Boots RJ, et al.</strong> Augmented renal clearance: implications for antibacterial dosing in the critically ill. <em>Clin Pharmacokinet.</em> 2010;49:1–16.</li>
         <li><strong>Abdul-Aziz MH, Alffenaar JWC, Bassetti M, et al.</strong> Antimicrobial therapeutic drug monitoring in critically ill adult patients: a position paper. <em>Intensive Care Med.</em> 2020;46:1127–53.</li>
