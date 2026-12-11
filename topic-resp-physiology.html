@@ -51,6 +51,33 @@
     .cross-list li::before{content:"✕";position:absolute;left:0;color:#dc2626;font-weight:800;}
     .tick-list strong,.cross-list strong{color:var(--ink);}
     h3.difftitle{margin-top:1.6rem;}
+    /* Acute vs chronic ABG flowchart */
+    .abgflow{margin:1.2rem 0;display:flex;flex-direction:column;align-items:stretch;}
+    .af-step{border:1px solid var(--line);background:var(--bg-alt);border-radius:12px;padding:.85rem 1rem;}
+    .af-step .af-k{display:flex;align-items:center;gap:.55rem;font-size:.7rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--blue);margin-bottom:.35rem;}
+    .af-step .af-k span{width:22px;height:22px;border-radius:50%;background:var(--blue);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:.72rem;letter-spacing:0;}
+    .af-step p{margin:0;font-size:.9rem;line-height:1.6;color:var(--slate);}
+    .af-step p strong{color:var(--ink);}
+    .af-step .af-eq{display:block;margin-top:.45rem;padding:.45rem .7rem;border-radius:8px;background:rgba(30,111,217,.08);font-weight:700;color:var(--ink);font-size:.9rem;}
+    .af-arrow{align-self:center;width:2px;height:22px;background:var(--blue);position:relative;margin:2px 0 8px;}
+    .af-arrow::after{content:"";position:absolute;left:50%;bottom:-7px;transform:translateX(-50%);border:6px solid transparent;border-top:7px solid var(--blue);border-bottom:0;}
+    .af-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem;margin-top:.55rem;}
+    .af-pair div{border-radius:8px;padding:.5rem .6rem;font-size:.84rem;line-height:1.5;color:var(--slate);border:1px solid var(--line);background:var(--bg);}
+    .af-pair b{display:block;color:var(--ink);font-size:.8rem;}
+    .af-out{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem;}
+    .af-o{border-radius:12px;padding:.75rem .8rem;border:1.5px solid;font-size:.82rem;line-height:1.5;color:var(--slate);}
+    .af-o .af-if{display:block;font-size:.72rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;margin-bottom:.25rem;}
+    .af-o strong{display:block;color:var(--ink);font-size:.92rem;margin-bottom:.15rem;}
+    .af-o.ac{border-color:#ea580c;background:rgba(234,88,12,.08);} .af-o.ac .af-if{color:#ea580c;}
+    .af-o.mx{border-color:#7c3aed;background:rgba(124,58,237,.08);} .af-o.mx .af-if{color:#7c3aed;}
+    .af-o.ch{border-color:#16a34a;background:rgba(22,163,74,.08);} .af-o.ch .af-if{color:#16a34a;}
+    .af-o.ex{border-color:#dc2626;background:rgba(220,38,38,.07);} .af-o.ex .af-if{color:#dc2626;}
+    html.dark .af-o.mx .af-if{color:#b69cff;} html.dark .af-o.ac .af-if{color:#fb923c;} html.dark .af-o.ch .af-if{color:#4ade80;} html.dark .af-o.ex .af-if{color:#f87171;}
+    .af-ex{margin-top:1rem;border:1px solid var(--line);border-radius:12px;overflow:hidden;}
+    .af-ex h4{margin:0;padding:.6rem .9rem;font-size:.85rem;background:var(--blue);color:#fff;}
+    .af-ex ol{margin:0;padding:.7rem .9rem .8rem 2rem;font-size:.86rem;line-height:1.7;color:var(--slate);}
+    .af-ex ol strong{color:var(--ink);}
+    @media (max-width:420px){.af-out{grid-template-columns:minmax(0,1fr);}}
     .fig{margin:1.4rem 0;padding:1.1rem 1.1rem .9rem;border:1px solid var(--line);border-radius:14px;background:var(--bg-alt);}
     .fig svg{width:100%;height:auto;display:block;overflow:visible;}
     .fig svg text{fill:var(--slate);font-family:var(--font-body),system-ui,sans-serif;font-size:11px;}
@@ -170,15 +197,53 @@
         <tr><td><strong>Alveoli / capillaries</strong></td><td>Hypoxaemia, stiff lungs, crackles</td><td>Pneumonia, ARDS, pulmonary oedema, PE</td></tr>
       </tbody></table></div>
       <h3 class="difftitle">Acute vs chronic: reading the ABG against the baseline</h3>
-      <p><span class="booktag">Oh's Table 36.1</span>The kidney needs 3–5 days to compensate for a change in PaCO₂. That is why the same PaCO₂ produces a much bigger pH change acutely than chronically, and why the bicarbonate tells you how long the problem has been there.</p>
-      <div class="table-wrap"><table class="drug-table score-chart"><thead><tr><th>Disorder</th><th>PaCO₂ (normal 40 mmHg)</th><th>pH change (normal 7.40)</th><th>HCO₃⁻ change (normal 22–24 mmol/L)</th></tr></thead><tbody>
-        <tr class="grp"><td colspan="4">Changes in arterial blood gas in acute and chronic respiratory failure</td></tr>
-        <tr><td rowspan="2"><strong>Respiratory acidosis</strong></td><td rowspan="2">↑ 10 mmHg</td><td class="p2">Acute: ↓ 0.08</td><td class="p2">Acute: ↑ 1</td></tr>
-        <tr><td class="p0">Chronic: ↓ 0.03</td><td class="p0">Chronic: ↑ 3</td></tr>
-        <tr><td rowspan="2"><strong>Respiratory alkalosis</strong></td><td rowspan="2">↓ 10 mmHg</td><td class="p2">Acute: ↑ 0.08</td><td class="p2">Acute: ↓ 2</td></tr>
-        <tr><td class="p0">Chronic: ↑ 0.03</td><td class="p0">Chronic: ↓ 5</td></tr>
+      <p><span class="booktag">Oh's Table 36.1</span>A rise in PaCO₂ drops the pH at once, but the kidney takes <strong>3–5 days</strong> to retain bicarbonate and pull the pH back. So for the same PaCO₂, an acute problem has a <strong>low pH and near-normal HCO₃⁻</strong>, and a chronic one has a <strong>near-normal pH and high HCO₃⁻</strong>. Comparing the measured pH with both predictions tells you how long the problem has been there.</p>
+
+      <p style="margin-bottom:.4rem;"><strong>For every 10 mmHg change in PaCO₂:</strong></p>
+      <div class="table-wrap"><table class="drug-table score-chart"><thead><tr><th>Disorder</th><th>pH</th><th>HCO₃⁻</th></tr></thead><tbody>
+        <tr><td><strong>Acute</strong> resp. acidosis (PaCO₂ ↑)</td><td>↓ 0.08</td><td>↑ 1</td></tr>
+        <tr><td><strong>Chronic</strong> resp. acidosis (PaCO₂ ↑)</td><td>↓ 0.03</td><td>↑ 3</td></tr>
+        <tr><td><strong>Acute</strong> resp. alkalosis (PaCO₂ ↓)</td><td>↑ 0.08</td><td>↓ 2</td></tr>
+        <tr><td><strong>Chronic</strong> resp. alkalosis (PaCO₂ ↓)</td><td>↑ 0.03</td><td>↓ 5</td></tr>
       </tbody></table></div>
-      <div class="ec"><p><strong>Worked example.</strong> A COPD patient has PaCO₂ 70 (↑30), pH 7.25, HCO₃⁻ 30. Acute would predict pH 7.40 − 0.24 = 7.16 and HCO₃⁻ 27; chronic would predict pH 7.31 and HCO₃⁻ 33. The pH (7.25) lies between: <strong>acute-on-chronic</strong> respiratory acidosis. See <a href="topic-acid-base.html">Acid–base</a> for the full method.</p></div>
+      <p style="font-size:.82rem;color:var(--slate);">Baselines: PaCO₂ 40 mmHg, pH 7.40, HCO₃⁻ 24 mmol/L.</p>
+
+      <div class="abgflow" role="group" aria-label="Flowchart: deciding whether a respiratory disorder is acute, chronic or acute-on-chronic">
+        <div class="af-step"><div class="af-k"><span>1</span>Confirm it is respiratory</div>
+          <p>pH and PaCO₂ move in <strong>opposite directions</strong>: low pH with high PaCO₂ is respiratory acidosis; high pH with low PaCO₂ is respiratory alkalosis.</p></div>
+        <div class="af-arrow" aria-hidden="true"></div>
+        <div class="af-step"><div class="af-k"><span>2</span>Count the tens</div>
+          <p>How far has PaCO₂ moved from 40?<span class="af-eq">n = (PaCO₂ − 40) ÷ 10</span></p></div>
+        <div class="af-arrow" aria-hidden="true"></div>
+        <div class="af-step"><div class="af-k"><span>3</span>Predict both pHs</div>
+          <p>For respiratory acidosis:</p>
+          <div class="af-pair">
+            <div><b>If acute</b>pH = 7.40 − 0.08 × n<br>HCO₃⁻ = 24 + 1 × n</div>
+            <div><b>If chronic</b>pH = 7.40 − 0.03 × n<br>HCO₃⁻ = 24 + 3 × n</div>
+          </div>
+          <p style="margin-top:.5rem;font-size:.8rem;">For alkalosis, flip the signs and use HCO₃⁻ −2 (acute) or −5 (chronic) per 10.</p></div>
+        <div class="af-arrow" aria-hidden="true"></div>
+        <div class="af-step"><div class="af-k"><span>4</span>Where does the measured pH sit?</div></div>
+        <div class="af-arrow" aria-hidden="true"></div>
+        <div class="af-out">
+          <div class="af-o ac"><span class="af-if">Near the acute value</span><strong>Acute</strong>Hours old; the kidney has not caught up. Think sedation, exhaustion, acute asthma.</div>
+          <div class="af-o mx"><span class="af-if">Between the two</span><strong>Acute-on-chronic</strong>A chronic retainer who has worsened, e.g. COPD exacerbation.</div>
+          <div class="af-o ch"><span class="af-if">Near the chronic value</span><strong>Chronic</strong>Days or longer; fully compensated. Treat their baseline as normal.</div>
+          <div class="af-o ex"><span class="af-if">Beyond either value</span><strong>A second disorder</strong>Lower than the acute pH: add a metabolic acidosis. Higher than the chronic pH: add a metabolic alkalosis.</div>
+        </div>
+        <div class="af-arrow" aria-hidden="true"></div>
+        <div class="af-step"><div class="af-k"><span>5</span>Cross-check the HCO₃⁻</div>
+          <p>The measured HCO₃⁻ should fall in the same zone as the pH. If it doesn't, look for a mixed metabolic disorder.</p></div>
+      </div>
+
+      <div class="af-ex"><h4>Worked example: COPD patient, PaCO₂ 70, pH 7.25, HCO₃⁻ 30</h4><ol>
+        <li>Low pH, high PaCO₂: <strong>respiratory acidosis</strong>.</li>
+        <li>n = (70 − 40) ÷ 10 = <strong>3</strong>.</li>
+        <li>If acute: pH 7.40 − 0.24 = <strong>7.16</strong>, HCO₃⁻ 27. If chronic: pH 7.40 − 0.09 = <strong>7.31</strong>, HCO₃⁻ 33.</li>
+        <li>Measured pH 7.25 sits <strong>between 7.16 and 7.31</strong>.</li>
+        <li>HCO₃⁻ 30 also sits between 27 and 33, so it agrees: <strong>acute-on-chronic respiratory acidosis</strong>.</li>
+      </ol></div>
+      <p style="font-size:.85rem;">See <a href="topic-acid-base.html">Acid–base</a> for the full method.</p>
       <p>Remember Oh's warning: respiratory rate is the <strong>most poorly recognised vital sign</strong>. A raised rate with accessory-muscle use and distress is respiratory failure; a raised rate without distress may simply be compensation for metabolic acidosis.</p>
 
     </section>
