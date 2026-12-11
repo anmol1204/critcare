@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+  <link rel="manifest" href="/manifest.json"/>
+  <meta name="theme-color" content="#1e6fd9"/>
+  <meta name="apple-mobile-web-app-capable" content="yes"/>
+  <meta name="apple-mobile-web-app-status-bar-style" content="default"/>
+  <meta name="apple-mobile-web-app-title" content="CritCare"/>
+  <link rel="apple-touch-icon" href="/icon-apple.png"/>
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"/>
+  <title>The ICU Day: Ward Round, Handover, FAST HUGS BID & the Team — CritCare.in</title>
+  <meta name="description" content="How an ICU day works: the 24-hour structure, the multidisciplinary team and staffing standards, presenting on the ward round, FAST HUGS BID and the ABCDEF bundle, handover with ISBAR and I-PASS, documentation, families and consent, safety checklists, and growing from novice to expert. From Oh’s Intensive Care Manual 2026, Ch 3–5." />
+  <link rel="canonical" href="https://critcare.in/topic-icu-day.html" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="shared.css"/>
+  <script src="darkmode.js"></script>
+  <script src="access.js"></script>
+  <script type="module" src="cc-cloud.js"></script>
+  <style>
+    .bq{border-left:3px solid var(--blue);padding:.8rem 1.2rem;margin:1rem 0;background:var(--bg-alt);border-radius:0 8px 8px 0;}
+    .bq p{font-size:.9rem;color:var(--slate);line-height:1.7;margin:0;font-style:italic;}
+    .bq cite{font-size:.75rem;font-weight:700;color:var(--blue);font-style:normal;display:block;margin-top:.4rem;}
+    .mb{background:linear-gradient(135deg,#f5f3ff,#ede9fe);border:1px solid #c4b5fd;border-radius:10px;padding:1.2rem;margin:1.2rem 0;}
+    .mb .ml{font-size:.7rem;font-weight:800;text-transform:uppercase;letter-spacing:.1em;color:#5b21b6;margin-bottom:.6rem;}
+    .mb p,.mb ul{font-size:.9rem;color:#3b0764;line-height:1.75;margin:0;}
+    .mb ul{padding-left:1.2rem;}
+    .mb strong{color:#4c1d95;}
+    .mc{background:#fef2f2;border:1px solid #fecaca;border-radius:10px;padding:1rem 1.2rem;margin:.5rem 0;}
+    .mc .ml2{font-size:.68rem;font-weight:700;color:#991b1b;text-transform:uppercase;letter-spacing:.08em;margin-bottom:.4rem;}
+    .mc p{font-size:.88rem;color:#7f1d1d;line-height:1.7;margin:0;}
+    .ec{background:#eff6ff;border:1px solid #bfdbfe;border-radius:10px;padding:.9rem 1.1rem;margin:.4rem 0;}
+    .ec p{font-size:.88rem;color:#1e40af;line-height:1.7;margin:0;}
+    .ec strong{color:#1e3a8a;}
+    .sb{display:inline-flex;align-items:center;gap:.5rem;font-size:.68rem;font-weight:800;text-transform:uppercase;letter-spacing:.1em;padding:.3rem .8rem;border-radius:20px;margin-bottom:.8rem;}
+    .sbw{background:#dbeafe;color:#1e40af;}.sbm{background:#ede9fe;color:#5b21b6;}.sbg{background:#dcfce7;color:#166534;}.sbd{background:#ffedd5;color:#9a3412;}.sbf{background:#f0fdf4;color:#14532d;border:1px solid #86efac;}.sbe{background:#fee2e2;color:#991b1b;}.sbx{background:#fef9c3;color:#854d0e;}.sbc{background:#cffafe;color:#155e75;}.sbr{background:var(--bg-alt);color:var(--slate);border:1px solid var(--line);}
+    .fs{display:flex;gap:.8rem;align-items:flex-start;margin-bottom:.8rem;}
+    .fn{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.9rem;color:#fff;flex-shrink:0;margin-top:.2rem;}
+    .fb{background:var(--bg-alt);border:1px solid var(--line);border-radius:10px;padding:1rem 1.2rem;flex:1;}
+    .fb h4{font-size:.88rem;font-weight:700;color:var(--ink);margin-bottom:.4rem;}
+    .fb p,.fb ul{font-size:.85rem;color:var(--slate);line-height:1.7;margin:0;}
+    .fb ul{padding-left:1.1rem;}
+    .fb strong{color:var(--ink);}
+    .flow-arrow{text-align:center;color:var(--blue);font-size:1.2rem;margin:.1rem 0;}
+    .diff-intro{background:linear-gradient(135deg,#ecfeff,#cffafe);border:1px solid #67e8f9;border-radius:12px;padding:1.1rem 1.3rem;margin:1rem 0 1.4rem;}
+    .diff-intro p{font-size:.9rem;color:#155e75;line-height:1.7;margin:0;}
+    .diff-intro strong{color:#0e7490;}
+    .tick-list,.cross-list{list-style:none;padding-left:0;margin:.4rem 0;}
+    .tick-list li,.cross-list li{position:relative;padding-left:1.6rem;margin-bottom:.5rem;font-size:.9rem;color:var(--slate);line-height:1.65;}
+    .tick-list li::before{content:"✓";position:absolute;left:0;color:#16a34a;font-weight:800;}
+    .cross-list li::before{content:"✕";position:absolute;left:0;color:#dc2626;font-weight:800;}
+    .tick-list strong,.cross-list strong{color:var(--ink);}
+    h3.difftitle{margin-top:1.6rem;}
+    .fig{margin:1.4rem 0;padding:1.1rem 1.1rem .9rem;border:1px solid var(--line);border-radius:14px;background:var(--bg-alt);}
+    .fig svg{width:100%;height:auto;display:block;overflow:visible;}
+    .fig svg text{fill:var(--slate);font-family:var(--font-body),system-ui,sans-serif;font-size:11px;}
+    .fig svg text.t{fill:var(--ink);font-weight:700;font-size:12px;}
+    .fig svg .g{stroke:var(--line);stroke-width:1;}
+    .fig svg .ax{stroke:var(--slate);stroke-width:1.2;opacity:.7;}
+    .fig figcaption{font-size:.8rem;color:var(--slate);margin-top:.7rem;line-height:1.55;border-top:1px dashed var(--line);padding-top:.6rem;}
+    .fig figcaption b{color:var(--ink);}
+    .figno{display:inline-block;font-size:.66rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:var(--blue);border-radius:6px;padding:.12rem .45rem;margin-right:.45rem;}
+    .booktag{display:inline-block;font-size:.66rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--blue);border:1px solid var(--blue);border-radius:6px;padding:.08rem .4rem;margin-right:.4rem;vertical-align:middle;}
+    .score-chart th,.score-chart td{text-align:center;}
+    .score-chart th:first-child,.score-chart td:first-child{text-align:left;}
+    .score-chart td{font-variant-numeric:tabular-nums;}
+    .p4{background:rgba(185,28,28,.24)!important;}.p3{background:rgba(220,38,38,.15)!important;}.p2{background:rgba(234,88,12,.14)!important;}.p1{background:rgba(234,179,8,.17)!important;}.p0{background:rgba(22,163,74,.09)!important;}
+    .yes{color:#15803d;font-weight:700;}.no{color:var(--slate);opacity:.75;}
+    .grp td{background:var(--bg-alt)!important;font-weight:800;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--slate);}
+    details.box{border:1px solid var(--line);border-radius:12px;padding:.8rem 1rem;margin:1rem 0;background:var(--bg-alt);}
+    details.box summary{cursor:pointer;font-weight:700;color:var(--ink);}
+    details.box .cols{columns:2 260px;column-gap:1.6rem;margin-top:.7rem;font-size:.86rem;}
+    details.box .cols h5{margin:.6rem 0 .25rem;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:var(--blue);break-after:avoid;}
+    details.box .cols ul{margin:0 0 .4rem 1rem;padding:0;}
+    .eq{font-family:ui-monospace,Menlo,monospace;background:var(--bg-alt);border:1px solid var(--line);border-radius:10px;padding:.8rem 1rem;margin:.8rem 0;font-size:.88rem;color:var(--ink);line-height:1.8;overflow-x:auto;}
+    .eq b{color:var(--blue);}
+    .kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:.6rem;margin:1rem 0;}
+    .kv div{border:1px solid var(--line);border-radius:10px;padding:.7rem .85rem;background:var(--bg);}
+    .kv b{display:block;font-size:1.15rem;color:var(--ink);font-family:var(--font-disp);font-weight:600;}
+    .kv span{font-size:.76rem;color:var(--slate);line-height:1.45;display:block;}
+  </style>
+  <script src="app-native.js" defer></script>
+</head>
+<body>
+<nav class="nav">
+  <a href="index.html" class="nav-brand"><span class="nav-mark">🫀</span><span class="nav-name">Crit<span>Care</span>.in</span></a>
+  <ul class="nav-menu" id="menu">
+    <li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li>
+    <li><a href="topics.html" class="active">Topics</a></li>
+    <li><a href="scores.html">Scores</a></li><li><a href="abg-calculator.html">ABG</a></li><li><a href="drug-reference.html">Drugs</a></li>
+    <li><a href="ai-tool.html">AI Tool</a></li>
+    <li><a href="dnb.html">DNB Papers</a></li><li><a href="login.html" class="nav-cta">Login</a></li>
+  </ul>
+  <button class="dm-toggle" id="dmToggle" onclick="toggleDarkMode()"><span class="dm-icon">🌙</span><span class="dm-label">Dark Mode</span></button>
+  <button class="nav-toggle" onclick="document.getElementById('menu').classList.toggle('open')">☰</button>
+</nav>
+
+<header class="topic-hero">
+  <div class="wrap">
+    <div class="breadcrumb"><a href="index.html">Home</a> › <a href="ccm.html">Critical Care</a> › The ICU day</div>
+    <h1>🗓️ The ICU Day: Rounds, Handover &amp; the Daily Checklist</h1>
+    <div class="guideline-row">
+      <span class="gbadge sccm">Oh's Manual 2026 · Ch 3–5</span>
+      <span class="gbadge esicm">FICM/ICS GPICS 2022</span>
+      <span class="gbadge isccm">SCCM ICU Liberation (ABCDEF)</span>
+    </div>
+    <div class="topic-hero-meta">
+      <span class="topic-tag">Ward round</span>
+      <span class="topic-tag">FAST HUGS BID</span>
+      <span class="topic-tag">Handover &amp; I-PASS</span>
+      <span class="topic-updated">Led by Oh’s Intensive Care Manual · Stage 0 · Chapter 0.5</span>
+    </div>
+    <div class="topic-reviewed"><span class="tr-ic">📅</span> Last reviewed <strong>December 2026</strong> · Next review June 2027 · Compiled by <strong>Dr. Anmol Srivastava</strong> <span class="tr-cred">Anaesthesia, Emergency Medicine &amp; Critical Care Medicine</span></div>
+  </div>
+</header>
+
+<div class="topic-layout">
+  <aside class="topic-sidebar">
+    <nav class="toc">
+      <div class="toc-title">On this page</div>
+      <ul class="toc-list">
+        <li><a href="#s1">1. Why the ICU day matters</a></li>
+        <li><a href="#s2">2. The shape of the day</a></li>
+        <li><a href="#s3">3. Who is in the team</a></li>
+        <li><a href="#s4">4. Presenting on the round</a></li>
+        <li><a href="#s5">5. FAST HUGS BID &amp; ABCDEF</a></li>
+        <li><a href="#s6">6. Handover</a></li>
+        <li><a href="#s7">7. Documentation &amp; nursing checks</a></li>
+        <li><a href="#s8">8. Families &amp; consent</a></li>
+        <li><a href="#s9">9. Checklists &amp; safety</a></li>
+        <li><a href="#s10">10. Novice to expert</a></li>
+        <li><a href="#s11">11. Common mistakes</a></li>
+        <li><a href="#s12">12. Exam pearls</a></li>
+        <li><a href="#s13">⭐ 13. Key differences</a></li>
+        <li><a href="#s14">14. References</a></li>
+      </ul>
+      <a href="ccm.html" class="toc-back">← CCM course index</a>
+    </nav>
+  </aside>
+  <main class="topic-content">
+
+    <section id="s1">
+      <span class="sb sbw">🏥 1 · Overview</span>
+      <h2>What actually happens in an ICU, and why it is organised that way</h2>
+      <div class="bq"><p>The ICU is not a place where a few brilliant decisions save lives. It is a place where hundreds of small, correct, repeated actions, done by many people across many shifts, keep a patient alive long enough to recover.</p><cite>The working principle behind every ICU routine</cite></div>
+      <p>You have learned to <a href="topic-clinical-assessment.html">examine</a> a critically ill patient, to <a href="topic-severity-scoring.html">score</a> how sick they are, to <a href="topic-deterioration-rrs.html">recognise deterioration</a> on the ward and to <a href="topic-transport.html">move them safely</a>. This chapter closes Stage 0. It is about the <strong>work itself</strong>: how a day in the ICU is structured, who does what, how information moves between people and shifts, and the daily checklist that stops the routine things from being forgotten.</p>
+      <p>Most harm in the ICU does not come from not knowing the treatment. It comes from <strong>omission</strong> (the DVT prophylaxis nobody restarted), <strong>communication failure</strong> (the plan that did not survive the night handover) and <strong>drift</strong> (the sedation that was never lightened). The structures in this chapter exist to prevent exactly these three.</p>
+      <div class="kv">
+        <div><b>~ 180</b><span>activities per patient per day in a typical ICU (Donchin, 1995), with ~1.7 errors per patient per day</span></div>
+        <div><b>1 : 1</b><span>nurse : patient ratio for Level 3 (ventilated, multi-organ) care</span></div>
+        <div><b>3</b><span>handovers in every 24 h for nurses; 2 for residents. Each one can drop information.</span></div>
+        <div><b>↓ 66%</b><span>CLABSI fall with a five-item insertion checklist (Keystone ICU, Pronovost 2006)</span></div>
+      </div>
+
+    </section>
+
+    <section id="s2">
+      <span class="sb sbm">🕐 2 · The 24-Hour Day</span>
+      <h2>The shape of the day</h2>
+      <p>Every ICU has its own timetable, but they share the same fixed points: <strong>handover</strong> at each shift change, a <strong>safety huddle</strong>, a structured <strong>ward round</strong>, an afternoon <strong>review</strong>, and a planned <strong>night check</strong>. The rhythm matters because it creates predictable moments when every patient is looked at, every plan is restated and every result is acted on.</p>
+<figure class="fig"><svg viewBox="0 0 680 270" role="img" aria-label="Timeline of a 24-hour ICU day showing handovers, ward rounds and reviews" xmlns="http://www.w3.org/2000/svg"><line x1="60" y1="140" x2="630" y2="140" stroke="var(--slate)" stroke-width="2"/><line x1="60" y1="135" x2="60" y2="145" stroke="var(--slate)"/><text x="60" y="158" text-anchor="middle" class="" font-size="10">07:00</text><line x1="131.2" y1="135" x2="131.2" y2="145" stroke="var(--slate)"/><text x="131.2" y="158" text-anchor="middle" class="" font-size="10">10:00</text><line x1="202.5" y1="135" x2="202.5" y2="145" stroke="var(--slate)"/><text x="202.5" y="158" text-anchor="middle" class="" font-size="10">13:00</text><line x1="273.8" y1="135" x2="273.8" y2="145" stroke="var(--slate)"/><text x="273.8" y="158" text-anchor="middle" class="" font-size="10">16:00</text><line x1="345" y1="135" x2="345" y2="145" stroke="var(--slate)"/><text x="345" y="158" text-anchor="middle" class="" font-size="10">19:00</text><line x1="416.2" y1="135" x2="416.2" y2="145" stroke="var(--slate)"/><text x="416.2" y="158" text-anchor="middle" class="" font-size="10">22:00</text><line x1="487.5" y1="135" x2="487.5" y2="145" stroke="var(--slate)"/><text x="487.5" y="158" text-anchor="middle" class="" font-size="10">01:00</text><line x1="558.8" y1="135" x2="558.8" y2="145" stroke="var(--slate)"/><text x="558.8" y="158" text-anchor="middle" class="" font-size="10">04:00</text><line x1="60" y1="135" x2="60" y2="145" stroke="var(--slate)"/><text x="60" y="158" text-anchor="middle" class="" font-size="10">07:00</text><line x1="71.9" y1="140" x2="71.9" y2="66" stroke="#2563eb" stroke-dasharray="2 2"/><circle cx="71.9" cy="140" r="4.5" style="fill:#2563eb"/><text x="71.9" y="48" text-anchor="middle" class="" style="fill:#2563eb" font-size="10.5" font-weight="700">Handover</text><text x="71.9" y="61" text-anchor="middle" class="" font-size="9.5">night → day</text><line x1="83.8" y1="140" x2="83.8" y2="172" stroke="#7c3aed" stroke-dasharray="2 2"/><circle cx="83.8" cy="140" r="4.5" style="fill:#7c3aed"/><text x="83.8" y="186" text-anchor="middle" class="" style="fill:#7c3aed" font-size="10.5" font-weight="700">Safety huddle</text><text x="83.8" y="199" text-anchor="middle" class="" font-size="9.5">beds, staff, risks</text><line x1="107.5" y1="140" x2="107.5" y2="110" stroke="#16a34a" stroke-dasharray="2 2"/><circle cx="107.5" cy="140" r="4.5" style="fill:#16a34a"/><text x="107.5" y="92" text-anchor="middle" class="" style="fill:#16a34a" font-size="10.5" font-weight="700">Consultant round</text><text x="107.5" y="105" text-anchor="middle" class="" font-size="9.5">FAST HUGS BID · goals</text><line x1="178.8" y1="140" x2="178.8" y2="214" stroke="#94a3b8" stroke-dasharray="2 2"/><circle cx="178.8" cy="140" r="4.5" style="fill:#94a3b8"/><text x="178.8" y="228" text-anchor="middle" class="" style="fill:#94a3b8" font-size="10.5" font-weight="700">Plan executed</text><text x="178.8" y="241" text-anchor="middle" class="" font-size="9.5">procedures, scans</text><line x1="226.2" y1="140" x2="226.2" y2="66" stroke="#ea580c" stroke-dasharray="2 2"/><circle cx="226.2" cy="140" r="4.5" style="fill:#ea580c"/><text x="226.2" y="48" text-anchor="middle" class="" style="fill:#ea580c" font-size="10.5" font-weight="700">Family meeting</text><text x="226.2" y="61" text-anchor="middle" class="" font-size="9.5">update, decisions</text><line x1="273.8" y1="140" x2="273.8" y2="172" stroke="#0d9488" stroke-dasharray="2 2"/><circle cx="273.8" cy="140" r="4.5" style="fill:#0d9488"/><text x="273.8" y="186" text-anchor="middle" class="" style="fill:#0d9488" font-size="10.5" font-weight="700">Board round</text><text x="273.8" y="199" text-anchor="middle" class="" font-size="9.5">results, goals rechecked</text><line x1="356.9" y1="140" x2="356.9" y2="110" stroke="#2563eb" stroke-dasharray="2 2"/><circle cx="356.9" cy="140" r="4.5" style="fill:#2563eb"/><text x="356.9" y="92" text-anchor="middle" class="" style="fill:#2563eb" font-size="10.5" font-weight="700">Handover</text><text x="356.9" y="105" text-anchor="middle" class="" font-size="9.5">day → night</text><line x1="416.2" y1="140" x2="416.2" y2="214" stroke="#7c3aed" stroke-dasharray="2 2"/><circle cx="416.2" cy="140" r="4.5" style="fill:#7c3aed"/><text x="416.2" y="228" text-anchor="middle" class="" style="fill:#7c3aed" font-size="10.5" font-weight="700">Night review</text><text x="416.2" y="241" text-anchor="middle" class="" font-size="9.5">sleep, sedation, alarms</text><line x1="511.2" y1="140" x2="511.2" y2="66" stroke="#dc2626" stroke-dasharray="2 2"/><circle cx="511.2" cy="140" r="4.5" style="fill:#dc2626"/><text x="511.2" y="48" text-anchor="middle" class="" style="fill:#dc2626" font-size="10.5" font-weight="700">Sickest-first check</text><text x="511.2" y="61" text-anchor="middle" class="" font-size="9.5">ABG, lactate, infusions</text><line x1="606.2" y1="140" x2="606.2" y2="172" stroke="#94a3b8" stroke-dasharray="2 2"/><circle cx="606.2" cy="140" r="4.5" style="fill:#94a3b8"/><text x="606.2" y="186" text-anchor="middle" class="" style="fill:#94a3b8" font-size="10.5" font-weight="700">Morning bloods</text><text x="606.2" y="199" text-anchor="middle" class="" font-size="9.5">CXR, cultures</text><text x="30" y="20" text-anchor="start" class="t">A 24-hour ICU day: the fixed points that keep care continuous</text></svg><figcaption><span class="figno">Fig A</span><b>A typical 24-hour ICU day.</b> The fixed points are where information is checked and passed on. Between them, the bedside nurse is the continuous observer and the resident is the first responder. <em>Original schematic, CritCare.in; times vary by unit.</em></figcaption></figure>
+      <div class="fs"><div class="fn" style="background:#1d5fc4;">1</div><div class="fb"><h4>Morning handover (07:30–08:00)</h4><p>Night team to day team, <strong>sickest first</strong>. Use a structure (ISBAR/SBAR, or I-PASS). State overnight events, what was changed and why, what is pending, and what to worry about.</p></div></div>
+      <div class="fs"><div class="fn" style="background:#7c3aed;">2</div><div class="fb"><h4>Safety huddle (5–10 min)</h4><p>Whole team, standing up: bed status and expected admissions, staffing gaps, isolation needs, equipment problems, patients at risk (e.g. a difficult airway, a patient who must not be extubated without the consultant).</p></div></div>
+      <div class="fs"><div class="fn" style="background:#16a34a;">3</div><div class="fb"><h4>Consultant-led multidisciplinary ward round</h4><p>Bedside, with the nurse, resident, pharmacist and physiotherapist where possible. Problem-based presentation, examination, the <a href="#s5">FAST HUGS BID</a> checklist, then a written list of <strong>daily goals</strong> agreed by everyone.</p></div></div>
+      <div class="fs"><div class="fn" style="background:#64748b;">4</div><div class="fb"><h4>Executing the plan</h4><p>Procedures, imaging, referrals, family updates. The resident's job is to turn the round's plan into actions <em>and to close the loop</em>: every investigation ordered is looked at and acted on.</p></div></div>
+      <div class="fs"><div class="fn" style="background:#0d9488;">5</div><div class="fb"><h4>Afternoon board round</h4><p>A short review of each patient against the morning goals: were they met? What results came back? What has changed? This is where a missed deterioration is most often caught.</p></div></div>
+      <div class="fs"><div class="fn" style="background:#1d5fc4;">6</div><div class="fb"><h4>Evening handover and the night</h4><p>A written handover with explicit "if… then…" contingency plans. Overnight, review the sickest patients first, protect sleep (lights, noise, avoid 02:00 routine care), and do not start new major plans without a senior unless the situation demands it.</p></div></div>
+
+    </section>
+
+    <section id="s3">
+      <span class="sb sbg">👥 3 · The Team</span>
+      <h2>Who is in the ICU team</h2>
+      <p>Oh's describes the ICU workforce as a large, diverse and constantly changing group. Fig 5.1 shows how many roles touch one ventilated patient. Most interactions are better described as <strong>inter-professional collaboration</strong> than as a single fixed "team": small groups form around tasks (an intubation, a family meeting, a proning) and then dissolve.</p>
+<figure class="fig"><svg viewBox="0 0 680 330" role="img" aria-label="The ICU team arranged around the patient" xmlns="http://www.w3.org/2000/svg"><circle cx="340" cy="165" r="138" fill="var(--blue)" fill-opacity=".05" stroke="var(--line)"/><circle cx="340" cy="165" r="46" fill="var(--blue)" fill-opacity=".14" stroke="var(--blue)"/><text x="340" y="170" text-anchor="middle" class="" style="fill:var(--ink)" font-size="15" font-weight="700">Patient</text><line x1="340" y1="117" x2="340" y2="81" stroke="#2563eb" opacity=".5"/><circle cx="340" cy="57" r="5" style="fill:#2563eb"/><text x="340" y="37" text-anchor="middle" class="" style="fill:#2563eb" font-size="11" font-weight="700">Nursing</text><line x1="364" y1="123.4" x2="382" y2="92.3" stroke="#2563eb" opacity=".5"/><circle cx="394" cy="71.5" r="5" style="fill:#2563eb"/><text x="412" y="58.1" text-anchor="start" class="" style="fill:#2563eb" font-size="11" font-weight="700">Residents</text><line x1="381.6" y1="141" x2="412.7" y2="123" stroke="#2563eb" opacity=".5"/><circle cx="433.5" cy="111" r="5" style="fill:#2563eb"/><text x="458.9" y="105" text-anchor="start" class="" style="fill:#2563eb" font-size="11" font-weight="700">Specialists</text><line x1="388" y1="165" x2="424" y2="165" stroke="#16a34a" opacity=".5"/><circle cx="448" cy="165" r="5" style="fill:#16a34a"/><text x="476" y="169" text-anchor="start" class="" style="fill:#16a34a" font-size="11" font-weight="700">Physiotherapy</text><line x1="381.6" y1="189" x2="412.7" y2="207" stroke="#16a34a" opacity=".5"/><circle cx="433.5" cy="219" r="5" style="fill:#16a34a"/><text x="458.9" y="233" text-anchor="start" class="" style="fill:#16a34a" font-size="11" font-weight="700">Respiratory therapist</text><line x1="364" y1="206.6" x2="382" y2="237.7" stroke="#0d9488" opacity=".5"/><circle cx="394" cy="258.5" r="5" style="fill:#0d9488"/><text x="412" y="279.9" text-anchor="start" class="" style="fill:#0d9488" font-size="11" font-weight="700">Pharmacists</text><line x1="340" y1="213" x2="340" y2="249" stroke="#0d9488" opacity=".5"/><circle cx="340" cy="273" r="5" style="fill:#0d9488"/><text x="340" y="303" text-anchor="middle" class="" style="fill:#0d9488" font-size="11" font-weight="700">Dietician</text><line x1="316" y1="206.6" x2="298" y2="237.7" stroke="#ea580c" opacity=".5"/><circle cx="286" cy="258.5" r="5" style="fill:#ea580c"/><text x="268" y="279.9" text-anchor="end" class="" style="fill:#ea580c" font-size="11" font-weight="700">Speech pathology</text><line x1="298.4" y1="189" x2="267.3" y2="207" stroke="#ea580c" opacity=".5"/><circle cx="246.5" cy="219" r="5" style="fill:#ea580c"/><text x="221.1" y="233" text-anchor="end" class="" style="fill:#ea580c" font-size="11" font-weight="700">Occupational therapist</text><line x1="292" y1="165" x2="256" y2="165" stroke="#7c3aed" opacity=".5"/><circle cx="232" cy="165" r="5" style="fill:#7c3aed"/><text x="204" y="169" text-anchor="end" class="" style="fill:#7c3aed" font-size="11" font-weight="700">Social worker</text><line x1="298.4" y1="141" x2="267.3" y2="123" stroke="#7c3aed" opacity=".5"/><circle cx="246.5" cy="111" r="5" style="fill:#7c3aed"/><text x="221.1" y="105" text-anchor="end" class="" style="fill:#7c3aed" font-size="11" font-weight="700">Allied health</text><line x1="316" y1="123.4" x2="298" y2="92.3" stroke="#94a3b8" opacity=".5"/><circle cx="286" cy="71.5" r="5" style="fill:#94a3b8"/><text x="268" y="58.1" text-anchor="end" class="" style="fill:#94a3b8" font-size="11" font-weight="700">Cleaners</text></svg><figcaption><span class="figno">Fig 5.1</span><b>The clinical and ancillary care of patients in intensive care is provided by large, diverse teams.</b> Size, diversity, variability and complexity make common training in non-technical skills highly desirable. <em>Redrawn from Oh’s Intensive Care Manual 2026, Ch 5 (Fig 5.1).</em></figcaption></figure><h3 class="difftitle">The members and what each brings</h3><div class="table-wrap"><table class="drug-table"><thead><tr><th>Role</th><th>Core contribution in the ICU day</th><th>What you should ask them</th></tr></thead><tbody><tr><td><strong>Bedside nurse</strong></td><td>Continuous observation, titration of infusions, sedation and pain scores, pressure care, family contact. The person most likely to notice deterioration first.</td><td>"What are you worried about?" Always.</td></tr><tr><td><strong>Resident / registrar</strong></td><td>Admissions, procedures, first response, executing and closing the loop on the plan, documentation.</td><td>—</td></tr><tr><td><strong>Intensivist (consultant)</strong></td><td>Diagnosis, goals of care, prioritisation, difficult conversations, accountability.</td><td>The plan if things go wrong tonight.</td></tr><tr><td><strong>ICU pharmacist</strong></td><td>Dose adjustment in AKI/RRT/ECMO, interactions, therapeutic drug monitoring, antimicrobial stewardship. Pharmacist participation on rounds cuts preventable adverse drug events by about two-thirds (Leape 1999).</td><td>"Is any dose wrong for this kidney or this filter?"</td></tr><tr><td><strong>Physiotherapist</strong></td><td>Airway clearance, early mobilisation, weaning support, ICU-acquired weakness prevention.</td><td>"How far can we mobilise today?"</td></tr><tr><td><strong>Dietitian</strong></td><td>Energy and protein targets, feed tolerance, refeeding risk.</td><td>"Are we meeting protein targets?"</td></tr><tr><td><strong>Respiratory therapist</strong> (where present)</td><td>Ventilator set-up, weaning protocols, NIV/HFNC, airway equipment.</td><td>—</td></tr><tr><td><strong>Speech &amp; language therapist</strong></td><td>Swallow assessment after extubation or tracheostomy; communication aids.</td><td>"Is it safe to start oral intake?"</td></tr><tr><td><strong>Social worker / counsellor</strong></td><td>Family support, finances, discharge planning, bereavement.</td><td>—</td></tr><tr><td><strong>Microbiologist / ID</strong></td><td>Culture interpretation, antimicrobial choice, infection control.</td><td>—</td></tr><tr><td><strong>Housekeeping &amp; support staff</strong></td><td>Environmental cleaning (a major determinant of MDR transmission), supplies, porterage.</td><td>—</td></tr></tbody></table></div>
+      <h3 class="difftitle">What makes a group of people a team</h3>
+      <div class="table-wrap"><table class="drug-table"><thead><tr><th>Box 5.1 · Characteristics of a team</th><th>Box 5.3 · How members benefit</th><th>Box 5.4 · How patients benefit</th></tr></thead><tbody>
+        <tr><td>Common goals</td><td>Opportunity to be heard and for effort to be acknowledged</td><td>Improved continuity of care</td></tr>
+        <tr><td>Shared behaviours and values</td><td>Psychological safety</td><td>Fewer adverse events</td></tr>
+        <tr><td>Visible identity</td><td>Clarity of purpose: clear action plans, tools and strategies</td><td>Shorter hospital stay and ventilation time</td></tr>
+        <tr><td>Clear understanding of roles and responsibilities</td><td>A way to resolve conflict and address underperformance</td><td>Better task delivery in emergencies</td></tr>
+        <tr><td>Greater collective effectiveness than the individuals</td><td>More positive work environments</td><td>Decreased mortality</td></tr>
+        <tr><td>Shared tools: vocabulary, skills, knowledge</td><td>Support for professional development</td><td>Lower costs of care</td></tr>
+        <tr><td>Mutual trust and respect: solidarity</td><td>Better performance in time-critical, stressful situations; situational awareness</td><td>Better family outcomes through communication</td></tr>
+      </tbody></table></div>
+      <p style="font-size:.8rem;color:var(--slate)"><span class="booktag">Oh's Boxes 5.1, 5.3, 5.4</span>Reproduced as lists from Oh’s Intensive Care Manual 2026, Ch 5; arranged side by side.</p>
+      <h3 class="difftitle">Nurse staffing standards</h3>
+      <p><span class="booktag">Oh's Box 3.2</span>The UK <em>Guidelines for the Provision of Intensive Care Services</em> set the standard most units aim for:</p>
+      <ul class="tick-list">
+        <li><strong>Level 3 patients</strong> (advanced respiratory support alone, or basic respiratory support plus support of ≥ 2 other organs): minimum <strong>1 : 1</strong> registered nurse.</li>
+        <li><strong>Level 2 patients</strong> (single organ support, post-operative care, step-down): minimum <strong>1 : 2</strong>.</li>
+        <li>A <strong>supernumerary senior nurse coordinator</strong> on duty 24/7; units &gt; 10 beds need additional supernumerary staff (11–20 beds +1; 21–30 beds +2).</li>
+        <li>A dedicated <strong>clinical nurse educator</strong> (≥ 1.0 WTE per 75 nursing staff); ≥ 50% of registered nurses with a post-registration critical care qualification.</li>
+        <li>No more than <strong>20%</strong> bank/agency nurses on any shift; supernumerary orientation for new starters.</li>
+      </ul>
+      <div class="mc"><div class="ml2">Indian reality</div><p>The ISCCM ICU standards recommend 1 : 1 nursing for ventilated patients, but many Indian ICUs run 1 : 2 or 1 : 3 for ventilated patients, especially at night. When that is the case, the doctor's job changes: you must check infusions, alarms and positioning yourself, and the night "sickest-first" round becomes essential, not optional.</p></div>
+
+    </section>
+
+    <section id="s4">
+      <span class="sb sbc">🗣️ 4 · The Ward Round</span>
+      <h2>Presenting a patient on the ward round</h2>
+      <p>A good presentation is short, structured and ends with decisions. The traditional "day 6, Mr X, 54-year-old" followed by every number from the chart wastes time and hides the problems. Use <strong>a one-line summary, then a system-based review, then a problem list</strong>.</p>
+      <div class="eq"><b>One-liner:</b> "Day 4 of ICU. 54-year-old man with diabetes, admitted with septic shock from a left lower lobe pneumonia, intubated on day 1. Now on falling noradrenaline (0.08), FiO₂ 0.4 / PEEP 8. Main issues today: can we wean, and is the kidney recovering?"</div>
+      <div class="table-wrap"><table class="drug-table"><thead><tr><th>System</th><th>What to report (trends, not snapshots)</th></tr></thead><tbody>
+        <tr><td><strong>Neuro</strong></td><td>RASS and target, CAM-ICU, sedatives and analgesics with doses, pain score, pupils/GCS if relevant, sleep</td></tr>
+        <tr><td><strong>Respiratory</strong></td><td>Mode, FiO₂, PEEP, VT (mL/kg PBW), Pplat, driving pressure, ABG trend, secretions, CXR/US, readiness for SBT</td></tr>
+        <tr><td><strong>Cardiovascular</strong></td><td>MAP, HR, rhythm, vasopressor doses and trend, lactate trend, CRT, echo findings, fluid responsiveness</td></tr>
+        <tr><td><strong>Renal / fluids</strong></td><td>Urine output (mL/kg/h), 24-h and cumulative balance, creatinine, K⁺, RRT settings if on</td></tr>
+        <tr><td><strong>GI / nutrition</strong></td><td>Feed route and % of target achieved, GRV/vomiting, bowels, LFTs, glucose range and insulin</td></tr>
+        <tr><td><strong>Infection</strong></td><td>Tmax, WCC/CRP/PCT trend, cultures with dates, antimicrobials with <strong>day number</strong> and planned stop date, lines and their day number</td></tr>
+        <tr><td><strong>Haematology</strong></td><td>Hb, platelets, coagulation, thromboprophylaxis</td></tr>
+        <tr><td><strong>Lines &amp; tubes</strong></td><td>Each device and its day number: ETT, CVC, arterial line, catheter, drains. <strong>Is each still needed?</strong></td></tr>
+        <tr><td><strong>Family &amp; goals</strong></td><td>Last family update, goals of care, resuscitation status</td></tr>
+      </tbody></table></div>
+      <p>Finish with an <strong>active problem list</strong> (not a list of diagnoses), and for each problem a plan: <em>"Problem 1: ventilator-dependent respiratory failure, improving. Plan: SBT at 10:00 if RASS 0 to −1 and FiO₂ ≤ 0.4."</em></p>
+      <div class="mb"><div class="ml">The rule of the round</div><p>Every patient leaves the round with <strong>written daily goals</strong> that the nurse can read at 3 a.m.: MAP target, SpO₂ target, RASS target, fluid balance target, feeding target, what to wean, what to stop, and when to call.</p></div>
+
+    </section>
+
+    <section id="s5">
+      <span class="sb sbf">✅ 5 · FAST HUGS BID</span>
+      <h2>FAST HUGS BID: the daily checklist</h2>
+      <p>Jean-Louis Vincent introduced <strong>FAST HUG</strong> in 2005 as a mnemonic for the things that must be considered for every patient at least once a day. It was later extended to <strong>FAST HUGS BID</strong>. Its purpose is to catch omissions, not to replace thinking. Use it at the end of the presentation, out loud, every day.</p>
+      <div class="table-wrap"><table class="drug-table score-chart"><thead><tr><th>Letter</th><th>Item</th><th>The question to ask</th><th>Evidence / target</th></tr></thead><tbody>
+        <tr><td><strong>F</strong></td><td>Feeding</td><td>Is the patient fed? Enteral if the gut works? Meeting targets?</td><td>Start EN within 24–48 h; avoid early overfeeding (EFFORT-Protein, TARGET). <a href="topic-nutrition.html">Nutrition</a></td></tr>
+        <tr><td><strong>A</strong></td><td>Analgesia</td><td>Is pain assessed (CPOT/BPS) and treated first?</td><td>Analgesia-first sedation (PADIS 2018). <a href="topic-sedation.html">Sedation</a></td></tr>
+        <tr><td><strong>S</strong></td><td>Sedation</td><td>What is the RASS target? Can sedation be lightened or stopped?</td><td>Light sedation, RASS 0 to −2; daily interruption or nurse protocol</td></tr>
+        <tr><td><strong>T</strong></td><td>Thromboprophylaxis</td><td>Is VTE prophylaxis prescribed, or a documented reason why not?</td><td>LMWH or UFH; mechanical if bleeding risk (PREVENT, CLOTS-3)</td></tr>
+        <tr><td><strong>H</strong></td><td>Head-of-bed elevation</td><td>Is the head up 30–45°?</td><td>VAP prevention bundle component</td></tr>
+        <tr><td><strong>U</strong></td><td>Ulcer (stress) prophylaxis</td><td>Is it indicated? If not, stop it.</td><td>Only with risk factors (coagulopathy, shock, ventilated + not fed); REVISE 2024</td></tr>
+        <tr><td><strong>G</strong></td><td>Glucose control</td><td>Is glucose in range without hypoglycaemia?</td><td>Target ~ 140–180 mg/dL (NICE-SUGAR)</td></tr>
+        <tr><td><strong>S</strong></td><td>Spontaneous breathing trial</td><td>Is the patient ready for an SBT today?</td><td>Paired SAT + SBT (ABC trial). <a href="topic-weaning.html">Weaning</a></td></tr>
+        <tr><td><strong>B</strong></td><td>Bowel care</td><td>Bowels open? Constipation or diarrhoea (think <em>C. difficile</em>)?</td><td>Laxative protocol with opioids</td></tr>
+        <tr><td><strong>I</strong></td><td>Indwelling catheters</td><td>Is each line, catheter and tube still needed?</td><td>Every device-day is infection risk (CLABSI, CAUTI)</td></tr>
+        <tr><td><strong>D</strong></td><td>De-escalation</td><td>Can antibiotics be narrowed or stopped? Other drugs stopped?</td><td>Review at 48–72 h with cultures; define duration</td></tr>
+      </tbody></table></div>
+      <h3 class="difftitle">The ABCDEF bundle: the liberation version</h3>
+      <p>The SCCM ICU Liberation <strong>ABCDEF bundle</strong> overlaps with FAST HUGS BID but focuses on getting the patient off the ventilator, awake, mobile and with their family. Higher bundle compliance is associated, in a dose-response way, with lower mortality, less delirium and coma, and fewer ICU readmissions (Pun 2019, 15,000 patients).</p>
+      <div class="table-wrap"><table class="drug-table"><thead><tr><th>Element</th><th>Meaning</th><th>Where it is taught</th></tr></thead><tbody>
+        <tr><td><strong>A</strong></td><td>Assess, prevent and manage pain</td><td><a href="topic-sedation.html">Sedation &amp; analgesia</a></td></tr>
+        <tr><td><strong>B</strong></td><td>Both spontaneous awakening and breathing trials</td><td><a href="topic-weaning.html">Weaning</a></td></tr>
+        <tr><td><strong>C</strong></td><td>Choice of analgesia and sedation</td><td><a href="topic-sedation.html">Sedation &amp; analgesia</a></td></tr>
+        <tr><td><strong>D</strong></td><td>Delirium: assess, prevent and manage</td><td><a href="topic-delirium.html">Delirium</a></td></tr>
+        <tr><td><strong>E</strong></td><td>Early mobility and exercise</td><td><a href="topic-icu-weakness.html">ICU-acquired weakness</a></td></tr>
+        <tr><td><strong>F</strong></td><td>Family engagement and empowerment</td><td>This chapter, §8</td></tr>
+      </tbody></table></div>
+
+    </section>
+
+    <section id="s6">
+      <span class="sb sbd">🔁 6 · Handover</span>
+      <h2>Handover: where plans get lost</h2>
+      <p>Fig 5.2 is the reason handover matters. A patient's journey crosses ED, theatre, ICU, ward and rehab, and inside the ICU the nurse changes every 8–12 hours, the resident every 12, and the consultant every few days. <strong>Every transition is an opportunity to lose information.</strong></p>
+<figure class="fig"><svg viewBox="0 0 680 210" role="img" aria-label="Continuity of care from admission to home across ICU shift changes" xmlns="http://www.w3.org/2000/svg"><defs><marker id="a52" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--slate)"/></marker></defs><line x1="30" y1="110" x2="650" y2="110" stroke="var(--slate)" stroke-width="2" marker-end="url(#a52)"/><rect x="240" y="55" width="190" height="110" rx="8" fill="var(--blue)" fill-opacity="0.1" stroke="var(--blue)" stroke-width="1.4"/><text x="335" y="75" text-anchor="middle" class="" style="fill:var(--blue)" font-size="12" font-weight="700">Specialist ICU</text><rect x="246" y="88" width="24" height="16" rx="8" fill="#2563eb" fill-opacity="0.18"/><text x="258" y="100" text-anchor="middle" class="" font-size="9">RN</text><rect x="277" y="88" width="24" height="16" rx="8" fill="#2563eb" fill-opacity="0.18"/><text x="289" y="100" text-anchor="middle" class="" font-size="9">RN</text><rect x="308" y="88" width="24" height="16" rx="8" fill="#2563eb" fill-opacity="0.18"/><text x="320" y="100" text-anchor="middle" class="" font-size="9">RN</text><rect x="339" y="88" width="24" height="16" rx="8" fill="#2563eb" fill-opacity="0.18"/><text x="351" y="100" text-anchor="middle" class="" font-size="9">RN</text><rect x="370" y="88" width="24" height="16" rx="8" fill="#2563eb" fill-opacity="0.18"/><text x="382" y="100" text-anchor="middle" class="" font-size="9">RN</text><rect x="401" y="88" width="24" height="16" rx="8" fill="#2563eb" fill-opacity="0.18"/><text x="413" y="100" text-anchor="middle" class="" font-size="9">RN</text><rect x="248" y="126" width="84" height="16" rx="8" fill="#7c3aed" fill-opacity="0.15"/><text x="290" y="138" text-anchor="middle" class="" font-size="9">Resident (day)</text><rect x="338" y="126" width="84" height="16" rx="8" fill="#7c3aed" fill-opacity="0.15"/><text x="380" y="138" text-anchor="middle" class="" font-size="9">Resident (night)</text><text x="335" y="158" text-anchor="middle" class="" font-size="9">Consultant · allied health</text><circle cx="40" cy="110" r="6" style="fill:#94a3b8"/><text x="40" y="132" text-anchor="middle" class="" style="fill:#94a3b8" font-size="10.5" font-weight="700">Admission</text><circle cx="120" cy="110" r="6" style="fill:#ea580c"/><text x="120" y="92" text-anchor="middle" class="" style="fill:#ea580c" font-size="10.5" font-weight="700">ED team</text><circle cx="190" cy="110" r="6" style="fill:#ea580c"/><text x="190" y="92" text-anchor="middle" class="" style="fill:#ea580c" font-size="10.5" font-weight="700">Operating room</text><circle cx="470" cy="110" r="6" style="fill:#0d9488"/><text x="470" y="92" text-anchor="middle" class="" style="fill:#0d9488" font-size="10.5" font-weight="700">Ward</text><circle cx="540" cy="110" r="6" style="fill:#16a34a"/><text x="540" y="92" text-anchor="middle" class="" style="fill:#16a34a" font-size="10.5" font-weight="700">Rehab</text><circle cx="615" cy="110" r="6" style="fill:#16a34a"/><text x="615" y="132" text-anchor="middle" class="" style="fill:#16a34a" font-size="10.5" font-weight="700">Home</text><text x="340" y="195" text-anchor="middle" class="" font-size="10">Every arrow is a handover. Each shift change (nurse 8–12 h, resident 12 h, consultant 7 days) is a chance to lose information.</text></svg><figcaption><span class="figno">Fig 5.2</span><b>Continuity of patient care</b> is the seamless provision of care, transfer of information and communication with stakeholders, over time and across locations. The asynchronous shift patterns of nurses, residents and intensivists make continuity hard. <em>Redrawn from Oh’s Intensive Care Manual 2026, Ch 5 (Fig 5.2).</em></figcaption></figure>
+      <div class="table-wrap"><table class="drug-table"><thead><tr><th>Tool</th><th>Structure</th><th>Best for</th></tr></thead><tbody>
+        <tr><td><strong>ISBAR / SBAR</strong></td><td><b>I</b>dentify · <b>S</b>ituation · <b>B</b>ackground · <b>A</b>ssessment · <b>R</b>ecommendation</td><td>Calling for help, referrals, phone calls to a consultant</td></tr>
+        <tr><td><strong>I-PASS</strong></td><td><b>I</b>llness severity · <b>P</b>atient summary · <b>A</b>ction list · <b>S</b>ituation awareness &amp; contingency · <b>S</b>ynthesis by receiver</td><td>Shift-to-shift handover. Cut preventable adverse events by 30% in a multicentre study (Starmer, NEJM 2014)</td></tr>
+        <tr><td><strong>Written handover sheet</strong></td><td>Problem list, active plans, pending results, "if X then Y", resuscitation status</td><td>Every shift: the spoken handover is forgotten, the written one survives</td></tr>
+      </tbody></table></div>
+      <ul class="tick-list">
+        <li><strong>Sickest first</strong>, at the bedside or next to the chart, with protected time and no interruptions.</li>
+        <li><strong>Contingency plans</strong>: "If MAP falls below 65 despite noradrenaline 0.3, start vasopressin and call me."</li>
+        <li><strong>Read-back</strong>: the receiver summarises (the "S" of I-PASS). If they cannot, the handover has failed.</li>
+        <li><strong>Pending results</strong> named explicitly, with who will check them.</li>
+      </ul>
+
+    </section>
+
+    <section id="s7">
+      <span class="sb sbx">📝 7 · Documentation</span>
+      <h2>Documentation and the ICU chart</h2>
+      <p>The ICU chart is the shared memory of the team. It must show, at a glance, the trajectory of the patient, not just the latest values.</p>
+      <ul class="tick-list">
+        <li><strong>Daily progress note</strong> in a fixed format: one-liner, events in last 24 h, systems review, problem list with plans, daily goals, family communication, code status.</li>
+        <li><strong>Procedure notes</strong> for every line and tube: date, site, operator, ultrasound used, confirmation, complications. Device day counts come from these.</li>
+        <li><strong>Drug chart</strong> with indication and stop date for every antimicrobial, and doses in standard units (noradrenaline in µg/kg/min, not "mL/h").</li>
+        <li><strong>Fluid balance</strong>: hourly in/out, 24-hour and cumulative.</li>
+        <li><strong>Family communication record</strong>: who was told what, by whom, and what they understood.</li>
+      </ul>
+      <h3 class="difftitle">Nursing quality indicators</h3>
+      <p><span class="booktag">Oh's Box 3.1</span>Oh's lists the bedside checks a critical care nursing audit uses. They make an excellent checklist for the doctor too, because each one is a thing that silently goes wrong.</p>
+      <details class="box" open><summary>Exemplar critical care nursing quality indicators (randomly select patients and check)</summary><div class="cols">
+        <h5>Airway</h5><ul><li>Airway management and turning/repositioning plan</li><li>Emergency equipment at the bedside (altered airways)</li></ul>
+        <h5>Pain</h5><ul><li>Pain and nausea score recorded hourly</li><li>Plan for managing postoperative pain</li><li>Is the patient in pain at the time of review?</li></ul>
+        <h5>Sedation</h5><ul><li>RASS assessed hourly</li><li>Target RASS in the care plan, if appropriate</li><li>CAM-ICU assessed daily</li></ul>
+        <h5>Skin integrity</h5><ul><li>SSKIN (Skin assessment, Surface, Keep moving, Incontinence, Nutrition) within 1 h of admission</li><li>Risk assessment every shift; SSKIN bundle every shift</li><li>Correct mattress and turn frequency</li><li>Nurse can describe the pressure-ulcer prevention plan</li><li>Prevention of moisture damage and device-related injury</li><li>Patient/carer understands the plan</li><li>Manual handling assessment in last 24 h</li></ul>
+        <h5>Monitoring</h5><ul><li>Safe alarm limits set</li><li>Fluid balance target identified and achieved</li><li>Fluid challenge used per protocol</li></ul>
+        <h5>Invasive lines</h5><ul><li>Documented insertion and removal</li><li>Lines visibly clean, dressings intact</li><li>Infusion lines clearly labelled and in date</li></ul>
+        <h5>Assessment &amp; documentation</h5><ul><li>Time of admission/transfer documented</li><li>MDT care plan with problems and clear goals</li><li>A–E nursing review each shift; evening and night reviews documented</li><li>MDT discharge summary; up-to-date information board</li></ul>
+      </div></details>
+
+    </section>
+
+    <section id="s8">
+      <span class="sb sbm">👪 8 · Families</span>
+      <h2>Families, consent and communication</h2>
+      <p>The family is part of the ICU day. Their anxiety, depression and post-traumatic stress (PICS-Family) are common and are reduced by regular, honest, structured communication.</p>
+      <ul class="tick-list">
+        <li><strong>A daily update</strong> at a predictable time, by a doctor who knows the patient. Use plain language; avoid "stable" (it means nothing to a family).</li>
+        <li><strong>Formal family meetings</strong> within 72 h of admission for long-stay or high-risk patients, and whenever goals change. Use the VALUE approach: <b>V</b>alue what they say, <b>A</b>cknowledge emotions, <b>L</b>isten, <b>U</b>nderstand the patient as a person, <b>E</b>licit questions (Lautrette, NEJM 2007).</li>
+        <li><strong>Open visiting and presence on rounds</strong> where possible; families can be partners in care (feeding help, reorientation for delirium).</li>
+        <li><strong>Consent</strong>: in India, informed consent for procedures is taken from the patient if they have capacity, otherwise from the legally authorised relative. Document it, including risks discussed. High-risk consent for ventilation and central lines is standard practice in many units.</li>
+      </ul>
+      <div class="mc"><div class="ml2">The Indian context</div><p>Families often stay for weeks and may be the main source of nursing help in ward settings. Cost is a real and daily concern: tell families the expected daily cost and discuss expensive interventions (ECMO, new antibiotics, prolonged RRT) openly. A documented, transparent conversation also protects you medico-legally.</p></div>
+
+    </section>
+
+    <section id="s9">
+      <span class="sb sbe">🛡️ 9 · Safety</span>
+      <h2>Safety: checklists, huddles and speaking up</h2>
+      <p>Critical care has the highest density of error-prone activity in the hospital. The defences are structural.</p>
+      <div class="table-wrap"><table class="drug-table"><thead><tr><th>Tool</th><th>What it prevents</th><th>Evidence</th></tr></thead><tbody>
+        <tr><td><strong>Central-line insertion checklist</strong></td><td>CLABSI</td><td>Keystone ICU (Pronovost, NEJM 2006): median CLABSI rate 2.7 → 0 per 1000 catheter-days, sustained</td></tr>
+        <tr><td><strong>Daily goals form</strong></td><td>Unclear plans</td><td>Pronovost 2003: understanding of goals among staff rose from &lt; 10% to &gt; 95%; ICU length of stay fell</td></tr>
+        <tr><td><strong>Intubation checklist</strong></td><td>Missed steps in emergency airway</td><td>Part of DAS/AIDAA; reduces peri-intubation complications in some studies (Jaber 2010)</td></tr>
+        <tr><td><strong>Safety huddle</strong></td><td>Unrecognised risks, staffing gaps</td><td>Improves safety culture and situational awareness</td></tr>
+        <tr><td><strong>Closed-loop communication</strong></td><td>Wrong drug or dose in emergencies</td><td>Standard in crisis resource management</td></tr>
+        <tr><td><strong>Incident reporting &amp; M&amp;M</strong></td><td>Repeated system failures</td><td>Learning system; NBE requires M&amp;M and audit in training</td></tr>
+      </tbody></table></div>
+      <div class="mb"><div class="ml">Psychological safety</div><p>Anyone in the team, including the most junior nurse, must feel safe to say "<strong>I am concerned. I am uncomfortable. This is a safety issue.</strong>" (the CUS escalation). Teams where juniors speak up have fewer errors. If you lead a round, ask the nurse first.</p></div>
+
+    </section>
+
+    <section id="s10">
+      <span class="sb sbg">📈 10 · Growing as a Clinician</span>
+      <h2>How you grow: from novice to expert</h2>
+      <p><span class="booktag">Oh's Table 3.1</span>Oh's uses Benner's "novice to expert" model to describe nursing performance. It applies equally to residents, and it is a useful way to judge where you are and what to aim for in your first ICU posting.</p>
+<h3 class="difftitle">Assessment of levels of performance (Benner)</h3><div class="table-wrap"><table class="drug-table"><thead><tr><th>Rating</th><th>Definition</th><th>Observed behaviour</th><th>Prompts</th></tr></thead><tbody><tr><td><strong>Novice</strong></td><td>Limited skill and/or knowledge, inconsistent practice, variable interpersonal skill. Limited understanding of wider context; inflexible, rule-governed behaviour.</td><td>Lacks coordination and confidence. Potential for omissions or inaccuracies. Unable to show accurate and safe performance despite repeated attempts.</td><td>Requires frequent directive prompts, supervision and advice</td></tr><tr><td><strong>Advanced beginner</strong></td><td>Some skill and knowledge, generally consistent practice and interpersonal skill; variable ethical thought. Some appreciation of situational influences.</td><td>Coordinated and confident in fundamental tasks. Easily distracted or unable to integrate other aspects of patient care.</td><td>Requires occasional directive prompts and some supervision</td></tr><tr><td><strong>Competent</strong></td><td>Consistent safe, accurate and effective practice, interpersonal skills and ethical thought. Conscious, deliberate planning considering the immediate context.</td><td>Skilful, confident, coordinated, patient-focused practice, integrating other aspects of care. Prioritises workload.</td><td>Self-directing without supervision</td></tr><tr><td><strong>Proficient</strong></td><td>Consistent safe, accurate, effective practice; higher-level interpersonal skills and ethical reasoning. Deliberate planning with long-term goals. Adapts care as situations change.</td><td>Skilled, accomplished, proactive and flexible. Problem solving and decision making through reflection. Role model.</td><td>Capable of supporting and demonstrating skills to others</td></tr></tbody></table></div>
+      <p style="font-size:.8rem;color:var(--slate)">Adapted from Benner P. From novice to expert. <em>Am J Nurs</em> 1982;82:402–7, as reproduced in Oh’s Table 3.1.</p>
+      <h3 class="difftitle">Your first two weeks in the ICU</h3>
+      <ol style="font-size:.9rem;color:var(--slate);line-height:1.8;padding-left:1.2rem;">
+        <li>Learn the unit: where the airway trolley, defibrillator, difficult-airway kit, crash drugs and blood-gas machine are. Check them on day 1.</li>
+        <li>Know your escalation: who to call, when, and how (number, SBAR).</li>
+        <li>Follow 2–3 patients in depth and present them on every round using the structure in §4.</li>
+        <li>Read the Stage 0 and Stage 1 chapters of this course in order. They are the vocabulary of the round.</li>
+        <li>Ask the nurse, every shift: "What are you worried about?"</li>
+      </ol>
+
+    </section>
+
+    <section id="s11">
+      <span class="sb sbe">⚠️ 11 · Common Mistakes</span>
+      <h2>Common mistakes</h2>
+      <ul class="cross-list">
+        <li><strong>Presenting numbers instead of problems.</strong> A list of values is not a presentation. End with a problem list and decisions.</li>
+        <li><strong>Plans that live only in someone's head.</strong> If it is not written as a daily goal, the night team will not do it.</li>
+        <li><strong>Ordering without closing the loop.</strong> The unread CT is a classic cause of harm.</li>
+        <li><strong>Forgetting device days.</strong> The central line inserted "for a few days" is still there on day 14.</li>
+        <li><strong>Antibiotics with no stop date.</strong> Write the day number and planned duration on every round.</li>
+        <li><strong>Handover without contingencies.</strong> "Watch the BP" is not a plan; "if MAP &lt; 65 then…" is.</li>
+        <li><strong>Not asking the nurse.</strong> The bedside nurse has watched the patient for 12 hours; you have watched for 5 minutes.</li>
+        <li><strong>Waking the patient at 02:00 for routine care.</strong> Sleep deprivation drives delirium.</li>
+      </ul>
+
+    </section>
+
+    <section id="s12">
+      <span class="sb sbw">🎓 12 · Exam Pearls</span>
+      <h2>Exam pearls</h2>
+      <div class="ec"><p><strong>Q: Expand FAST HUGS BID.</strong><br>Feeding, Analgesia, Sedation, Thromboprophylaxis, Head-of-bed elevation, Ulcer prophylaxis, Glucose control, Spontaneous breathing trial, Bowel care, Indwelling catheter removal, De-escalation of antibiotics (Vincent 2005; extended later).</p></div>
+      <div class="ec"><p><strong>Q: Nurse-to-patient ratio for Level 3 and Level 2 care?</strong><br>Level 3 (advanced respiratory support, or basic respiratory plus ≥ 2 organs): 1 : 1. Level 2 (single organ, post-op, step-down): 1 : 2.</p></div>
+      <div class="ec"><p><strong>Q: What did the Keystone ICU project show?</strong><br>A five-item evidence-based checklist for CVC insertion (hand hygiene, full barrier precautions, chlorhexidine, avoid femoral, remove unnecessary lines) cut CLABSI to a median of 0 per 1000 catheter-days across 103 Michigan ICUs (Pronovost, NEJM 2006).</p></div>
+      <div class="ec"><p><strong>Q: Components of the ABCDEF bundle?</strong><br>Assess/manage pain; Both SAT and SBT; Choice of sedation; Delirium; Early mobility; Family engagement.</p></div>
+      <div class="ec"><p><strong>Q: I-PASS stands for?</strong><br>Illness severity, Patient summary, Action list, Situation awareness and contingency planning, Synthesis by receiver.</p></div>
+      <div class="ec"><p><strong>Q: Benefit of a pharmacist on ICU rounds?</strong><br>Leape (JAMA 1999): preventable adverse drug events from prescribing fell by 66% (10.4 → 3.5 per 1000 patient-days).</p></div>
+
+    </section>
+
+    <section id="s13">
+      <span class="sb sbx">⭐ 13 · Key Differences</span>
+      <h2>Key differences</h2>
+      <div class="diff-intro"><p>Pairs that are often confused on rounds and in exams.</p></div>
+      <h3 class="difftitle">Level 2 vs Level 3 care</h3>
+<div class="table-wrap"><table class="drug-table"><thead><tr><th></th><th>Level 2 (HDU)</th><th>Level 3 (ICU)</th></tr></thead><tbody><tr><td>Organ support</td><td>Single organ (e.g. NIV, single vasopressor, RRT alone)</td><td>Advanced respiratory support, or basic respiratory + ≥ 2 organs</td></tr><tr><td>Nursing</td><td>1 : 2</td><td>1 : 1</td></tr><tr><td>Typical patients</td><td>Post-op major surgery, step-down</td><td>Ventilated, multi-organ failure</td></tr></tbody></table></div>
+      <h3 class="difftitle">FAST HUGS BID vs ABCDEF</h3>
+<div class="table-wrap"><table class="drug-table"><thead><tr><th></th><th>FAST HUGS BID</th><th>ABCDEF bundle</th></tr></thead><tbody><tr><td>Purpose</td><td>Catch omissions in daily care</td><td>Liberate from ventilator, sedation and bed</td></tr><tr><td>Origin</td><td>Vincent, 2005 (Crit Care Med)</td><td>SCCM ICU Liberation Collaborative</td></tr><tr><td>Unique items</td><td>Feeding, thromboprophylaxis, ulcer prophylaxis, glucose, bowels, lines, antibiotics</td><td>Delirium assessment, early mobility, family engagement</td></tr></tbody></table></div>
+      <h3 class="difftitle">SBAR vs I-PASS</h3>
+<div class="table-wrap"><table class="drug-table"><thead><tr><th></th><th>SBAR / ISBAR</th><th>I-PASS</th></tr></thead><tbody><tr><td>Best for</td><td>A single communication: calling for help</td><td>Shift-to-shift handover of many patients</td></tr><tr><td>Contingency plan</td><td>Implicit in "recommendation"</td><td>Explicit ("situation awareness &amp; contingency")</td></tr><tr><td>Receiver read-back</td><td>Not built in</td><td>Built in ("synthesis by receiver")</td></tr></tbody></table></div>
+    </section>
+
+    <section id="s14" class="references-section">
+      <span class="sb sbr">📚 14 · References</span>
+      <h2>References</h2>
+      <p style="font-size:.85rem;color:var(--slate);">Oh’s Boxes 3.1, 3.2, 5.1, 5.3, 5.4, Table 3.1 and Figs 5.1–5.2 are reproduced or redrawn in this chapter. Fig 5.1 and 5.2 are redrawn from the figure descriptions.</p>
+      <ol class="ref-list">
+        <li><strong>Welch JR.</strong> Critical care nursing. In: Oh’s Intensive Care Manual. 2026; Chapter 3.</li>
+        <li><strong>Terblanche E, McRae J, Dzumbira S, Twose P.</strong> Allied health professionals in ICU. In: Oh’s Intensive Care Manual. 2026; Chapter 4.</li>
+        <li><strong>Vincent L, O’Callaghan G.</strong> Team-based healthcare delivery. In: Oh’s Intensive Care Manual. 2026; Chapter 5.</li>
+        <li><strong>Vincent JL.</strong> Give your patient a fast hug (at least) once a day. <em>Crit Care Med.</em> 2005;33:1225–9.</li>
+        <li><strong>Pronovost P, Needham D, Berenholtz S, et al.</strong> An intervention to decrease catheter-related bloodstream infections in the ICU. <em>N Engl J Med.</em> 2006;355:2725–32.</li>
+        <li><strong>Pronovost P, Berenholtz S, Dorman T, et al.</strong> Improving communication in the ICU using daily goals. <em>J Crit Care.</em> 2003;18:71–5.</li>
+        <li><strong>Starmer AJ, Spector ND, Srivastava R, et al.</strong> Changes in medical errors after implementation of a handoff program (I-PASS). <em>N Engl J Med.</em> 2014;371:1803–12.</li>
+        <li><strong>Leape LL, Cullen DJ, Clapp MD, et al.</strong> Pharmacist participation on physician rounds and adverse drug events in the ICU. <em>JAMA.</em> 1999;282:267–70.</li>
+        <li><strong>Pun BT, Balas MC, Barnes-Daly MA, et al.</strong> Caring for critically ill patients with the ABCDEF bundle. <em>Crit Care Med.</em> 2019;47:3–14.</li>
+        <li><strong>Donchin Y, Gopher D, Olin M, et al.</strong> A look into the nature and causes of human errors in the intensive care unit. <em>Crit Care Med.</em> 1995;23:294–300.</li>
+        <li><strong>Lautrette A, Darmon M, Megarbane B, et al.</strong> A communication strategy and brochure for relatives of patients dying in the ICU. <em>N Engl J Med.</em> 2007;356:469–78.</li>
+        <li><strong>Faculty of Intensive Care Medicine / Intensive Care Society.</strong> Guidelines for the Provision of Intensive Care Services (GPICS), v2.1. 2022.</li>
+        <li><strong>Benner P.</strong> From novice to expert. <em>Am J Nurs.</em> 1982;82:402–7.</li>
+        <li><strong>Indian Society of Critical Care Medicine.</strong> Guidelines for ICU planning, designing and staffing (Indian J Crit Care Med; updated recommendations).</li>
+      </ol>
+    </section>
+  </main>
+</div>
+<footer class="footer">
+  <div class="footer-inner">
+    <span class="footer-brand">Crit<span>Care</span>.in</span>
+    <ul class="footer-links"><li><a href="index.html">Home</a></li><li><a href="topics.html">Topics</a></li><li><a href="scores.html">Scores</a></li><li><a href="abg-calculator.html">ABG</a></li><li><a href="ai-tool.html">AI Tool</a></li></ul>
+    <p>© 2026 Dr. Anmol Srivastava · SGPGIMS Lucknow</p>
+  </div>
+</footer>
+  <nav class="mobile-nav-bar">
+    <a href="index.html"><span class="mn-icon">🏠</span>Home</a>
+    <a href="topics.html"><span class="mn-icon">📚</span>Topics</a>
+    <a href="abg-calculator.html"><span class="mn-icon">🩺</span>ABG</a>
+    <a href="scores.html"><span class="mn-icon">📊</span>Scores</a>
+    <a href="ai-tool.html"><span class="mn-icon">🤖</span>AI Tool</a>
+  </nav>
+  <script src="/pwa.js"></script>
+</body>
+</html>

@@ -9,8 +9,8 @@
   <meta name="apple-mobile-web-app-title" content="CritCare"/>
   <link rel="apple-touch-icon" href="/icon-apple.png"/>
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"/>
-  <title>Critical Care Medicine — Where to Start: Reading Pathway &amp; Index — CritCare.in</title>
-  <meta name="description" content="A structured way to learn Critical Care Medicine: where to start, what to read next, and a complete chapter-by-chapter index in 4 stages and 17 modules, built from the contents of Oh's Intensive Care Manual, Irwin &amp; Rippe, Marino's ICU Book and the Washington Manual. Includes a 15-topic starter track, exam high-yield filter, a problem-based finder for the bedside, and a 12-week plan." />
+  <title>Critical Care Medicine Course: 7-Stage Reading Pathway &amp; Index — CritCare.in</title>
+  <meta name="description" content="Learn Critical Care Medicine in order: a 7-stage course (approach, foundations, ICU toolkit, big syndromes, organ systems, special situations, beyond the bedside) mapped chapter by chapter to Oh's Intensive Care Manual 2026 and Irwin &amp; Rippe. Essential 15 for beginners, exam high-yield filter, problem-based finder for the bedside, progress tracking and a 12-week plan." />
   <link rel="canonical" href="https://critcare.in/ccm.html" />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&display=swap" rel="stylesheet"/>
   <link rel="stylesheet" href="shared.css"/>
@@ -19,154 +19,194 @@
   <script type="module" src="cc-cloud.js"></script>
   <style>
     :root{
+      --s0:#475569; --s0t:rgba(71,85,105,.10);
       --s1:#1d5fc4; --s1t:rgba(29,95,196,.10);
       --s2:#0a8f83; --s2t:rgba(10,143,131,.10);
-      --s3:#c2570c; --s3t:rgba(194,87,12,.10);
+      --s3:#b45309; --s3t:rgba(180,83,9,.10);
       --s4:#6d3fc0; --s4t:rgba(109,63,192,.10);
-      --ok:#15803d; --okt:rgba(21,128,61,.12);
+      --s5:#0e7490; --s5t:rgba(14,116,144,.10);
+      --s6:#4d7c0f; --s6t:rgba(77,124,15,.11);
+      --ok:#15803d; --okt:rgba(21,128,61,.10);
+      --go:#1d5fc4; --got:rgba(29,95,196,.10);
+      --card:var(--bg); --hair:var(--line);
     }
-    html.dark{ --s1:#6aa8f7; --s1t:rgba(106,168,247,.12); --s2:#2fd0bf; --s2t:rgba(47,208,191,.12); --s3:#fb923c; --s3t:rgba(251,146,60,.12); --s4:#b494f5; --s4t:rgba(180,148,245,.13); --ok:#4ade80; --okt:rgba(74,222,128,.12); }
+    html.dark{ --s0:#94a3b8; --s0t:rgba(148,163,184,.12); --s1:#6aa8f7; --s1t:rgba(106,168,247,.12); --s2:#2fd0bf; --s2t:rgba(47,208,191,.12); --s3:#f59e0b; --s3t:rgba(245,158,11,.12); --s4:#b494f5; --s4t:rgba(180,148,245,.13); --s5:#22d3ee; --s5t:rgba(34,211,238,.12); --s6:#a3e635; --s6t:rgba(163,230,53,.11); --ok:#4ade80; --okt:rgba(74,222,128,.11); --go:#6aa8f7; --got:rgba(106,168,247,.13); }
+    html,body{overflow-x:clip;}
     body{background:var(--bg);}
-    .cw{max-width:1100px;margin:0 auto;padding:0 5%;}
-    /* hero */
-    .ch-hero{background:linear-gradient(135deg,#0c1f3f 0%,#123a6b 55%,#0b5f63 100%);color:#fff;padding:3.2rem 0 2.6rem;}
-    .ch-hero .crumb{font-size:.78rem;color:rgba(255,255,255,.6);margin-bottom:.8rem;}
-    .ch-hero .crumb a{color:rgba(255,255,255,.75);text-decoration:none;}
-    .ch-hero h1{font-family:var(--font-disp);font-weight:500;font-size:clamp(1.8rem,4vw,2.7rem);line-height:1.15;margin:0 0 .7rem;}
-    .ch-hero p.lede{color:rgba(255,255,255,.8);max-width:660px;line-height:1.7;font-size:.98rem;margin:0;}
-    .hero-row{display:flex;gap:2rem;align-items:center;justify-content:space-between;flex-wrap:wrap;}
-    .ring-box{display:flex;align-items:center;gap:1rem;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:16px;padding:1rem 1.2rem;}
-    .ring{width:74px;height:74px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#34d399 calc(var(--p,0)*1%),rgba(255,255,255,.15) 0);}
-    .ring span{width:58px;height:58px;border-radius:50%;background:#103262;display:grid;place-items:center;font-weight:800;font-size:.95rem;}
-    .ring-txt b{display:block;font-size:.95rem;}
-    .ring-txt small{color:rgba(255,255,255,.7);font-size:.78rem;line-height:1.5;display:block;max-width:190px;}
-    .hero-stats{display:flex;gap:1.8rem;margin-top:1.4rem;flex-wrap:wrap;}
-    .hero-stats div b{font-family:var(--font-disp);font-size:1.5rem;font-weight:600;display:block;}
-    .hero-stats div span{font-size:.72rem;color:rgba(255,255,255,.65);text-transform:uppercase;letter-spacing:.08em;}
-    /* choose-your-start */
-    .starts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:1rem;margin-top:-1.6rem;position:relative;z-index:2;}
-    .start{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:1.2rem 1.2rem 1.1rem;cursor:pointer;text-align:left;font:inherit;color:inherit;box-shadow:0 6px 22px rgba(15,30,60,.08);transition:transform .18s,border-color .18s;}
-    .start:hover,.start:focus-visible{transform:translateY(-3px);border-color:var(--blue);outline:none;}
-    .start .ic{font-size:1.5rem;}
-    .start h3{font-size:1rem;margin:.45rem 0 .3rem;color:var(--ink);}
-    .start p{font-size:.84rem;color:var(--slate);line-height:1.55;margin:0;}
-    .start .go{display:inline-block;margin-top:.7rem;font-size:.8rem;font-weight:700;color:var(--blue);}
-    /* sections */
-    .sec{padding:2.6rem 0 0;}
-    .sec-h{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-bottom:1rem;}
-    .sec-h h2{font-family:var(--font-disp);font-weight:500;font-size:1.55rem;margin:0;color:var(--ink);}
-    .sec-h p{margin:.3rem 0 0;color:var(--slate);font-size:.9rem;line-height:1.6;max-width:720px;}
-    .eyebrow{font-size:.7rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);}
-    /* starter track */
-    .track{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(165px,100%),1fr));gap:.7rem;counter-reset:st;}
-    .step{position:relative;display:flex;gap:.7rem;align-items:flex-start;padding:.85rem .9rem;border:1px solid var(--line);border-radius:12px;background:var(--bg);text-decoration:none;color:inherit;transition:border-color .15s,background .15s;}
-    .step:hover{border-color:var(--blue);}
-    .step .n{flex-shrink:0;width:28px;height:28px;border-radius:50%;background:var(--s1t);color:var(--s1);display:grid;place-items:center;font-weight:800;font-size:.8rem;}
-    .step .t{display:block;font-size:.86rem;font-weight:600;color:var(--ink);line-height:1.35;}
-    .step .m{display:block;font-size:.72rem;color:var(--slate);margin-top:.2rem;}
-    .step.done{background:var(--okt);border-color:transparent;}
-    .step.done .n{background:var(--ok);color:#fff;}
-    .step.next{border:2px solid var(--blue);box-shadow:0 0 0 4px var(--s1t);}
-    .step.next::after{content:"Next";position:absolute;top:-.55rem;right:.7rem;background:var(--blue);color:#fff;font-size:.6rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:.12rem .45rem;border-radius:20px;}
-    .cont{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap;margin:0 0 1rem;padding:.8rem 1rem;border-radius:12px;background:var(--blue-soft);border:1px solid var(--line);font-size:.88rem;color:var(--ink);}
-    .cont[hidden]{display:none;}
-    .cont a{font-weight:700;color:var(--blue);text-decoration:none;}
-    /* roadmap */
-    .road{display:grid;grid-template-columns:repeat(4,1fr);gap:.8rem;}
-    .stage{border-radius:14px;padding:1.1rem 1.1rem 1rem;border:1px solid var(--line);background:var(--bg);text-decoration:none;color:inherit;position:relative;transition:transform .15s;}
-    .stage:hover{transform:translateY(-2px);}
-    .stage .sn{font-size:.68rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;}
-    .stage h3{font-size:1rem;margin:.35rem 0 .35rem;color:var(--ink);}
-    .stage p{font-size:.8rem;color:var(--slate);line-height:1.55;margin:0 0 .6rem;}
-    .stage .bar{height:6px;border-radius:6px;background:var(--bg-alt);overflow:hidden;}
-    .stage .bar i{display:block;height:100%;width:0;border-radius:6px;}
-    .stage .meta{font-size:.72rem;color:var(--slate);margin-top:.4rem;}
-    .st1{border-top:4px solid var(--s1);} .st1 .sn{color:var(--s1);} .st1 .bar i{background:var(--s1);}
-    .st2{border-top:4px solid var(--s2);} .st2 .sn{color:var(--s2);} .st2 .bar i{background:var(--s2);}
-    .st3{border-top:4px solid var(--s3);} .st3 .sn{color:var(--s3);} .st3 .bar i{background:var(--s3);}
-    .st4{border-top:4px solid var(--s4);} .st4 .sn{color:var(--s4);} .st4 .bar i{background:var(--s4);}
-    .road-note{font-size:.84rem;color:var(--slate);line-height:1.65;margin-top:.9rem;padding:.8rem 1rem;border-left:3px solid var(--accent);background:var(--bg-alt);border-radius:0 10px 10px 0;}
-    /* toolbar */
-    .toolbar{position:sticky;top:60px;z-index:20;background:var(--bg);padding:.8rem 0;border-bottom:1px solid var(--line);display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;}
-    .search{flex:1 1 240px;display:flex;align-items:center;gap:.5rem;border:1.5px solid var(--line);border-radius:10px;padding:.5rem .8rem;background:var(--bg-alt);}
-    .search input{border:0;background:transparent;outline:none;font:inherit;font-size:.9rem;color:var(--ink);width:100%;}
-    .chips{display:flex;gap:.4rem;flex-wrap:wrap;}
-    .chip{font:inherit;font-size:.78rem;font-weight:700;padding:.45rem .8rem;border-radius:30px;border:1.5px solid var(--line);background:var(--bg);color:var(--slate);cursor:pointer;}
-    .chip[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#fff;}
-    .tool-btn{font:inherit;font-size:.78rem;font-weight:700;color:var(--blue);background:none;border:0;cursor:pointer;padding:.45rem .3rem;}
-    .legend{display:flex;gap:1rem;flex-wrap:wrap;font-size:.74rem;color:var(--slate);margin:.8rem 0 0;}
-    .legend span{display:inline-flex;align-items:center;gap:.35rem;}
-    /* index */
-    .stage-h{display:flex;align-items:center;gap:.7rem;margin:2rem 0 .8rem;}
-    .stage-h .pill{font-size:.66rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;padding:.3rem .7rem;border-radius:20px;}
-    .stage-h h3{font-family:var(--font-disp);font-weight:500;font-size:1.25rem;margin:0;color:var(--ink);}
-    .stage-h small{color:var(--slate);font-size:.82rem;}
-    .mod{border:1px solid var(--line);border-radius:14px;background:var(--bg);margin-bottom:.7rem;overflow:hidden;}
-    .mod>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:auto 1fr auto;gap:.9rem;align-items:center;padding:1rem 1.1rem;}
+    .cw{max-width:1040px;margin:0 auto;padding:0 5%;}
+    /* links never take browser visited colours */
+    main a, .hx a{-webkit-tap-highlight-color:transparent;}
+    main a:visited{color:inherit;}
+    /* ── hero ── */
+    .hx{background:radial-gradient(1200px 400px at 85% -10%,rgba(45,212,191,.18),transparent 60%),linear-gradient(160deg,#0b1a33 0%,#0f2c55 60%,#0c3f4f 100%);color:#fff;padding:2.6rem 0 2.4rem;}
+    .hx .crumb{font-size:.76rem;color:rgba(255,255,255,.55);margin-bottom:1.1rem;}
+    .hx .crumb a{color:rgba(255,255,255,.72);text-decoration:none;}
+    .hx-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2.4rem;align-items:center;}
+    .kick{font-size:.68rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:#5eead4;}
+    .hx h1{font-family:var(--font-disp);font-weight:500;font-size:clamp(2rem,4.4vw,2.9rem);line-height:1.08;margin:.45rem 0 .7rem;letter-spacing:-.01em;}
+    .hx .lede{color:rgba(255,255,255,.78);max-width:600px;line-height:1.7;font-size:.97rem;margin:0;}
+    .hx-cta{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:1.4rem;align-items:stretch;}
+    .btn-p{display:flex;flex-direction:column;justify-content:center;gap:.1rem;background:#fff;color:#0b1a33;text-decoration:none;border-radius:12px;padding:.7rem 1.15rem;min-width:0;max-width:100%;box-shadow:0 8px 24px rgba(0,0,0,.25);transition:transform .15s;}
+    .btn-p:hover{transform:translateY(-2px);}
+    .btn-p .lbl{font-size:.64rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#0a8f83;}
+    .btn-p .ttl{font-weight:700;font-size:.95rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+    .btn-p .ttl::after{content:"  →";}
+    .btn-s{display:flex;align-items:center;color:#fff;text-decoration:none;font-weight:600;font-size:.88rem;padding:.7rem 1.1rem;border-radius:12px;border:1px solid rgba(255,255,255,.28);}
+    .btn-s:hover{background:rgba(255,255,255,.08);}
+    .paths{display:flex;flex-wrap:wrap;gap:.4rem 1.3rem;margin-top:1.2rem;}
+    .paths a{font-size:.8rem;color:rgba(255,255,255,.7);text-decoration:none;}
+    .paths a b{color:#fff;font-weight:600;}
+    .paths a:hover{color:#fff;}
+    .hx-prog{display:flex;align-items:center;gap:1rem;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:1.1rem 1.25rem;backdrop-filter:blur(6px);}
+    .ring{width:86px;height:86px;border-radius:50%;display:grid;place-items:center;flex-shrink:0;background:conic-gradient(#34d399 calc(var(--p,0)*1%),rgba(255,255,255,.13) 0);}
+    .ring span{width:70px;height:70px;border-radius:50%;background:#0f2a50;display:grid;place-items:center;font-family:var(--font-disp);font-weight:600;font-size:1.15rem;}
+    .hx-pt b{display:block;font-size:.95rem;}
+    .hx-pt small{display:block;color:rgba(255,255,255,.65);font-size:.76rem;line-height:1.5;max-width:200px;margin-top:.15rem;}
+    .hx-stats{display:flex;gap:.9rem;margin-top:.55rem;font-size:.72rem;color:rgba(255,255,255,.6);}
+    .hx-stats b{color:#fff;display:inline;font-size:.8rem;}
+    /* ── tabs ── */
+    .tabs-wrap{position:sticky;top:60px;z-index:30;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--hair);}
+    .tabs{display:flex;gap:.2rem;overflow-x:auto;scrollbar-width:none;}
+    .tabs::-webkit-scrollbar{display:none;}
+    .tabs button{font:inherit;font-size:.88rem;font-weight:600;color:var(--slate);background:none;border:0;padding:.95rem .9rem .85rem;cursor:pointer;white-space:nowrap;border-bottom:2px solid transparent;}
+    .tabs button:hover{color:var(--ink);}
+    .tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--ink);}
+    .panel{padding-top:1.8rem;}
+    .panel[hidden]{display:none;}
+    .ph{margin:0 0 1.1rem;}
+    .ph h2{font-family:var(--font-disp);font-weight:500;font-size:1.55rem;margin:0;color:var(--ink);}
+    .ph p{margin:.35rem 0 0;color:var(--slate);font-size:.92rem;line-height:1.65;max-width:720px;}
+    .panel .ph + .ph, .books + .ph, .method + .ph{margin-top:2.4rem;}
+    .srcnote{font-size:.8rem;color:var(--slate);line-height:1.65;margin-top:1.6rem;padding-top:1rem;border-top:1px solid var(--hair);}
+    .srcnote a{color:var(--blue);font-weight:600;text-decoration:none;}
+    /* ── stage stepper ── */
+    .stepper{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:.45rem;margin-bottom:1.2rem;}
+    .stp{display:flex;flex-direction:column;gap:.35rem;text-decoration:none;color:inherit;padding:.7rem .7rem .65rem;border-radius:12px;border:1px solid var(--hair);background:var(--card);transition:border-color .15s,transform .15s;min-width:0;}
+    .stp:hover{border-color:var(--sc);transform:translateY(-1px);}
+    .stp .sn{font-size:.62rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--sc);}
+    .stp .st{font-size:.8rem;font-weight:700;color:var(--ink);line-height:1.25;}
+    .stp .sb{height:3px;border-radius:3px;background:var(--bg-alt);overflow:hidden;margin-top:auto;}
+    .stp .sb i{display:block;height:100%;background:var(--sc);}
+    .stp .sm{font-size:.66rem;color:var(--slate);}
+    /* ── toolbar ── */
+    .toolbar{position:sticky;top:110px;z-index:20;background:var(--bg);padding:.7rem 0;display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;border-bottom:1px solid var(--hair);}
+    .search{flex:1 1 220px;min-width:0;display:flex;align-items:center;gap:.5rem;border:1px solid var(--hair);border-radius:10px;padding:.5rem .75rem;background:var(--bg-alt);color:var(--slate);}
+    .search:focus-within{border-color:var(--go);}
+    .search input{border:0;background:transparent;outline:none;font:inherit;font-size:.9rem;color:var(--ink);width:100%;min-width:0;}
+    .seg{display:inline-flex;background:var(--bg-alt);border:1px solid var(--hair);border-radius:10px;padding:3px;max-width:100%;overflow-x:auto;scrollbar-width:none;}
+    .seg button{font:inherit;font-size:.78rem;font-weight:600;padding:.4rem .7rem;border-radius:7px;border:0;background:none;color:var(--slate);cursor:pointer;white-space:nowrap;}
+    .seg button[aria-pressed="true"]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(15,30,60,.12);}
+    .sw{display:inline-flex;align-items:center;gap:.4rem;font-size:.78rem;color:var(--slate);cursor:pointer;user-select:none;}
+    .sw input{accent-color:var(--go);}
+    /* ── stages & modules ── */
+    .stage{margin-top:2.2rem;scroll-margin-top:170px;}
+    .stage-h{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:.9rem;align-items:center;margin-bottom:.9rem;}
+    .stage-h .num{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-family:var(--font-disp);font-size:1.3rem;font-weight:600;background:var(--st);color:var(--sc);}
+    .stage-h .lab{font-size:.64rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--sc);}
+    .stage-h h3{font-family:var(--font-disp);font-weight:500;font-size:1.3rem;margin:.05rem 0 0;color:var(--ink);line-height:1.2;}
+    .stage-h p{margin:.25rem 0 0;font-size:.82rem;color:var(--slate);line-height:1.55;}
+    .stage-h .cnt{font-size:.75rem;color:var(--slate);text-align:right;white-space:nowrap;}
+    .stage-h .cnt b{display:block;font-size:.95rem;color:var(--ink);}
+    .mod{border:1px solid var(--hair);border-radius:14px;background:var(--card);margin-bottom:.6rem;overflow:hidden;}
+    .mod>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:.8rem;align-items:center;padding:.85rem 1rem;}
     .mod>summary::-webkit-details-marker{display:none;}
-    .mnum{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;font-weight:800;font-size:.95rem;}
-    .mtitle{font-weight:700;font-size:.98rem;color:var(--ink);}
-    .mwhy{font-size:.8rem;color:var(--slate);margin-top:.15rem;line-height:1.5;}
-    .mprog{text-align:right;min-width:92px;}
-    .mprog b{font-size:.8rem;color:var(--ink);}
-    .mprog .bar{height:5px;border-radius:5px;background:var(--bg-alt);overflow:hidden;margin-top:.3rem;}
-    .mprog .bar i{display:block;height:100%;background:var(--ok);width:0;}
-    .mprog .chev{font-size:.9rem;color:var(--slate);margin-top:.3rem;display:block;}
-    .mod[open] .chev{transform:rotate(180deg);display:inline-block;}
-    .mbody{border-top:1px solid var(--line);}
-    .row{display:grid;grid-template-columns:3.2rem 1fr auto;gap:.8rem;align-items:center;padding:.72rem 1.1rem;border-bottom:1px solid var(--line);text-decoration:none;color:inherit;}
+    .mod>summary:hover{background:var(--bg-alt);}
+    .mcode{font-size:.72rem;font-weight:800;color:var(--sc);background:var(--st);border-radius:7px;padding:.3rem .5rem;min-width:2.3rem;text-align:center;}
+    .mtitle{font-weight:700;font-size:.95rem;color:var(--ink);}
+    .mwhy{font-size:.78rem;color:var(--slate);margin-top:.1rem;line-height:1.45;}
+    .mprog{display:flex;align-items:center;gap:.6rem;font-size:.74rem;color:var(--slate);white-space:nowrap;}
+    .mprog .mb{width:54px;height:4px;border-radius:4px;background:var(--bg-alt);overflow:hidden;}
+    .mprog .mb i{display:block;height:100%;background:var(--ok);}
+    .chev{width:18px;height:18px;transition:transform .2s;color:var(--slate);}
+    .mod[open] .chev{transform:rotate(180deg);}
+    .mbody{border-top:1px solid var(--hair);}
+    /* rows */
+    .row{display:grid;grid-template-columns:2.4rem minmax(0,1fr) auto;gap:.8rem;align-items:center;padding:.7rem 1rem;border-bottom:1px solid var(--hair);text-decoration:none;color:inherit;}
     .row:last-child{border-bottom:0;}
     a.row:hover{background:var(--bg-alt);}
-    .row .cn{font-size:.78rem;font-weight:800;color:var(--slate);font-variant-numeric:tabular-nums;}
-    .row .ct{font-size:.9rem;font-weight:600;color:var(--ink);line-height:1.4;}
-    .row .cs{display:flex;gap:.35rem;flex-wrap:wrap;margin-top:.3rem;align-items:center;}
-    .tg{font-size:.62rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;padding:.15rem .45rem;border-radius:4px;background:var(--bg-alt);color:var(--slate);border:1px solid var(--line);}
-    .tg.e{background:var(--s1t);color:var(--s1);border-color:transparent;}
-    .tg.c{background:var(--s2t);color:var(--s2);border-color:transparent;}
-    .tg.a{background:var(--s4t);color:var(--s4);border-color:transparent;}
-    .tg.hy{background:rgba(234,179,8,.15);color:#a16207;border-color:transparent;}
+    a.row:hover .ct{color:var(--go);}
+    .dot{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:.64rem;font-weight:800;font-variant-numeric:tabular-nums;color:var(--slate);border:1.5px solid var(--hair);background:var(--card);}
+    .dot.go{border:0;background:conic-gradient(var(--go) calc(var(--p)*1%),var(--got) 0);position:relative;color:var(--go);}
+    .dot.go::before{content:"";position:absolute;inset:3px;border-radius:50%;background:var(--card);}
+    .dot.go span{position:relative;}
+    .dot.done{border:0;background:var(--ok);color:#fff;font-size:.8rem;}
+    .row .ct{font-size:.9rem;font-weight:600;color:var(--ink);line-height:1.4;transition:color .12s;}
+    .row .cs{display:flex;gap:.35rem .55rem;flex-wrap:wrap;margin-top:.25rem;align-items:center;font-size:.7rem;color:var(--slate);}
+    .tg{font-size:.6rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:.12rem .4rem;border-radius:4px;}
+    .tg.e{background:var(--s1t);color:var(--s1);}
+    .tg.hy{background:rgba(202,138,4,.13);color:#a16207;}
     html.dark .tg.hy{color:#facc15;}
-    .ref{font-size:.7rem;color:var(--slate);}
-    .rs{font-size:.74rem;font-weight:700;white-space:nowrap;text-align:right;color:var(--slate);}
+    .tg.a{background:var(--s4t);color:var(--s4);}
+    .rs{font-size:.75rem;font-weight:700;white-space:nowrap;text-align:right;color:var(--slate);}
     .rs.done{color:var(--ok);}
-    .rs.go{color:var(--blue);}
-    .row.soon{opacity:.62;}
-    .row.soon .ct::after{content:" · coming soon";font-weight:500;font-size:.78rem;color:var(--slate);}
-    .also{font-size:.8rem;color:var(--slate);padding:.7rem 1.1rem;background:var(--bg-alt);}
+    .rs.go{color:var(--go);}
+    .row.soon .ct{color:var(--slate);font-weight:500;}
+    .row.soon .dot{border-style:dashed;opacity:.7;}
+    .rs.soon{font-weight:600;font-size:.68rem;letter-spacing:.04em;text-transform:uppercase;opacity:.75;}
+    .also{font-size:.78rem;color:var(--slate);padding:.65rem 1rem;background:var(--bg-alt);}
     .also a{color:var(--blue);font-weight:600;text-decoration:none;}
-    .empty{display:none;padding:2rem;text-align:center;color:var(--slate);border:1px dashed var(--line);border-radius:14px;margin-top:1rem;}
-    /* problems */
-    .probs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(250px,100%),1fr));gap:.8rem;}
-    .prob{border:1px solid var(--line);border-radius:14px;padding:1rem 1.1rem;background:var(--bg);}
-    .prob h4{margin:0 0 .55rem;font-size:.93rem;color:var(--ink);display:flex;gap:.5rem;align-items:center;}
+    .empty{display:none;padding:2rem;text-align:center;color:var(--slate);border:1px dashed var(--hair);border-radius:14px;margin-top:1rem;}
+    /* ── essentials ── */
+    .cont{display:flex;align-items:center;gap:.7rem;flex-wrap:wrap;margin:0 0 1rem;padding:.8rem 1rem;border-radius:12px;background:var(--got);font-size:.88rem;color:var(--ink);}
+    .cont[hidden]{display:none;}
+    .cont a{font-weight:700;color:var(--go);text-decoration:none;}
+    .track{list-style:none;margin:0;padding:0;border:1px solid var(--hair);border-radius:14px;overflow:hidden;background:var(--card);}
+    .track li{border-bottom:1px solid var(--hair);}
+    .track li:last-child{border-bottom:0;}
+    .track li.next .row{background:var(--got);}
+    .track li.next .rs::before{content:"Next · ";}
+    /* ── problems ── */
+    .probs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(250px,100%),1fr));gap:.7rem;}
+    .prob{border:1px solid var(--hair);border-radius:14px;padding:1rem 1.1rem;background:var(--card);}
+    .prob h4{margin:0 0 .5rem;font-size:.93rem;color:var(--ink);display:flex;gap:.5rem;align-items:center;}
     .prob ol{margin:0;padding-left:1.1rem;}
     .prob li{font-size:.84rem;line-height:1.75;color:var(--slate);}
     .prob a{color:var(--blue);text-decoration:none;font-weight:600;}
     .prob a:hover{text-decoration:underline;}
-    /* books + method */
-    .books{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:.8rem;}
-    .book{border:1px solid var(--line);border-radius:14px;padding:1.1rem;background:var(--bg);}
-    .book .when{font-size:.64rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);}
+    .prob a.rd{color:var(--ok);}
+    .prob a.rd::after{content:" ✓";}
+    /* ── study ── */
+    .books{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:.7rem;}
+    .book{border:1px solid var(--hair);border-radius:14px;padding:1.05rem;background:var(--card);}
+    .book .when{font-size:.62rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);}
     .book h4{margin:.35rem 0 .4rem;font-size:.95rem;color:var(--ink);}
     .book p{font-size:.82rem;color:var(--slate);line-height:1.6;margin:0;}
-    .method{display:grid;grid-template-columns:repeat(5,1fr);gap:.6rem;}
-    .ms{border-radius:12px;background:var(--bg-alt);border:1px solid var(--line);padding:.9rem;}
-    .ms b{display:block;font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--blue);margin-bottom:.3rem;}
+    .book a{color:var(--blue);}
+    .method{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.6rem;}
+    .ms{border-radius:12px;background:var(--bg-alt);padding:.9rem;}
+    .ms b{display:block;font-size:.64rem;letter-spacing:.1em;text-transform:uppercase;color:var(--blue);margin-bottom:.3rem;}
     .ms span{font-size:.82rem;color:var(--ink);line-height:1.5;display:block;}
     .ms a{color:var(--blue);font-weight:600;text-decoration:none;}
     .plan{width:100%;border-collapse:collapse;font-size:.85rem;}
-    .plan th,.plan td{text-align:left;padding:.65rem .8rem;border-bottom:1px solid var(--line);vertical-align:top;}
-    .plan th{font-size:.7rem;text-transform:uppercase;letter-spacing:.08em;color:var(--slate);}
+    .plan th,.plan td{text-align:left;padding:.65rem .8rem;border-bottom:1px solid var(--hair);vertical-align:top;}
+    .plan th{font-size:.68rem;text-transform:uppercase;letter-spacing:.08em;color:var(--slate);}
     .plan td:first-child{font-weight:700;white-space:nowrap;color:var(--ink);}
     .plan td{color:var(--slate);}
-    .foot-space{height:3rem;}
-    @media (max-width:860px){ .road{grid-template-columns:1fr 1fr;} .method{grid-template-columns:1fr 1fr;} }
-    @media (max-width:560px){
-      .road{grid-template-columns:1fr;} .method{grid-template-columns:1fr;}
-      .row{grid-template-columns:2.6rem 1fr;} .row .rs{grid-column:2;text-align:left;}
-      .mprog{min-width:64px;} .mwhy{display:none;}
-      .toolbar{top:56px;}
-      .ring-box{width:100%;}
+    .foot-space{height:3.5rem;}
+    @media (max-width:900px){ .stepper{grid-template-columns:repeat(4,minmax(0,1fr));} .method{grid-template-columns:repeat(2,minmax(0,1fr));} }
+    @media (max-width:760px){
+      .hx-row{grid-template-columns:minmax(0,1fr);gap:1.4rem;}
+      .hx-prog{order:-1;padding:.8rem 1rem;}
+      .ring{width:64px;height:64px;} .ring span{width:52px;height:52px;font-size:.95rem;}
+      .hx-pt small{max-width:none;}
+    }
+    @media (max-width:600px){
+      .hx{padding:1.6rem 0 1.8rem;}
+      .btn-p,.btn-s{flex:1 1 100%;}
+      .tabs-wrap{top:56px;}
+      .tabs button{padding:.85rem .65rem .75rem;font-size:.84rem;}
+      .stepper{display:flex;overflow-x:auto;scrollbar-width:none;margin-left:-5vw;margin-right:-5vw;padding:0 5vw;}
+      .stepper::-webkit-scrollbar{display:none;}
+      .stp{flex:0 0 128px;}
+      .toolbar{position:static;}
+      .seg{width:100%;} .seg button{flex:1;}
+      .stage-h{grid-template-columns:auto minmax(0,1fr);} .stage-h .cnt{display:none;}
+      .stage-h p{display:none;}
+      .mwhy{display:none;}
+      .mprog .mb{display:none;}
+      .row{grid-template-columns:2.1rem minmax(0,1fr);gap:.65rem;padding:.7rem .85rem;}
+      .row .rs{grid-column:2;text-align:left;margin-top:-.2rem;}
+      .method{grid-template-columns:minmax(0,1fr);}
     }
   </style>
   <script src="app-native.js" defer></script>
@@ -185,126 +225,114 @@
   <button class="nav-toggle" onclick="document.getElementById('menu').classList.toggle('open')">☰</button>
 </nav>
 
-<header class="ch-hero">
+<header class="hx">
   <div class="cw">
     <div class="crumb"><a href="index.html">Home</a> › <a href="topics.html">Topics</a> › Critical Care Medicine</div>
-    <div class="hero-row">
-      <div>
-        <div class="eyebrow" style="color:#5eead4;">Reading pathway &amp; index</div>
-        <h1>Critical Care Medicine:<br>where to start, and what next</h1>
-        <p class="lede">The whole of ICU medicine, arranged in the order it is best learned: <strong>4 stages</strong>, <strong>17 modules</strong>, every chapter mapped to <strong>Oh's Intensive Care Manual</strong> and <strong>Irwin &amp; Rippe</strong>. Start with the 15 essentials, then work outwards. Your progress is ticked off as you read.</p>
+    <div class="hx-row">
+      <div class="hx-main">
+        <div class="kick">The CritCare course</div>
+        <h1>Critical Care Medicine</h1>
+        <p class="lede">The whole of ICU medicine in <strong>seven stages</strong>, in the order it is best learned, with every chapter mapped to Oh's Intensive Care Manual. Pick up exactly where you left off.</p>
+        <div class="hx-cta">
+          <a class="btn-p" id="ctaMain" href="#course"><span class="lbl" id="ctaLbl">Start the course</span><span class="ttl" id="ctaTtl">0.1 · Clinical assessment</span></a>
+          <a class="btn-s" href="#course" data-tab="course">Browse all chapters</a>
+        </div>
+        <div class="paths">
+          <a href="#essentials" data-tab="essentials"><b>New to the ICU?</b> The Essential 15 →</a>
+          <a href="#course" data-tab="course" data-filter="hy"><b>Exam prep?</b> High-yield chapters →</a>
+          <a href="#shift" data-tab="shift"><b>On shift?</b> Start from the problem →</a>
+        </div>
       </div>
-      <div class="ring-box" aria-live="polite">
+      <div class="hx-prog" aria-live="polite">
         <div class="ring" id="ring" style="--p:0"><span id="ringPct">0%</span></div>
-        <div class="ring-txt"><b id="ringTitle">Your progress</b><small id="ringSub">Read any topic and it will be ticked off here.</small></div>
+        <div class="hx-pt">
+          <b id="ringTitle">Your progress</b>
+          <small id="ringSub">Chapters are ticked off as you read them.</small>
+          <div class="hx-stats"><span><b id="stLive">—</b> chapters ready</span><span><b id="stHrs">—</b> h reading</span></div>
+        </div>
       </div>
-    </div>
-    <div class="hero-stats">
-      <div><b id="stLive">—</b><span>Chapters ready</span></div>
-      <div><b>17</b><span>Modules</span></div>
-      <div><b>4</b><span>Stages</span></div>
-      <div><b id="stHrs">—</b><span>Hours of reading</span></div>
     </div>
   </div>
 </header>
 
+<div class="tabs-wrap">
+  <div class="cw">
+    <div class="tabs" role="tablist" aria-label="Course sections">
+      <button role="tab" data-tab="course" aria-selected="true">Course</button>
+      <button role="tab" data-tab="essentials" aria-selected="false">Essential 15</button>
+      <button role="tab" data-tab="shift" aria-selected="false">On shift</button>
+      <button role="tab" data-tab="study" aria-selected="false">How to study</button>
+    </div>
+  </div>
+</div>
+
 <main class="cw">
 
-  <!-- 1. Choose how to start -->
-  <div class="starts" role="group" aria-label="Choose how to start">
-    <button class="start" data-go="track"><div class="ic">🌱</div><h3>I'm new to the ICU</h3><p>First posting, or the first time CCM makes sense? Read the 15 essentials in order. That covers the first two weeks of any ICU rotation.</p><span class="go">Start the essentials →</span></button>
-    <button class="start" data-go="exam"><div class="ic">🎓</div><h3>I'm preparing for an exam</h3><p>DrNB / DNB / IDCCM / EDIC / NEET-SS. The full index, filtered to exam high-yield chapters, in stage order.</p><span class="go">Show high-yield index →</span></button>
-    <button class="start" data-go="problems"><div class="ic">🚨</div><h3>I'm on shift right now</h3><p>Start from the problem in front of you: hypotension, hypoxia, not waking up, bleeding. Get the 2–4 topics to read, in order.</p><span class="go">Find by problem →</span></button>
-  </div>
-
-  <!-- 2. Starter track -->
-  <section class="sec" id="track">
-    <div class="sec-h">
-      <div><div class="eyebrow">Start here</div><h2>The Essential 15</h2>
-      <p>If you read nothing else, read these, in this order. Each builds on the one before: examine the patient, understand oxygen and acid–base, then shock, ventilation, the kidney, the brain and comfort. About 3 hours of reading in total.</p></div>
-    </div>
-    <div class="cont" id="contBox" hidden></div>
-    <div class="track" id="trackGrid"></div>
-  </section>
-
-  <!-- 3. Roadmap -->
-  <section class="sec" id="roadmap">
-    <div class="sec-h"><div><div class="eyebrow">How to read CCM</div><h2>Four stages, from bedside basics to running an ICU</h2>
-      <p>Critical care is learned from the <strong>physiology outwards</strong>: a patient's problems map onto a few failing systems, and each system rests on the same foundations. Read Stage 1 fully first. Within Stage 2, start with <strong>Shock</strong> and <strong>Respiratory failure</strong>; the remaining modules can be read in any order.</p></div></div>
-    <div class="road" id="road"></div>
-    <div class="road-note">📖 <strong>Built from the major books.</strong> The modules merge the part structure of <strong>Oh's Intensive Care Manual</strong> (18 parts, 120 chapters) with the sections of <strong>Irwin &amp; Rippe's Intensive Care Medicine</strong> (≈215 chapters), and reorder them pedagogically in the way <strong>Marino's The ICU Book</strong> teaches: foundations before organ systems. Each chapter row shows the matching book chapters so you can go deeper.</div>
-  </section>
-
-  <!-- 4. Full index -->
-  <section class="sec" id="index">
-    <div class="sec-h"><div><div class="eyebrow">Table of contents</div><h2>The complete CCM index</h2>
-      <p>Every chapter, in reading order. Tap a module to open it. Chapters marked <em>coming soon</em> are being written next, following Oh's chapter order.</p></div></div>
+  <!-- ═══ COURSE ═══ -->
+  <section class="panel" id="p-course" role="tabpanel">
+    <nav class="stepper" id="stepper" aria-label="Stages"></nav>
     <div class="toolbar">
-      <label class="search"><span aria-hidden="true">🔍</span><input id="q" type="search" placeholder="Search chapters, e.g. ARDS, sodium, snake…" aria-label="Search chapters"/></label>
-      <div class="chips" role="group" aria-label="Filter chapters">
-        <button class="chip" data-f="all" aria-pressed="true">All</button>
-        <button class="chip" data-f="e" aria-pressed="false">Essentials</button>
-        <button class="chip" data-f="hy" aria-pressed="false">⭐ Exam high-yield</button>
-        <button class="chip" data-f="unread" aria-pressed="false">Unread</button>
+      <label class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Search chapters: ARDS, sodium, snake…" aria-label="Search chapters"/></label>
+      <div class="seg" role="group" aria-label="Filter chapters">
+        <button data-f="all" aria-pressed="true">All</button>
+        <button data-f="e" aria-pressed="false">Essentials</button>
+        <button data-f="hy" aria-pressed="false">High-yield</button>
+        <button data-f="unread" aria-pressed="false">Unread</button>
       </div>
-      <button class="tool-btn" id="toggleSoon">Hide coming soon</button>
-      <button class="tool-btn" id="toggleAll">Expand all</button>
-    </div>
-    <div class="legend">
-      <span><span class="tg e">Essential</span> read first</span>
-      <span><span class="tg c">Core</span> every ICU doctor</span>
-      <span><span class="tg a">Advanced</span> senior / exam depth</span>
-      <span><span class="tg hy">⭐ High-yield</span> frequent in exams</span>
-      <span class="ref">Oh = Oh's Intensive Care Manual chapter · I&amp;R = Irwin &amp; Rippe chapter</span>
+      <label class="sw"><input type="checkbox" id="showSoon" checked/> <span>Show upcoming</span></label>
     </div>
     <div id="idx"></div>
     <div class="empty" id="empty">No chapters match. Try another word or clear the filter.</div>
+    <p class="srcnote">Built from the part structure of <strong>Oh's Intensive Care Manual (2026)</strong> and <strong>Irwin &amp; Rippe</strong>, reordered the way <strong>Marino</strong> teaches: physiology first, then tools, syndromes and systems. Each row shows the matching book chapters. Upcoming chapters are being written in stage order.</p>
   </section>
 
-  <!-- 5. Problem finder -->
-  <section class="sec" id="problems">
-    <div class="sec-h"><div><div class="eyebrow">On shift</div><h2>Start from the problem</h2>
-      <p>At the bedside you meet problems, not chapters. Pick the problem; read the topics in the order listed, first the approach, then the likely causes.</p></div></div>
+  <!-- ═══ ESSENTIAL 15 ═══ -->
+  <section class="panel" id="p-essentials" role="tabpanel" hidden>
+    <div class="ph"><h2>The Essential 15</h2>
+      <p>New to the ICU, or on your first posting? Read these fifteen, in order. Together they cover what you need for the first two weeks of any ICU rotation: how the day runs, how to examine, oxygen and acid–base, fluids and shock, the ventilator, the kidney, comfort and cardiac arrest.</p></div>
+    <div class="cont" id="contBox" hidden></div>
+    <ol class="track" id="trackGrid"></ol>
+    <p class="srcnote">After these, go to the <a href="#course" data-tab="course">full course</a> and read Stage 1 in full, then Stage 3.</p>
+  </section>
+
+  <!-- ═══ ON SHIFT ═══ -->
+  <section class="panel" id="p-shift" role="tabpanel" hidden>
+    <div class="ph"><h2>Start from the problem</h2>
+      <p>At the bedside you meet problems, not chapters. Pick the problem and read the topics in the order listed: the approach first, then the likely causes.</p></div>
     <div class="probs" id="probs"></div>
   </section>
 
-  <!-- 6. Books -->
-  <section class="sec" id="books">
-    <div class="sec-h"><div><div class="eyebrow">Which book, when</div><h2>Using the standard texts</h2>
-      <p>No one reads all of them cover to cover. Use each for what it does best.</p></div></div>
-    <div class="books">
-      <div class="book"><div class="when">1 · Your first book</div><h4>Marino's The ICU Book (5th ed)</h4><p>Physiology-first and readable cover to cover. Read the matching Marino chapter alongside each Stage 1–2 topic. It explains <em>why</em> before <em>what</em>.</p></div>
-      <div class="book"><div class="when">2 · At the bedside</div><h4>Washington Manual of Critical Care</h4><p>Short, algorithmic, pocketable. Use it on shift for the management steps once you understand the physiology.</p></div>
-      <div class="book"><div class="when">3 · The exam standard</div><h4>Oh's Intensive Care Manual (2026)</h4><p>Comprehensive and concise, with the structure this index follows. Read system by system in Stage 2–4 for DrNB, IDCCM, EDIC and NEET-SS.</p></div>
-      <div class="book"><div class="when">4 · The reference</div><h4>Irwin &amp; Rippe's Intensive Care Medicine (9th ed)</h4><p>Encyclopaedic. Look things up rather than read through. Its Section 1 on <strong>procedures</strong> and its <strong>toxicology</strong> chapters are unmatched.</p></div>
-      <div class="book"><div class="when">5 · Always last</div><h4>The current guideline</h4><p>Books lag. After the chapter, check what changed: <a href="guidelines.html">SSC 2026, PADIS, ESICM ARDS, KDIGO 2026, GINA/GOLD 2026, ACC/AHA</a>. Every CritCare topic flags the latest.</p></div>
-    </div>
-  </section>
-
-  <!-- 7. Method + plan -->
-  <section class="sec" id="method">
-    <div class="sec-h"><div><div class="eyebrow">How to study one chapter</div><h2>Five steps, about 90 minutes</h2></div></div>
+  <!-- ═══ HOW TO STUDY ═══ -->
+  <section class="panel" id="p-study" role="tabpanel" hidden>
+    <div class="ph" id="method"><h2>How to study one chapter</h2><p>Five steps, about 90 minutes.</p></div>
     <div class="method">
-      <div class="ms"><b>1 · Overview</b><span>Read the CritCare topic (≈30 min) for the structure and the key numbers.</span></div>
-      <div class="ms"><b>2 · Depth</b><span>Read the matching Marino or Oh's chapter shown in the index.</span></div>
+      <div class="ms"><b>1 · Overview</b><span>Read the CritCare chapter (≈ 20–30 min) for structure and key numbers.</span></div>
+      <div class="ms"><b>2 · Depth</b><span>Read the matching Oh's or Marino chapter shown on the row.</span></div>
       <div class="ms"><b>3 · Update</b><span>Check the latest guideline and the "what changed" box.</span></div>
       <div class="ms"><b>4 · Test</b><span>Do the <a href="mcqs.html">MCQs</a>, <a href="flashcards.html">flashcards</a> and <a href="quick-revision.html">quick revision</a>.</span></div>
-      <div class="ms"><b>5 · Apply</b><span>Find a patient on rounds. Examine them and present the problem using what you read.</span></div>
+      <div class="ms"><b>5 · Apply</b><span>Find a patient on rounds. Examine and present them using what you read.</span></div>
     </div>
 
-    <div class="sec-h" style="margin-top:2.2rem;"><div><div class="eyebrow">A 12-week plan</div><h2>From zero to confident</h2>
-      <p>About one hour a day. Exam candidates can run it twice: first pass for understanding, second pass on high-yield only.</p></div></div>
+    <div class="ph" id="books"><h2>Which book, when</h2><p>No one reads all of them cover to cover. Use each for what it does best.</p></div>
+    <div class="books">
+      <div class="book"><div class="when">1 · Your first book</div><h4>Marino's The ICU Book</h4><p>Physiology-first and readable cover to cover. Pair it with Stages 1–3. It explains <em>why</em> before <em>what</em>.</p></div>
+      <div class="book"><div class="when">2 · At the bedside</div><h4>Washington Manual of Critical Care</h4><p>Short, algorithmic, pocketable. Use it on shift once you understand the physiology.</p></div>
+      <div class="book"><div class="when">3 · The exam standard</div><h4>Oh's Intensive Care Manual (2026)</h4><p>Comprehensive and concise; this course follows its chapters. Read system by system for DrNB, IDCCM, EDIC and NEET-SS.</p></div>
+      <div class="book"><div class="when">4 · The reference</div><h4>Irwin &amp; Rippe's Intensive Care Medicine</h4><p>Encyclopaedic. Look things up rather than read through. Unmatched on procedures and toxicology.</p></div>
+      <div class="book"><div class="when">5 · Always last</div><h4>The current guideline</h4><p>Books lag. After the chapter, check what changed: <a href="guidelines.html">SSC, PADIS, ESICM ARDS, KDIGO, GINA/GOLD</a>.</p></div>
+    </div>
+
+    <div class="ph" id="plan"><h2>A 12-week plan</h2><p>About one hour a day. Exam candidates can run it twice: once for understanding, then high-yield only.</p></div>
     <div class="table-wrap">
       <table class="plan">
         <thead><tr><th>Weeks</th><th>Read</th><th>Goal by the end</th></tr></thead>
         <tbody>
-          <tr><td>1–2</td><td>The Essential 15, then the rest of Stage 1 (Modules 1–4)</td><td>Examine and present an ICU patient; read an ABG; know sedation and ventilator basics</td></tr>
-          <tr><td>3–4</td><td>Module 5 Shock &amp; sepsis · Module 7 Respiratory failure</td><td>Run the first hour of septic shock; set and adjust a ventilator for ARDS</td></tr>
-          <tr><td>5–6</td><td>Module 6 Cardiovascular · Module 8 Kidney</td><td>Manage cardiogenic shock and arrhythmias; decide when to start RRT</td></tr>
-          <tr><td>7–8</td><td>Module 9 Neuro · Module 10 GI &amp; liver</td><td>Protect the injured brain; manage GI bleed, pancreatitis and liver failure</td></tr>
-          <tr><td>9</td><td>Modules 11–13 Infection, endocrine, haematology</td><td>Tropical fevers, DKA, transfusion thresholds, DIC</td></tr>
-          <tr><td>10–11</td><td>Stage 3 (Modules 14–16)</td><td>Poisoning, snakebite, trauma, obstetric critical care</td></tr>
-          <tr><td>12</td><td>Stage 4 (Module 17), then revise high-yield</td><td>Brain death, ethics, evidence appraisal; full MCQ revision</td></tr>
+          <tr><td>1–2</td><td>The Essential 15, then the rest of Stages 0 and 1</td><td>Present an ICU patient; explain hypoxaemia and shock from first principles; read an ABG; prescribe fluids</td></tr>
+          <tr><td>3–4</td><td>Stage 2: the ICU toolkit</td><td>Use monitoring and POCUS; set a ventilator; titrate vasopressors and sedation</td></tr>
+          <tr><td>5–6</td><td>Stage 3: the big syndromes</td><td>Run the first hour of septic shock; ventilate ARDS; post-arrest care; decide on RRT</td></tr>
+          <tr><td>7–9</td><td>Stage 4: organ systems (4A–4H)</td><td>Manage the common respiratory, cardiac, neuro, GI, endocrine and haematological emergencies</td></tr>
+          <tr><td>10–11</td><td>Stage 5: special situations</td><td>Poisoning, envenomation, trauma, the surgical and obstetric patient</td></tr>
+          <tr><td>12</td><td>Stage 6, then revise high-yield</td><td>Brain death, ethics, evidence appraisal; full MCQ revision</td></tr>
         </tbody>
       </table>
     </div>
@@ -330,49 +358,82 @@
 <script>
 (function(){
   // ── Curriculum data ──────────────────────────────────────────────
-  // lvl: e = essential, c = core, a = advanced · hy = exam high-yield · f = page (omit = coming soon)
-  var MIN = /*MINUTES*/{"guideline-massive-transfusion.html":10,"topic-abdominal-compartment.html":10,"topic-acid-base.html":10,"topic-acls-bls.html":10,"topic-acs.html":10,"topic-acute-abdomen.html":10,"topic-adrenal-crisis.html":10,"topic-aki.html":15,"topic-alf.html":10,"topic-anaphylaxis.html":10,"topic-aortic-dissection.html":10,"topic-ards.html":10,"topic-arrhythmias.html":15,"topic-asthma.html":5,"topic-blood-products.html":10,"topic-brain-death.html":10,"topic-cardiogenic-shock.html":10,"topic-clinical-assessment.html":15,"topic-cns-infections.html":10,"topic-copd.html":5,"topic-delirium.html":10,"topic-deterioration-rrs.html":20,"topic-dic-tma.html":10,"topic-difficult-airway.html":15,"topic-ecmo.html":15,"topic-electrolytes.html":10,"topic-endocrine.html":15,"topic-environmental.html":10,"topic-febrile-illness.html":10,"topic-gi.html":15,"topic-haemodynamic-monitoring.html":10,"topic-hypertensive-emergency.html":10,"topic-hyperthermia-syndromes.html":10,"topic-icu-weakness.html":10,"topic-massive-haemoptysis.html":5,"topic-mechanical-ventilation.html":20,"topic-neuro.html":5,"topic-niv-hfnc.html":5,"topic-nutrition.html":10,"topic-obstetric.html":10,"topic-oncologic-emergencies.html":10,"topic-oxygen-delivery.html":5,"topic-pancreatitis.html":15,"topic-pneumonia-vap.html":5,"topic-pneumothorax.html":5,"topic-poisoning.html":10,"topic-pulm-htn-rv-failure.html":5,"topic-pulmonary-embolism.html":5,"topic-refeeding.html":5,"topic-rhabdomyolysis.html":10,"topic-rosc.html":15,"topic-sah.html":10,"topic-sedation.html":15,"topic-sepsis.html":15,"topic-severity-scoring.html":20,"topic-shock.html":10,"topic-snakebite.html":10,"topic-status-epilepticus.html":10,"topic-stroke.html":10,"topic-tamponade.html":10,"topic-tbi.html":15,"topic-thrombocytopenia.html":10,"topic-thyroid-emergencies.html":10,"topic-toxic-alcohols.html":5,"topic-toxicology.html":5,"topic-transfusion.html":10,"topic-transport.html":20,"topic-trauma.html":10,"topic-ttm.html":5,"topic-vasopressors-guide.html":15,"topic-vasopressors.html":5,"topic-weaning.html":5}/*END*/;
+  // l: e = essential, c = core, a = advanced · hy = exam high-yield · f = page (omit = upcoming)
+  var MIN = /*MINUTES*/{"guideline-massive-transfusion.html":10,"topic-abdominal-compartment.html":10,"topic-acid-base.html":10,"topic-acls-bls.html":10,"topic-acs.html":10,"topic-acute-abdomen.html":10,"topic-adrenal-crisis.html":10,"topic-aki.html":15,"topic-alf.html":10,"topic-anaphylaxis.html":10,"topic-aortic-dissection.html":10,"topic-ards.html":10,"topic-arrhythmias.html":15,"topic-asthma.html":5,"topic-blood-products.html":10,"topic-brain-death.html":10,"topic-cardiogenic-shock.html":10,"topic-clinical-assessment.html":15,"topic-cns-infections.html":10,"topic-copd.html":5,"topic-cv-physiology.html":15,"topic-delirium.html":10,"topic-deterioration-rrs.html":20,"topic-dic-tma.html":10,"topic-difficult-airway.html":15,"topic-ecmo.html":15,"topic-electrolytes.html":10,"topic-endocrine.html":15,"topic-environmental.html":10,"topic-febrile-illness.html":10,"topic-fluids.html":20,"topic-gi.html":15,"topic-haemodynamic-monitoring.html":10,"topic-hypertensive-emergency.html":10,"topic-hyperthermia-syndromes.html":10,"topic-icu-day.html":25,"topic-icu-weakness.html":10,"topic-massive-haemoptysis.html":5,"topic-mechanical-ventilation.html":20,"topic-neuro.html":5,"topic-niv-hfnc.html":5,"topic-nutrition.html":10,"topic-obstetric.html":10,"topic-oncologic-emergencies.html":10,"topic-oxygen-delivery.html":5,"topic-pancreatitis.html":15,"topic-pharmacokinetics.html":20,"topic-pneumonia-vap.html":5,"topic-pneumothorax.html":5,"topic-poisoning.html":10,"topic-pulm-htn-rv-failure.html":5,"topic-pulmonary-embolism.html":5,"topic-refeeding.html":5,"topic-resp-physiology.html":25,"topic-rhabdomyolysis.html":10,"topic-rosc.html":15,"topic-sah.html":10,"topic-sedation.html":15,"topic-sepsis.html":15,"topic-severity-scoring.html":20,"topic-shock.html":10,"topic-snakebite.html":10,"topic-status-epilepticus.html":10,"topic-stroke.html":10,"topic-tamponade.html":10,"topic-tbi.html":15,"topic-thrombocytopenia.html":10,"topic-thyroid-emergencies.html":10,"topic-toxic-alcohols.html":5,"topic-toxicology.html":5,"topic-transfusion.html":10,"topic-transport.html":20,"topic-trauma.html":10,"topic-ttm.html":5,"topic-vasopressors-guide.html":15,"topic-vasopressors.html":5,"topic-weaning.html":5}/*END*/;
   var STAGES = [
-    {n:1, key:'st1', title:'Foundations', blurb:'How to assess a critically ill patient, the physiology everything rests on, resuscitation, and daily ICU care.', rule:'Read fully, in order'},
-    {n:2, key:'st2', title:'Core organ systems', blurb:'Shock, heart, lungs, kidney, brain, gut, infection, endocrine and blood: the bulk of ICU work.', rule:'Shock & respiratory first'},
-    {n:3, key:'st3', title:'Special situations', blurb:'Poisoning and envenomation, environment, trauma, surgery, pregnancy and other special populations.', rule:'After Stage 2'},
-    {n:4, key:'st4', title:'Beyond the bedside', blurb:'Brain death, ethics and palliation, evidence and trials, ICU organisation and life after ICU.', rule:'Senior & exam level'}
+    {n:0, title:'Approach', short:'Approach', blurb:'How to assess, prioritise and move a critically ill patient, and how the ICU day runs.'},
+    {n:1, title:'Foundations', short:'Foundations', blurb:'The physiology and pharmacology every later chapter assumes you know.'},
+    {n:2, title:'The ICU toolkit', short:'Toolkit', blurb:'Monitoring, imaging, the airway and ventilator, drugs and daily care: the tools you use on every patient.'},
+    {n:3, title:'The big syndromes', short:'Syndromes', blurb:'Shock, sepsis, respiratory failure, cardiac arrest and AKI: the reasons most patients are in your ICU.'},
+    {n:4, title:'Organ systems', short:'Systems', blurb:'System by system, the conditions you will meet; read in any order once Stage 3 is done.'},
+    {n:5, title:'Special situations', short:'Special', blurb:'Poisoning, envenomation, trauma, surgery, pregnancy, children and other special populations.'},
+    {n:6, title:'Beyond the bedside', short:'Beyond', blurb:'Death and dying, ethics, evidence, safety and the ICU as a system.'}
   ];
   var MODS = [
-    {s:1, t:'Approach to the critically ill patient', why:'How to examine, prioritise and quantify severity before treating anything.', ch:[
+    {s:0, c:'0', t:'The approach to the critically ill patient', why:'Examine, recognise deterioration, quantify severity, transport safely, and run the day.', ch:[
       {t:'Clinical assessment of the critically ill patient', f:'topic-clinical-assessment.html', l:'e', hy:1, oh:'9', ir:'27'},
-      {t:'Severity scoring & outcome prediction', f:'topic-severity-scoring.html', l:'c', hy:1, oh:'10'},
       {t:'Recognising deterioration & rapid response systems', f:'topic-deterioration-rrs.html', l:'c', hy:1, oh:'2'},
-      {t:'Transport of the critically ill', f:'topic-transport.html', l:'c', oh:'7'}]},
-    {s:1, t:'Applied physiology: oxygen, circulation & acid–base', why:'The physiology every later chapter assumes you know.', ch:[
+      {t:'Severity scoring & outcome prediction', f:'topic-severity-scoring.html', l:'c', hy:1, oh:'10'},
+      {t:'Transport of the critically ill', f:'topic-transport.html', l:'c', oh:'7'},
+      {t:'The ICU day: ward round, handover & FAST HUGS BID', f:'topic-icu-day.html', l:'e', hy:1, oh:'3–5'}]},
+
+    {s:1, c:'1', t:'Applied physiology & pharmacology', why:'Gas exchange, the circulation, oxygen, water, acid–base and how drugs behave in the critically ill.', ch:[
+      {t:'Respiratory physiology at the bedside', f:'topic-resp-physiology.html', l:'e', hy:1, oh:'36'},
+      {t:'Cardiovascular physiology & heart–lung interactions', f:'topic-cv-physiology.html', l:'e', hy:1, oh:'23'},
       {t:'Oxygen delivery & tissue oxygenation (DO₂/VO₂)', f:'topic-oxygen-delivery.html', l:'e', hy:1, oh:'23, 41'},
+      {t:'Body water, sodium & fluid therapy', f:'topic-fluids.html', l:'e', hy:1, oh:'58'},
       {t:'Acid–base disorders: 6-step interpretation', f:'topic-acid-base.html', l:'e', hy:1, oh:'57', ir:'198'},
       {t:'Electrolyte emergencies: Na, K, Ca, Mg, PO₄', f:'topic-electrolytes.html', l:'e', hy:1, oh:'58', ir:'199, 140'},
-      {t:'Haemodynamic monitoring & fluid responsiveness', f:'topic-haemodynamic-monitoring.html', l:'e', hy:1, oh:'24', ir:'19, 28'},
-      {t:'Fluid therapy: crystalloids, colloids & balanced solutions', l:'c', hy:1, oh:'58'},
-      {t:'Echocardiography & point-of-care ultrasound in ICU', l:'c', hy:1, oh:'25, 40', ir:'1, 16'}],
+      {t:'Pharmacokinetics & drug dosing in critical illness', f:'topic-pharmacokinetics.html', l:'c', hy:1, oh:'119', ir:'203'},
+      {t:'The host response: inflammation, immunity & coagulation', l:'a', oh:'15, 16'}],
       also:[['ABG Analyser','abg-calculator.html']]},
-    {s:1, t:'Resuscitation & the airway', why:'Cardiac arrest, the hours after it, and securing the airway.', ch:[
-      {t:'ACLS & BLS: cardiac arrest algorithm (AHA 2025)', f:'topic-acls-bls.html', l:'e', hy:1, oh:'30', ir:'14, 15'},
-      {t:'Post-cardiac arrest care (ROSC)', f:'topic-rosc.html', l:'e', hy:1, oh:'30', ir:'195'},
-      {t:'Targeted temperature management (TTM2)', f:'topic-ttm.html', l:'c', hy:1, oh:'30', ir:'195'},
-      {t:'Difficult airway: DAS 2025 & AIDAA 2025', f:'topic-difficult-airway.html', l:'e', hy:1, oh:'44', ir:'8, 9'}]},
-    {s:1, t:'Daily ICU care: comfort, nutrition & prevention', why:'What every patient needs every day (the FAST HUGS BID of ICU care).', ch:[
+
+    {s:2, c:'2A', t:'Monitoring & imaging', why:'Reading the patient through the monitor, the probe and the film.', ch:[
+      {t:'Haemodynamic monitoring & fluid responsiveness', f:'topic-haemodynamic-monitoring.html', l:'e', hy:1, oh:'24', ir:'19, 28'},
+      {t:'Echocardiography & point-of-care ultrasound', l:'c', hy:1, oh:'25, 40', ir:'1, 16'},
+      {t:'Respiratory monitoring: ABG, capnography & ventilator waveforms', l:'c', hy:1, oh:'38, 39', ir:'29'},
+      {t:'Chest imaging: X-ray, CT & lung ultrasound', l:'c', oh:'40', ir:'11, 179'}]},
+    {s:2, c:'2B', t:'Oxygen, airway & ventilation', why:'From the nasal cannula to the ventilator, and back off it.', ch:[
+      {t:'Oxygen therapy: devices, targets & toxicity', l:'c', hy:1, oh:'41'},
+      {t:'Difficult airway: DAS 2025 & AIDAA 2025', f:'topic-difficult-airway.html', l:'e', hy:1, oh:'44', ir:'8, 9'},
+      {t:'Mechanical ventilation: the complete guide', f:'topic-mechanical-ventilation.html', l:'e', hy:1, oh:'42', ir:'166'},
+      {t:'NIV & high-flow nasal cannula', f:'topic-niv-hfnc.html', l:'e', hy:1, oh:'43', ir:'167'},
+      {t:'Weaning & extubation: SBT, RSBI, cuff leak', f:'topic-weaning.html', l:'c', hy:1, oh:'42', ir:'168'},
+      {t:'Tracheostomy: timing, technique & care', l:'c', hy:1, oh:'44', ir:'10'}]},
+    {s:2, c:'2C', t:'Drugs & daily care', why:'Vasoactive drugs, comfort, nutrition and blood: what every patient needs every day.', ch:[
+      {t:'Vasopressors & inotropes', f:'topic-vasopressors.html', l:'e', hy:1, oh:'26', ir:'191'},
+      {t:'Vasopressor dilution & dosing guide', f:'topic-vasopressors-guide.html', l:'c', oh:'26'},
       {t:'Sedation & analgesia', f:'topic-sedation.html', l:'e', hy:1, oh:'120', ir:'3, 157'},
       {t:'ICU delirium: CAM-ICU, PADIS & ABCDEF', f:'topic-delirium.html', l:'e', hy:1, oh:'65', ir:'147'},
       {t:'Nutrition in critical illness', f:'topic-nutrition.html', l:'c', hy:1, oh:'51', ir:'213, 214'},
       {t:'Refeeding syndrome', f:'topic-refeeding.html', l:'c', oh:'51'},
-      {t:'Blood & blood products', f:'topic-blood-products.html', l:'c', hy:1, oh:'112', ir:'88'},
-      {t:'Healthcare-associated infection & antimicrobial stewardship', l:'c', hy:1, oh:'18, 20', ir:'71, 72'},
-      {t:'Pharmacokinetics & drug dosing in critical illness', l:'a', oh:'119', ir:'203'}]},
+      {t:'Blood & blood products', f:'topic-blood-products.html', l:'c', hy:1, oh:'112', ir:'88'}]},
+    {s:2, c:'2D', t:'Procedures', why:'The lines, drains and needles of ICU life.', ch:[
+      {t:'Core ICU procedures: central & arterial lines, ICD, LP, paracentesis', l:'c', hy:1, ir:'2–7, 12, 13'}]},
 
-    {s:2, t:'Shock, sepsis & vasoactive drugs', why:'The commonest reason patients are in your ICU.', ch:[
+    {s:3, c:'3', t:'The big syndromes', why:'Recognise early, resuscitate well, and support the failing organs.', ch:[
       {t:'Shock: classification & approach', f:'topic-shock.html', l:'e', hy:1, oh:'23', ir:'191'},
       {t:'Sepsis & septic shock (SSC 2026)', f:'topic-sepsis.html', l:'e', hy:1, oh:'15', ir:'38'},
-      {t:'Vasopressors & inotropes', f:'topic-vasopressors.html', l:'e', hy:1, oh:'26', ir:'191'},
-      {t:'Vasopressor dilution & dosing guide', f:'topic-vasopressors-guide.html', l:'c', oh:'26'},
-      {t:'Multi-organ dysfunction syndrome', l:'c', hy:1, oh:'16', ir:'39'}]},
-    {s:2, t:'Cardiovascular critical care', why:'The failing heart, the great vessels and the pulmonary circulation.', ch:[
+      {t:'Multi-organ dysfunction syndrome', l:'c', hy:1, oh:'16', ir:'39'},
+      {t:'Acute respiratory failure: an approach', l:'e', hy:1, oh:'36'},
+      {t:'ARDS', f:'topic-ards.html', l:'e', hy:1, oh:'37', ir:'163'},
+      {t:'ACLS & BLS: cardiac arrest (AHA 2025)', f:'topic-acls-bls.html', l:'e', hy:1, oh:'30', ir:'14, 15'},
+      {t:'Post-cardiac arrest care (ROSC)', f:'topic-rosc.html', l:'e', hy:1, oh:'30', ir:'195'},
+      {t:'Targeted temperature management (TTM2)', f:'topic-ttm.html', l:'c', hy:1, oh:'30', ir:'195'},
+      {t:'Acute kidney injury: KDIGO, causes & management', f:'topic-aki.html', l:'e', hy:1, oh:'55', ir:'200'},
+      {t:'Renal replacement therapy: modes, dose, anticoagulation', l:'c', hy:1, oh:'56', ir:'201'}]},
+
+    {s:4, c:'4A', t:'Respiratory', why:'Infection, obstruction, air and blood in the chest, and extracorporeal support.', ch:[
+      {t:'Pneumonia, HAP & VAP', f:'topic-pneumonia-vap.html', l:'c', hy:1, oh:'48', ir:'181'},
+      {t:'Acute severe asthma', f:'topic-asthma.html', l:'c', hy:1, oh:'46', ir:'172'},
+      {t:'COPD exacerbation', f:'topic-copd.html', l:'c', hy:1, oh:'47', ir:'173'},
+      {t:'Pneumothorax', f:'topic-pneumothorax.html', l:'c', ir:'176'},
+      {t:'Massive haemoptysis', f:'topic-massive-haemoptysis.html', l:'a', ir:'175'},
+      {t:'ECMO: VV & VA', f:'topic-ecmo.html', l:'a', hy:1, oh:'50'},
+      {t:'Severe viral pneumonia & COVID-19', l:'c', oh:'49'},
+      {t:'Upper airway obstruction', l:'c', hy:1, oh:'45'},
+      {t:'Diffuse alveolar haemorrhage & ILD in the ICU', l:'a'}]},
+    {s:4, c:'4B', t:'Cardiovascular', why:'The failing heart, the great vessels and the pulmonary circulation.', ch:[
       {t:'Acute coronary syndromes', f:'topic-acs.html', l:'c', hy:1, oh:'29', ir:'187, 188'},
       {t:'Cardiogenic shock & acute heart failure', f:'topic-cardiogenic-shock.html', l:'c', hy:1, oh:'33, 28', ir:'190, 192'},
       {t:'Arrhythmias in the ICU', f:'topic-arrhythmias.html', l:'c', hy:1, oh:'31', ir:'196'},
@@ -381,27 +442,16 @@
       {t:'Cardiac tamponade & pericardial disease', f:'topic-tamponade.html', l:'c', hy:1, ir:'17'},
       {t:'Pulmonary embolism', f:'topic-pulmonary-embolism.html', l:'c', hy:1, oh:'45', ir:'91'},
       {t:'Pulmonary hypertension & acute RV failure', f:'topic-pulm-htn-rv-failure.html', l:'a', oh:'33', ir:'174'},
-      {t:'Mechanical circulatory support & cardiac pacing', l:'a', oh:'28, 32', ir:'192, 18'},
+      {t:'Cardiac pacing in the ICU', l:'a', oh:'32', ir:'18'},
+      {t:'Mechanical circulatory support: IABP, Impella, VA-ECMO', l:'a', oh:'28', ir:'192'},
       {t:'Valvular heart disease & infective endocarditis', l:'a', oh:'34', ir:'193, 77'}]},
-    {s:2, t:'Respiratory failure & mechanical ventilation', why:'Oxygenation, ventilation and getting patients off the ventilator.', ch:[
-      {t:'Mechanical ventilation: the complete guide', f:'topic-mechanical-ventilation.html', l:'e', hy:1, oh:'42', ir:'166'},
-      {t:'NIV & high-flow nasal cannula', f:'topic-niv-hfnc.html', l:'e', hy:1, oh:'43', ir:'167'},
-      {t:'ARDS', f:'topic-ards.html', l:'e', hy:1, oh:'37', ir:'163'},
-      {t:'Weaning & extubation: SBT, RSBI, cuff leak', f:'topic-weaning.html', l:'c', hy:1, oh:'42', ir:'168'},
-      {t:'Acute severe asthma', f:'topic-asthma.html', l:'c', hy:1, oh:'46', ir:'172'},
-      {t:'COPD exacerbation', f:'topic-copd.html', l:'c', hy:1, oh:'47', ir:'173'},
-      {t:'Pneumonia, HAP & VAP', f:'topic-pneumonia-vap.html', l:'c', hy:1, oh:'48', ir:'181'},
-      {t:'Pneumothorax', f:'topic-pneumothorax.html', l:'c', ir:'176'},
-      {t:'Massive haemoptysis', f:'topic-massive-haemoptysis.html', l:'a', ir:'175'},
-      {t:'ECMO: VV & VA', f:'topic-ecmo.html', l:'a', hy:1, oh:'50'},
-      {t:'Respiratory monitoring & ventilator waveforms', l:'c', hy:1, oh:'38, 39', ir:'29'},
-      {t:'Chest imaging & lung ultrasound', l:'c', oh:'40', ir:'11, 179'}]},
-    {s:2, t:'The kidney', why:'Injury, support and the compartment you forget to measure.', ch:[
-      {t:'AKI & renal replacement therapy', f:'topic-aki.html', l:'e', hy:1, oh:'55, 56', ir:'200, 201'},
+    {s:4, c:'4C', t:'Renal & metabolic', why:'Muscle, pressure, sodium and the kidney–organ crosstalk.', ch:[
       {t:'Rhabdomyolysis & crush syndrome', f:'topic-rhabdomyolysis.html', l:'c'},
-      {t:'Abdominal compartment syndrome', f:'topic-abdominal-compartment.html', l:'c', hy:1, ir:'51'}],
+      {t:'Abdominal compartment syndrome', f:'topic-abdominal-compartment.html', l:'c', hy:1, ir:'51'},
+      {t:'Dysnatraemias: a deeper look at Na⁺ and water', l:'c', hy:1, oh:'58'},
+      {t:'Hepatorenal & cardiorenal syndromes', l:'a', oh:'54, 55'}],
       also:[['Acid–base','topic-acid-base.html'],['Electrolytes','topic-electrolytes.html']]},
-    {s:2, t:'Neurocritical care', why:'Protecting the injured brain and the patient who will not wake.', ch:[
+    {s:4, c:'4D', t:'Neurocritical care', why:'Protecting the injured brain and the patient who will not wake.', ch:[
       {t:'Neurocritical care: ICP, CPP & brain protection', f:'topic-neuro.html', l:'c', hy:1, oh:'60', ir:'30'},
       {t:'Status epilepticus', f:'topic-status-epilepticus.html', l:'e', hy:1, oh:'61', ir:'151'},
       {t:'Head injury & TBI', f:'topic-tbi.html', l:'c', hy:1, oh:'78', ir:'40'},
@@ -409,31 +459,41 @@
       {t:'Subarachnoid haemorrhage', f:'topic-sah.html', l:'c', hy:1, oh:'62', ir:'150'},
       {t:'CNS infections: meningitis & encephalitis', f:'topic-cns-infections.html', l:'c', hy:1, oh:'63', ir:'80'},
       {t:'ICU-acquired weakness, GBS & myasthenia', f:'topic-icu-weakness.html', l:'c', hy:1, oh:'66, 67', ir:'152–154'},
-      {t:'Disorders of consciousness & neuromonitoring', l:'c', oh:'59, 64', ir:'145, 146'}]},
-    {s:2, t:'GI & liver', why:'Bleeding, inflammation and liver failure.', ch:[
+      {t:'Coma & disorders of consciousness', l:'c', hy:1, oh:'59', ir:'145'},
+      {t:'Intracerebral haemorrhage', l:'c', hy:1, oh:'62', ir:'150'},
+      {t:'Neuromonitoring: ICP, EEG, TCD, PbtO₂', l:'a', oh:'64', ir:'146'}]},
+    {s:4, c:'4E', t:'Infection', why:'Antibiotics done well, resistant organisms, and the infections common in Indian ICUs.', ch:[
+      {t:'Tropical fevers: dengue, malaria, scrub typhus, leptospirosis', f:'topic-febrile-illness.html', l:'e', hy:1, oh:'21'},
+      {t:'Antimicrobial principles & stewardship', l:'c', hy:1, oh:'17, 18', ir:'72'},
+      {t:'Healthcare-associated infection & MDR organisms', l:'c', hy:1, oh:'20', ir:'71'},
+      {t:'Fungal infection in the ICU', l:'a', hy:1, oh:'19'},
+      {t:'Necrotising soft-tissue infection', l:'c', hy:1, oh:'22', ir:'48'},
+      {t:'Tuberculosis & HIV in the ICU', l:'a', ir:'75, 81'},
+      {t:'Tetanus', l:'c', hy:1}],
+      also:[['Sepsis','topic-sepsis.html'],['Pneumonia & VAP','topic-pneumonia-vap.html'],['CNS infections','topic-cns-infections.html']]},
+    {s:4, c:'4F', t:'GI & liver', why:'Bleeding, inflammation and the failing liver.', ch:[
       {t:'GI bleeding & GI emergencies', f:'topic-gi.html', l:'c', hy:1, oh:'52', ir:'204'},
       {t:'Severe acute pancreatitis', f:'topic-pancreatitis.html', l:'c', hy:1, oh:'53', ir:'210'},
       {t:'Acute liver failure', f:'topic-alf.html', l:'c', hy:1, oh:'54', ir:'208'},
-      {t:'The acute abdomen in ICU', f:'topic-acute-abdomen.html', l:'c', ir:'50'}]},
-    {s:2, t:'Infection in the ICU', why:'Infections that are common in Indian ICUs, and those you cannot afford to miss.', ch:[
-      {t:'Tropical fevers: dengue, malaria, scrub typhus, leptospirosis', f:'topic-febrile-illness.html', l:'e', hy:1, oh:'21'},
-      {t:'Severe soft-tissue infections & necrotising fasciitis', l:'c', hy:1, oh:'22', ir:'48'},
-      {t:'Fungal infection in the ICU', l:'a', oh:'19'},
-      {t:'Tuberculosis & HIV in the ICU', l:'a', ir:'75, 81'}],
-      also:[['Sepsis','topic-sepsis.html'],['Pneumonia & VAP','topic-pneumonia-vap.html'],['CNS infections','topic-cns-infections.html']]},
-    {s:2, t:'Endocrine & metabolic', why:'Hormonal crises that present as something else.', ch:[
+      {t:'The acute abdomen in ICU', f:'topic-acute-abdomen.html', l:'c', ir:'50'},
+      {t:'Acute-on-chronic liver failure', l:'c', hy:1, oh:'54', ir:'208'}]},
+    {s:4, c:'4G', t:'Endocrine', why:'Hormonal crises that present as something else.', ch:[
       {t:'DKA, HHS & endocrine emergencies', f:'topic-endocrine.html', l:'e', hy:1, oh:'68', ir:'137'},
       {t:'Thyroid storm & myxoedema coma', f:'topic-thyroid-emergencies.html', l:'c', hy:1, oh:'70', ir:'141, 142'},
       {t:'Adrenal crisis & CIRCI', f:'topic-adrenal-crisis.html', l:'c', hy:1, oh:'71', ir:'139'},
-      {t:'Glycaemic control & polyuria (diabetes insipidus)', l:'c', oh:'68, 69', ir:'136'}]},
-    {s:2, t:'Haematology & oncology', why:'Transfusion, coagulation and the cancer patient in ICU.', ch:[
+      {t:'Glycaemic control in the ICU', l:'c', hy:1, oh:'68', ir:'136'},
+      {t:'Diabetes insipidus & SIADH', l:'c', hy:1, oh:'69'}]},
+    {s:4, c:'4H', t:'Haematology & oncology', why:'Transfusion, clotting and the patient with cancer.', ch:[
       {t:'Transfusion & coagulopathy in the ICU', f:'topic-transfusion.html', l:'c', hy:1, oh:'112, 113', ir:'87, 88'},
       {t:'Massive transfusion protocol', f:'guideline-massive-transfusion.html', l:'c', hy:1, oh:'112'},
       {t:'DIC & thrombotic microangiopathies (TTP/HUS)', f:'topic-dic-tma.html', l:'c', hy:1, oh:'113', ir:'87'},
       {t:'Thrombocytopenia & HIT', f:'topic-thrombocytopenia.html', l:'c', hy:1, ir:'90'},
-      {t:'Oncologic emergencies', f:'topic-oncologic-emergencies.html', l:'a', oh:'86, 114', ir:'94'}]},
+      {t:'Oncologic emergencies', f:'topic-oncologic-emergencies.html', l:'a', oh:'86, 114', ir:'94'},
+      {t:'Anticoagulation & VTE prophylaxis', l:'c', hy:1, oh:'113', ir:'91'},
+      {t:'Haematological malignancy & neutropenic sepsis', l:'a', oh:'114', ir:'93'},
+      {t:'Plasma exchange & IVIG', l:'a', oh:'115'}]},
 
-    {s:3, t:'Toxicology, envenomation & environment', why:'Poisoning and snakebite are bread-and-butter ICU work in India.', ch:[
+    {s:5, c:'5A', t:'Toxicology, envenomation & environment', why:'Bread-and-butter ICU work in India.', ch:[
       {t:'Acute poisoning: toxidromes, decontamination, antidotes', f:'topic-poisoning.html', l:'e', hy:1, oh:'101', ir:'96, 124'},
       {t:'Toxicology in the ICU', f:'topic-toxicology.html', l:'c', oh:'101'},
       {t:'Snakebite: ASV, 20-WBCT', f:'topic-snakebite.html', l:'e', hy:1, oh:'106', ir:'123'},
@@ -441,40 +501,60 @@
       {t:'Anaphylaxis', f:'topic-anaphylaxis.html', l:'e', hy:1, oh:'109', ir:'68'},
       {t:'Heat stroke, hypothermia & drowning', f:'topic-environmental.html', l:'c', hy:1, oh:'102, 104', ir:'171, 184, 185'},
       {t:'Hyperthermia syndromes: NMS, serotonin syndrome, MH', f:'topic-hyperthermia-syndromes.html', l:'c', hy:1, oh:'104', ir:'185'},
-      {t:'Burns', l:'c', hy:1, oh:'103', ir:'45'}]},
-    {s:3, t:'Trauma & the surgical patient', why:'The injured patient and the patient after major surgery.', ch:[
+      {t:'Organophosphate & carbamate poisoning', l:'e', hy:1, oh:'101', ir:'116'},
+      {t:'Aluminium phosphide & paraquat poisoning', l:'c', hy:1},
+      {t:'Scorpion sting', l:'c', hy:1},
+      {t:'Burns', l:'c', hy:1, oh:'103', ir:'45'},
+      {t:'Electrical injury & lightning', l:'a', ir:'186'}]},
+    {s:5, c:'5B', t:'Trauma', why:'The injured patient after the primary survey.', ch:[
       {t:'Trauma: primary survey & damage-control resuscitation', f:'topic-trauma.html', l:'c', hy:1, oh:'77', ir:'36, 37'},
-      {t:'Chest, spinal & abdominopelvic injuries', l:'a', oh:'80–82', ir:'41–43'},
-      {t:'The high-risk & post-operative surgical patient', l:'a', oh:'72–76', ir:'46'}],
+      {t:'Chest trauma', l:'c', hy:1, oh:'81', ir:'41'},
+      {t:'Spinal cord injury', l:'c', hy:1, oh:'80', ir:'42'},
+      {t:'Abdominal & pelvic trauma', l:'a', oh:'82', ir:'43'}],
       also:[['Head injury & TBI','topic-tbi.html'],['Massive transfusion','guideline-massive-transfusion.html']]},
-    {s:3, t:'Special populations', why:'Pregnancy, children, the elderly and the immunocompromised.', ch:[
-      {t:'Obstetric critical care: eclampsia, PPH, AFE', f:'topic-obstetric.html', l:'c', hy:1, oh:'88, 89', ir:'52, 164'},
-      {t:'The elderly, the obese & the immunocompromised', l:'a', oh:'83–85'},
-      {t:'Paediatric critical care essentials', l:'a', oh:'90–100'},
-      {t:'Transplantation & the organ donor', l:'a', oh:'115–118', ir:'55–62'}]},
+    {s:5, c:'5C', t:'The perioperative patient', why:'High-risk surgery and the post-operative ICU.', ch:[
+      {t:'The high-risk surgical patient', l:'c', hy:1, oh:'72', ir:'46'},
+      {t:'Cardiac surgical critical care', l:'a', oh:'73'},
+      {t:'After thoracic, neuro & major abdominal surgery', l:'a', oh:'74–76'}]},
+    {s:5, c:'5D', t:'Obstetric critical care', why:'Two patients at once.', ch:[
+      {t:'Obstetric critical care: an overview', f:'topic-obstetric.html', l:'c', hy:1, oh:'88, 89', ir:'52, 164'},
+      {t:'Pre-eclampsia, eclampsia & HELLP', l:'c', hy:1, oh:'88'},
+      {t:'Obstetric haemorrhage & amniotic fluid embolism', l:'c', hy:1, oh:'89'}]},
+    {s:5, c:'5E', t:'Special populations', why:'Age, size and immunity change everything.', ch:[
+      {t:'The elderly & frail patient', l:'a', oh:'83'},
+      {t:'The obese patient', l:'a', oh:'84'},
+      {t:'The immunocompromised & cancer patient', l:'a', oh:'85, 86'},
+      {t:'Rheumatological emergencies in the ICU', l:'a', ir:'85'}]},
+    {s:5, c:'5F', t:'Transplantation', why:'Before and after the organ.', ch:[
+      {t:'Organ donation & donor management', l:'a', hy:1, oh:'117', ir:'55'},
+      {t:'The transplant recipient in the ICU', l:'a', oh:'116, 118', ir:'56–62'}]},
+    {s:5, c:'5G', t:'Paediatrics', why:'For adult intensivists who meet children.', ch:[
+      {t:'Paediatric critical care essentials', l:'a', hy:1, oh:'90–100'}]},
 
-    {s:4, t:'Ethics, end of life & the ICU system', why:'Decisions about life and death, the evidence base, and the unit itself.', ch:[
+    {s:6, c:'6', t:'Beyond the bedside', why:'Decisions about life and death, the evidence base, and the unit itself.', ch:[
+      {t:'Ethics & medico-legal issues (with Indian law)', l:'c', hy:1, oh:'12'},
+      {t:'Palliative care & family communication', l:'c', hy:1, oh:'13', ir:'32, 33'},
       {t:'Brain (brainstem) death determination', f:'topic-brain-death.html', l:'c', hy:1, oh:'14', ir:'55'},
-      {t:'Ethics, treatment limitation & palliative care', l:'c', hy:1, oh:'12, 13', ir:'32, 33'},
       {t:'Clinical trials & critical appraisal', l:'c', hy:1, oh:'11'},
-      {t:'Life after ICU: post-intensive care syndrome', l:'c', oh:'8'},
-      {t:'ICU design, organisation, teams & safety', l:'a', oh:'1, 3–5', ir:'130, 131, 133'},
-      {t:'Pandemic & major incident planning', l:'a', oh:'6', ir:'126'}]}
+      {t:'Quality, safety & care bundles', l:'c', hy:1, oh:'4', ir:'133'},
+      {t:'ICU design, staffing & teams', l:'a', oh:'1, 3', ir:'130, 131'},
+      {t:'Pandemic & major incident planning', l:'a', oh:'6', ir:'126'},
+      {t:'Life after ICU: post-intensive care syndrome', l:'c', oh:'8'}]}
   ];
-  var ESSENTIAL = ['topic-clinical-assessment.html','topic-oxygen-delivery.html','topic-acid-base.html','topic-electrolytes.html',
-    'topic-shock.html','topic-sepsis.html','topic-vasopressors.html','topic-haemodynamic-monitoring.html',
-    'topic-mechanical-ventilation.html','topic-niv-hfnc.html','topic-ards.html','topic-aki.html',
-    'topic-sedation.html','topic-delirium.html','topic-acls-bls.html'];
+  var ESSENTIAL = ['topic-icu-day.html','topic-clinical-assessment.html','topic-oxygen-delivery.html','topic-acid-base.html','topic-fluids.html',
+    'topic-shock.html','topic-sepsis.html','topic-vasopressors.html','topic-mechanical-ventilation.html','topic-niv-hfnc.html',
+    'topic-ards.html','topic-aki.html','topic-sedation.html','topic-delirium.html','topic-acls-bls.html'];
   var PROBLEMS = [
-    ['🩸','Hypotension / shock',[['Shock: the approach','topic-shock.html'],['Fluid responsiveness','topic-haemodynamic-monitoring.html'],['Sepsis & septic shock','topic-sepsis.html'],['Vasopressors','topic-vasopressors.html']]],
-    ['🫁','Hypoxaemia / breathless',[['Oxygen delivery','topic-oxygen-delivery.html'],['NIV & HFNC','topic-niv-hfnc.html'],['ARDS','topic-ards.html'],['Pulmonary embolism','topic-pulmonary-embolism.html'],['Pneumothorax','topic-pneumothorax.html']]],
+    ['🩸','Hypotension / shock',[['Shock: the approach','topic-shock.html'],['Fluid responsiveness','topic-haemodynamic-monitoring.html'],['Fluid therapy','topic-fluids.html'],['Sepsis & septic shock','topic-sepsis.html'],['Vasopressors','topic-vasopressors.html']]],
+    ['🫁','Hypoxaemia / breathless',[['The five causes of hypoxaemia','topic-resp-physiology.html'],['Oxygen delivery','topic-oxygen-delivery.html'],['NIV & HFNC','topic-niv-hfnc.html'],['ARDS','topic-ards.html'],['Pulmonary embolism','topic-pulmonary-embolism.html'],['Pneumothorax','topic-pneumothorax.html']]],
     ['🧠','Not waking up / altered sensorium',[['Clinical assessment: neuro exam','topic-clinical-assessment.html#s4'],['Neurocritical care','topic-neuro.html'],['Status epilepticus','topic-status-epilepticus.html'],['Delirium','topic-delirium.html'],['Poisoning','topic-poisoning.html']]],
     ['⚡','Cardiac arrest & after',[['ACLS & BLS','topic-acls-bls.html'],['Post-arrest care (ROSC)','topic-rosc.html'],['TTM','topic-ttm.html']]],
     ['💓','Chest pain / arrhythmia',[['Acute coronary syndromes','topic-acs.html'],['Arrhythmias','topic-arrhythmias.html'],['Aortic dissection','topic-aortic-dissection.html'],['Tamponade','topic-tamponade.html']]],
-    ['🫘','Low urine output / rising creatinine',[['AKI & RRT','topic-aki.html'],['Rhabdomyolysis','topic-rhabdomyolysis.html'],['Abdominal compartment','topic-abdominal-compartment.html']]],
-    ['🧪','Deranged ABG or electrolytes',[['Acid–base: 6 steps','topic-acid-base.html'],['Electrolyte emergencies','topic-electrolytes.html'],['ABG Analyser','abg-calculator.html']]],
+    ['🫘','Low urine output / rising creatinine',[['AKI & RRT','topic-aki.html'],['Fluid therapy & de-resuscitation','topic-fluids.html#s9'],['Rhabdomyolysis','topic-rhabdomyolysis.html'],['Abdominal compartment','topic-abdominal-compartment.html']]],
+    ['🧪','Deranged ABG or electrolytes',[['Acid–base: 6 steps','topic-acid-base.html'],['Electrolyte emergencies','topic-electrolytes.html'],['Body water & sodium','topic-fluids.html'],['ABG Analyser','abg-calculator.html']]],
     ['🩹','Bleeding / low platelets',[['Transfusion & coagulopathy','topic-transfusion.html'],['GI bleeding','topic-gi.html'],['DIC & TMA','topic-dic-tma.html'],['Thrombocytopenia & HIT','topic-thrombocytopenia.html']]],
     ['🌡️','Fever in the ICU',[['Sepsis','topic-sepsis.html'],['Tropical fevers','topic-febrile-illness.html'],['Pneumonia & VAP','topic-pneumonia-vap.html'],['Hyperthermia syndromes','topic-hyperthermia-syndromes.html']]],
+    ['💊','Drug dosing question',[['Pharmacokinetics & dosing','topic-pharmacokinetics.html'],['Vasopressor dilution guide','topic-vasopressors-guide.html'],['Drug reference','drug-reference.html']]],
     ['☠️','Poisoning / bite / sting',[['Acute poisoning','topic-poisoning.html'],['Snakebite','topic-snakebite.html'],['Toxic alcohols','topic-toxic-alcohols.html'],['Anaphylaxis','topic-anaphylaxis.html']]],
     ['🍬','Sugar or hormone crisis',[['DKA & HHS','topic-endocrine.html'],['Thyroid emergencies','topic-thyroid-emergencies.html'],['Adrenal crisis','topic-adrenal-crisis.html']]],
     ['😮‍💨','Failing to wean',[['Weaning & extubation','topic-weaning.html'],['ICU-acquired weakness','topic-icu-weakness.html'],['Delirium','topic-delirium.html'],['Nutrition','topic-nutrition.html']]]
@@ -483,71 +563,100 @@
   // ── helpers ─────────────────────────────────────────────────────
   function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
   function prog(){try{return JSON.parse(localStorage.getItem('cc-progress')||'{}')||{};}catch(e){return {};}}
-  function stateOf(f,P){var p=f&&P[f];return !p?null:(p.done?'done':(p.pct>0?p.pct:null));}
+  function stateOf(f,P){var p=f&&P[f];return !p?null:(p.done?'done':(p.pct>0?Math.min(99,Math.round(p.pct)):null));}
   function locked(f){try{return !!(window.CritCareAccess&&!window.CritCareAccess.loggedIn()&&window.CritCareAccess.isGated(f));}catch(e){return false;}}
   function mins(f){return MIN[f]||0;}
-  var filter='all', q='', hideSoon=false;
+  function $(id){return document.getElementById(id);}
+  var CHEV='<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
+  var filter='all', q='', showSoon=true, openSet={};
 
-  // number chapters
-  MODS.forEach(function(m,i){m.n=i+1;m.ch.forEach(function(c,j){c.n=(i+1)+'.'+(j+1);c.mod=m;});});
-  var ALL=[];MODS.forEach(function(m){ALL=ALL.concat(m.ch);});
+  // number chapters: 0.1 … 3.10 · 4A.1 … · 6.8
+  var ALL=[];
+  MODS.forEach(function(m,i){m.i=i;});
+  STAGES.forEach(function(s){
+    var k=0;
+    MODS.filter(function(m){return m.s===s.n;}).forEach(function(m){
+      m.ch.forEach(function(c,j){
+        c.n=(s.n===4||s.n===5)?(m.c+'.'+(j+1)):(s.n+'.'+(++k));
+        c.mod=m; ALL.push(c);
+      });
+    });
+  });
   var LIVE=ALL.filter(function(c){return c.f;});
+  function byFile(f){for(var i=0;i<ALL.length;i++)if(ALL[i].f===f)return ALL[i];return null;}
 
-  // ── hero + ring ────────────────────────────────────────────────
+  // ── what to read next ──────────────────────────────────────────
+  function nextUp(P){
+    // 1. most recently opened, unfinished chapter
+    var best=null,bt=0;
+    LIVE.forEach(function(c){var p=P[c.f];if(p&&!p.done&&p.pct>0&&(p.ts||0)>=bt){bt=p.ts||0;best=c;}});
+    if(best)return {c:best,mode:'continue',pct:stateOf(best.f,P)};
+    // 2. next unread essential, else next unread chapter in course order
+    for(var i=0;i<ESSENTIAL.length;i++){if(stateOf(ESSENTIAL[i],P)!=='done')return {c:byFile(ESSENTIAL[i]),mode:Object.keys(P).length?'next':'start'};}
+    for(var j=0;j<LIVE.length;j++){if(stateOf(LIVE[j].f,P)!=='done')return {c:LIVE[j],mode:'next'};}
+    return null;
+  }
+
+  // ── hero ───────────────────────────────────────────────────────
   function renderHero(P){
     var done=LIVE.filter(function(c){return stateOf(c.f,P)==='done';}).length;
     var pct=Math.round(done/LIVE.length*100);
-    document.getElementById('stLive').textContent=LIVE.length;
+    $('stLive').textContent=LIVE.length;
     var tot=LIVE.reduce(function(a,c){return a+mins(c.f);},0);
-    document.getElementById('stHrs').textContent=tot?Math.round(tot/60):'—';
-    document.getElementById('ring').style.setProperty('--p',pct);
-    document.getElementById('ringPct').textContent=pct+'%';
-    document.getElementById('ringTitle').textContent=done+' of '+LIVE.length+' chapters read';
+    $('stHrs').textContent=tot?Math.round(tot/60):'—';
+    $('ring').style.setProperty('--p',pct);
+    $('ringPct').textContent=pct+'%';
+    $('ringTitle').textContent=done?(done+' of '+LIVE.length+' chapters read'):'Your progress';
     var ed=ESSENTIAL.filter(function(f){return stateOf(f,P)==='done';}).length;
-    document.getElementById('ringSub').textContent= done? ('Essential 15: '+ed+' / 15 done.') : 'Read any topic and it will be ticked off here.';
+    $('ringSub').textContent=done?('Essential 15: '+ed+' of 15 read.'):'Chapters are ticked off here as you read them.';
+    var nx=nextUp(P), a=$('ctaMain');
+    if(!nx){$('ctaLbl').textContent='Course complete';$('ctaTtl').textContent='Revise high-yield';a.href='#course';a.dataset.tab='course';a.dataset.filter='hy';return;}
+    delete a.dataset.tab; delete a.dataset.filter;
+    a.href=nx.c.f;
+    $('ctaLbl').textContent=nx.mode==='continue'?('Continue reading · '+nx.pct+'%'):(nx.mode==='start'?'Start here':'Up next');
+    $('ctaTtl').textContent=nx.c.n+' · '+nx.c.t;
+    a.title=nx.c.t;
   }
 
-  // ── starter track ──────────────────────────────────────────────
-  function titleOf(f){for(var i=0;i<ALL.length;i++){if(ALL[i].f===f)return ALL[i].t;}return f;}
-  function renderTrack(P){
-    var next=null, html='';
-    ESSENTIAL.forEach(function(f,i){
-      var st=stateOf(f,P), done=st==='done';
-      if(!done&&!next)next=f;
-      var m=mins(f), meta=done?'✓ Read':(typeof st==='number'?st+'% read':(m?m+' min':''));
-      html+='<a class="step'+(done?' done':'')+(next===f?' next':'')+'" href="'+f+'"><span class="n">'+(done?'✓':(i+1))+'</span><span><span class="t">'+esc(titleOf(f))+'</span><span class="m">'+meta+(locked(f)?' · 🔒 free login':'')+'</span></span></a>';
-    });
-    document.getElementById('trackGrid').innerHTML=html;
-    var cb=document.getElementById('contBox');
-    var any=ESSENTIAL.some(function(f){return stateOf(f,P);});
-    if(next&&any){cb.hidden=false;cb.innerHTML='<span>📖 Continue where you left off:</span> <a href="'+next+'">'+esc(titleOf(next))+' →</a>';}
-    else if(!next){cb.hidden=false;cb.innerHTML='<span>🎉 Essential 15 complete. Move on to <a href="#index" data-open="5">Module 5: Shock, sepsis &amp; vasoactive drugs</a>, then work through Stage 2.</span>';}
-    else cb.hidden=true;
+  // ── stepper ────────────────────────────────────────────────────
+  function stageStats(n,P){
+    var live=[],done=0;
+    MODS.forEach(function(m){if(m.s===n)m.ch.forEach(function(c){if(c.f){live.push(c);if(stateOf(c.f,P)==='done')done++;}});});
+    var tot=0;MODS.forEach(function(m){if(m.s===n)tot+=m.ch.length;});
+    return {live:live.length,done:done,total:tot,pct:live.length?Math.round(done/live.length*100):0};
   }
-
-  // ── roadmap ────────────────────────────────────────────────────
-  function renderRoad(P){
-    document.getElementById('road').innerHTML=STAGES.map(function(s){
-      var mods=MODS.filter(function(m){return m.s===s.n;});
-      var live=[],done=0;mods.forEach(function(m){m.ch.forEach(function(c){if(c.f){live.push(c);if(stateOf(c.f,P)==='done')done++;}});});
-      var first=mods[0].n,last=mods[mods.length-1].n;
-      var pct=live.length?Math.round(done/live.length*100):0;
-      return '<a class="stage '+s.key+'" href="#stage-'+s.n+'"><div class="sn">Stage '+s.n+' · '+s.rule+'</div><h3>'+s.title+'</h3><p>'+s.blurb+'</p><div class="bar"><i style="width:'+pct+'%"></i></div><div class="meta">Modules '+first+(first!==last?'–'+last:'')+' · '+done+'/'+live.length+' read</div></a>';
+  function renderStepper(P){
+    $('stepper').innerHTML=STAGES.map(function(s){
+      var st=stageStats(s.n,P);
+      return '<a class="stp" href="#stage-'+s.n+'" data-stage="'+s.n+'" style="--sc:var(--s'+s.n+')"><span class="sn">Stage '+s.n+'</span><span class="st">'+esc(s.short)+'</span><span class="sb"><i style="width:'+st.pct+'%"></i></span><span class="sm">'+st.done+' / '+st.live+' read</span></a>';
     }).join('');
   }
 
-  // ── index ──────────────────────────────────────────────────────
+  // ── rows ───────────────────────────────────────────────────────
+  function rowHTML(c,P,num){
+    var refs=(c.oh?'Oh '+c.oh:'')+(c.oh&&c.ir?' · ':'')+(c.ir?'I&amp;R '+c.ir:'');
+    var tags='<span class="cs">'+(c.l==='e'?'<span class="tg e">Essential</span>':'')+(c.l==='a'?'<span class="tg a">Advanced</span>':'')+(c.hy?'<span class="tg hy">High-yield</span>':'')+(refs?'<span>'+refs+'</span>':'')+'</span>';
+    var label=num||c.n;
+    if(!c.f) return '<div class="row soon"><span class="dot">'+esc(label)+'</span><span><span class="ct">'+esc(c.t)+'</span>'+tags+'</span><span class="rs soon">Upcoming</span></div>';
+    var st=stateOf(c.f,P), m=mins(c.f), dot, rs;
+    if(st==='done'){dot='<span class="dot done" aria-label="Read">✓</span>';rs='<span class="rs done">Read</span>';}
+    else if(typeof st==='number'){dot='<span class="dot go" style="--p:'+st+'"><span>'+esc(label)+'</span></span>';rs='<span class="rs go">'+st+'% · continue</span>';}
+    else {dot='<span class="dot">'+esc(label)+'</span>';rs='<span class="rs">'+(locked(c.f)?'🔒 ':'')+(m?m+' min':'Read')+'</span>';}
+    return '<a class="row" href="'+c.f+'">'+dot+'<span><span class="ct">'+esc(c.t)+'</span>'+tags+'</span>'+rs+'</a>';
+  }
+
+  // ── course index ───────────────────────────────────────────────
   function match(c,P){
-    if(hideSoon&&!c.f)return false;
+    if(!showSoon&&!c.f)return false;
     if(filter==='e'&&c.l!=='e')return false;
     if(filter==='hy'&&!c.hy)return false;
     if(filter==='unread'&&(!c.f||stateOf(c.f,P)==='done'))return false;
-    if(q){var hay=(c.t+' '+c.mod.t+' oh '+(c.oh||'')).toLowerCase();if(hay.indexOf(q)<0)return false;}
+    if(q){var hay=(c.t+' '+c.mod.t+' '+c.n+' oh '+(c.oh||'')).toLowerCase();if(hay.indexOf(q)<0)return false;}
     return true;
   }
-  var openSet={};
+  function filtering(){return filter!=='all'||!!q;}
   function renderIndex(P){
-    var out='',shown=0,filtering=(filter!=='all'||q||hideSoon);
+    var out='',shown=0,F=filtering();
     STAGES.forEach(function(s){
       var block='';
       MODS.filter(function(m){return m.s===s.n;}).forEach(function(m){
@@ -556,79 +665,110 @@
         shown+=rows.length;
         var live=m.ch.filter(function(c){return c.f;}), done=live.filter(function(c){return stateOf(c.f,P)==='done';}).length;
         var pct=live.length?Math.round(done/live.length*100):0;
-        var open=filtering||openSet[m.n];
-        block+='<details class="mod" id="mod-'+m.n+'" data-n="'+m.n+'"'+(open?' open':'')+'><summary>'+
-          '<span class="mnum" style="background:var(--s'+s.n+'t);color:var(--s'+s.n+')">'+m.n+'</span>'+
-          '<span><div class="mtitle">'+esc(m.t)+'</div><div class="mwhy">'+esc(m.why)+'</div></span>'+
-          '<span class="mprog"><b>'+done+'/'+live.length+'</b> read<div class="bar"><i style="width:'+pct+'%"></i></div><span class="chev">▾</span></span></summary><div class="mbody">'+
-          rows.map(function(c){
-            var lv={e:'<span class="tg e">Essential</span>',c:'<span class="tg c">Core</span>',a:'<span class="tg a">Advanced</span>'}[c.l];
-            var refs=(c.oh?'Oh '+c.oh:'')+(c.oh&&c.ir?' · ':'')+(c.ir?'I&amp;R '+c.ir:'');
-            var tags='<span class="cs">'+lv+(c.hy?'<span class="tg hy">⭐ High-yield</span>':'')+(refs?'<span class="ref">'+refs+'</span>':'')+'</span>';
-            if(!c.f) return '<div class="row soon"><span class="cn">'+c.n+'</span><span><span class="ct">'+esc(c.t)+'</span>'+tags+'</span><span class="rs"></span></div>';
-            var st=stateOf(c.f,P), m2=mins(c.f);
-            var rs=st==='done'?'<span class="rs done">✓ Read</span>':(typeof st==='number'?'<span class="rs go">'+st+'% · continue</span>':'<span class="rs go">'+(locked(c.f)?'🔒 ':'')+(m2?m2+' min →':'Read →')+'</span>');
-            return '<a class="row" href="'+c.f+'"><span class="cn">'+c.n+'</span><span><span class="ct">'+esc(c.t)+'</span>'+tags+'</span>'+rs+'</a>';
-          }).join('')+
-          (m.also&&!filtering?'<div class="also">See also: '+m.also.map(function(a){return '<a href="'+a[1]+'">'+esc(a[0])+'</a>';}).join(' · ')+'</div>':'')+
+        var open=F||openSet[m.i];
+        var solo=MODS.filter(function(x){return x.s===s.n;}).length===1;
+        var code=solo?(m.ch[0].n+'–'+m.ch[m.ch.length-1].n):m.c;
+        var head=solo?'<div class="mtitle" style="font-weight:600">'+esc(m.why)+'</div>':'<div class="mtitle">'+esc(m.t)+'</div><div class="mwhy">'+esc(m.why)+'</div>';
+        var pr=live.length?(done+' / '+live.length+' read'):'Upcoming';
+        block+='<details class="mod" id="mod-'+m.i+'" data-i="'+m.i+'"'+(open?' open':'')+'><summary>'+
+          '<span class="mcode">'+esc(code)+'</span>'+
+          '<span>'+head+'</span>'+
+          '<span class="mprog"><span>'+pr+'</span><span class="mb"><i style="width:'+pct+'%"></i></span>'+CHEV+'</span></summary><div class="mbody">'+
+          rows.map(function(c){return rowHTML(c,P);}).join('')+
+          (m.also&&!F?'<div class="also">See also: '+m.also.map(function(a){return '<a href="'+a[1]+'">'+esc(a[0])+'</a>';}).join(' · ')+'</div>':'')+
           '</div></details>';
       });
       if(block){
-        var st=STAGES[s.n-1];
-        out+='<div class="stage-h" id="stage-'+s.n+'"><span class="pill" style="background:var(--s'+s.n+'t);color:var(--s'+s.n+')">Stage '+s.n+'</span><h3>'+st.title+'</h3><small>· '+st.rule+'</small></div>'+block;
+        var st=stageStats(s.n,P);
+        out+='<section class="stage" id="stage-'+s.n+'" style="--sc:var(--s'+s.n+');--st:var(--s'+s.n+'t)"><div class="stage-h"><span class="num">'+s.n+'</span><div><div class="lab">Stage '+s.n+'</div><h3>'+esc(s.title)+'</h3><p>'+esc(s.blurb)+'</p></div><div class="cnt"><b>'+st.done+' / '+st.live+' read</b>'+st.live+' of '+st.total+' chapters written</div></div>'+block+'</section>';
       }
     });
-    document.getElementById('idx').innerHTML=out;
-    document.getElementById('empty').style.display=shown?'none':'block';
-    [].forEach.call(document.querySelectorAll('.mod'),function(d){d.addEventListener('toggle',function(){if(!(filter!=='all'||q||hideSoon))openSet[d.dataset.n]=d.open;});});
+    $('idx').innerHTML=out;
+    $('empty').style.display=shown?'none':'block';
+    [].forEach.call(document.querySelectorAll('.mod'),function(d){d.addEventListener('toggle',function(){if(!filtering())openSet[d.dataset.i]=d.open;});});
+  }
+
+  // ── essentials ─────────────────────────────────────────────────
+  function renderTrack(P){
+    var next=null;
+    ESSENTIAL.forEach(function(f){if(!next&&stateOf(f,P)!=='done')next=f;});
+    $('trackGrid').innerHTML=ESSENTIAL.map(function(f,i){
+      var c=byFile(f);
+      return '<li'+(f===next?' class="next"':'')+'>'+rowHTML(c,P,String(i+1))+'</li>';
+    }).join('');
+    var cb=$('contBox'), ed=ESSENTIAL.filter(function(f){return stateOf(f,P)==='done';}).length;
+    if(!next){cb.hidden=false;cb.innerHTML='<span>🎉 Essential 15 complete. Next: <a href="#stage-1" data-tab="course" data-stage="1">Stage 1 in full</a>, then <a href="#stage-3" data-tab="course" data-stage="3">Stage 3</a>.</span>';}
+    else if(ed){cb.hidden=false;cb.innerHTML='<span>'+ed+' of 15 read. Next up:</span> <a href="'+next+'">'+esc(byFile(next).t)+' →</a>';}
+    else cb.hidden=true;
   }
 
   // ── problems ───────────────────────────────────────────────────
-  function renderProblems(){
-    document.getElementById('probs').innerHTML=PROBLEMS.map(function(p){
-      return '<div class="prob"><h4><span>'+p[0]+'</span>'+esc(p[1])+'</h4><ol>'+p[2].map(function(l){return '<li><a href="'+l[1]+'">'+esc(l[0])+'</a></li>';}).join('')+'</ol></div>';
+  function renderProblems(P){
+    $('probs').innerHTML=PROBLEMS.map(function(p){
+      return '<div class="prob"><h4><span>'+p[0]+'</span>'+esc(p[1])+'</h4><ol>'+p[2].map(function(l){
+        var rd=stateOf(l[1].split('#')[0],P)==='done';
+        return '<li><a href="'+l[1]+'"'+(rd?' class="rd"':'')+'>'+esc(l[0])+'</a></li>';}).join('')+'</ol></div>';
     }).join('');
   }
 
-  function renderAll(){var P=prog();renderHero(P);renderTrack(P);renderRoad(P);renderIndex(P);}
+  function renderAll(){var P=prog();renderHero(P);renderStepper(P);renderIndex(P);renderTrack(P);renderProblems(P);}
 
-  // ── wiring ─────────────────────────────────────────────────────
+  // ── tabs ───────────────────────────────────────────────────────
+  var TABS=['course','essentials','shift','study'];
+  function showTab(t,noHash){
+    if(TABS.indexOf(t)<0)t='course';
+    TABS.forEach(function(x){$('p-'+x).hidden=(x!==t);});
+    [].forEach.call(document.querySelectorAll('.tabs button'),function(b){b.setAttribute('aria-selected',String(b.dataset.tab===t));});
+    if(!noHash&&history.replaceState)history.replaceState(null,'','#'+t);
+  }
+  function scrollToEl(el){if(!el)return;var y=el.getBoundingClientRect().top+window.pageYOffset-120;window.scrollTo({top:Math.max(0,y),behavior:'smooth'});}
+  function openStage(n){
+    var mods=MODS.filter(function(m){return String(m.s)===String(n);});
+    if(mods.length<=2)mods.forEach(function(m){openSet[m.i]=true;});
+    renderIndex(prog());
+    scrollToEl($('stage-'+n));
+  }
   function setFilter(f){
     filter=f;
-    [].forEach.call(document.querySelectorAll('.chip'),function(b){b.setAttribute('aria-pressed',String(b.dataset.f===f));});
+    [].forEach.call(document.querySelectorAll('.seg button'),function(b){b.setAttribute('aria-pressed',String(b.dataset.f===f));});
     renderIndex(prog());
   }
-  [].forEach.call(document.querySelectorAll('.chip'),function(b){b.addEventListener('click',function(){setFilter(b.dataset.f);});});
-  var qi=document.getElementById('q'),qt;
-  qi.addEventListener('input',function(){clearTimeout(qt);qt=setTimeout(function(){q=qi.value.trim().toLowerCase();renderIndex(prog());},120);});
-  document.getElementById('toggleSoon').addEventListener('click',function(){hideSoon=!hideSoon;this.textContent=hideSoon?'Show coming soon':'Hide coming soon';renderIndex(prog());});
-  document.getElementById('toggleAll').addEventListener('click',function(){
-    var ds=document.querySelectorAll('.mod'),anyClosed=[].some.call(ds,function(d){return !d.open;});
-    [].forEach.call(ds,function(d){d.open=anyClosed;openSet[d.dataset.n]=anyClosed;});
-    this.textContent=anyClosed?'Collapse all':'Expand all';
-  });
-  function go(id){var el=document.getElementById(id);if(el)el.scrollIntoView({behavior:'smooth',block:'start'});}
-  [].forEach.call(document.querySelectorAll('.start'),function(b){b.addEventListener('click',function(){
-    var g=b.dataset.go;
-    if(g==='exam'){setFilter('hy');go('index');}
-    else go(g);
-  });});
-  document.addEventListener('click',function(e){
-    var a=e.target.closest&&e.target.closest('[data-open]');
-    if(a){e.preventDefault();openSet[a.dataset.open]=true;renderIndex(prog());go('mod-'+a.dataset.open);}
-    var s=e.target.closest&&e.target.closest('a.stage');
-    if(s){e.preventDefault();var n=s.getAttribute('href').slice(7);MODS.forEach(function(m){if(String(m.s)===n)openSet[m.n]=true;});renderIndex(prog());go('stage-'+n);}
-  });
-  // open module from hash e.g. ccm.html#mod-7
-  var h=location.hash.match(/^#mod-(\d+)$/);if(h)openSet[h[1]]=true;
-  else openSet[1]=true;
 
-  renderProblems();
+  // ── wiring ─────────────────────────────────────────────────────
+  [].forEach.call(document.querySelectorAll('.tabs button'),function(b){b.addEventListener('click',function(){showTab(b.dataset.tab);});});
+  [].forEach.call(document.querySelectorAll('.seg button'),function(b){b.addEventListener('click',function(){setFilter(b.dataset.f);});});
+  var qi=$('q'),qt;
+  qi.addEventListener('input',function(){clearTimeout(qt);qt=setTimeout(function(){q=qi.value.trim().toLowerCase();renderIndex(prog());},120);});
+  $('showSoon').addEventListener('change',function(){showSoon=this.checked;renderIndex(prog());});
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('[data-tab],[data-stage]');
+    if(!a||a.closest('.tabs'))return;
+    e.preventDefault();
+    if(a.dataset.tab)showTab(a.dataset.tab);
+    else showTab('course');
+    if(a.dataset.filter)setFilter(a.dataset.filter);
+    if(a.dataset.stage!==undefined)openStage(a.dataset.stage);
+    else scrollToEl(document.querySelector('.tabs-wrap'));
+  });
+
+  // initial state from hash
+  function fromHash(){
+    var h=(location.hash||'').slice(1);
+    var map={track:'essentials',essentials:'essentials',problems:'shift',shift:'shift',books:'study',method:'study',plan:'study',study:'study',index:'course',course:'course',roadmap:'course'};
+    var sm=h.match(/^stage-(\d)$/);
+    if(sm){showTab('course',true);openStage(sm[1]);return;}
+    showTab(map[h]||'course',true);
+    if(h==='books'||h==='method'||h==='plan')setTimeout(function(){scrollToEl($(h));},60);
+  }
+  // open the module that holds the next chapter
+  (function(){var nx=nextUp(prog());if(nx)openSet[nx.c.mod.i]=true;else openSet[0]=true;})();
   renderAll();
-  if(h)setTimeout(function(){go('mod-'+h[1]);},60);
-  // refresh if progress syncs from the cloud or another tab
+  fromHash();
+  window.addEventListener('hashchange',fromHash);
+  // refresh when progress syncs from the cloud, another tab, or on back-navigation
   window.addEventListener('storage',function(e){if(e.key==='cc-progress')renderAll();});
   window.addEventListener('pageshow',function(e){if(e.persisted)renderAll();});
+  document.addEventListener('visibilitychange',function(){if(!document.hidden)renderAll();});
 })();
 </script>
 <script src="/pwa.js"></script>

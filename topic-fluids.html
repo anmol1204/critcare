@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+  <link rel="manifest" href="/manifest.json"/>
+  <meta name="theme-color" content="#1e6fd9"/>
+  <meta name="apple-mobile-web-app-capable" content="yes"/>
+  <meta name="apple-mobile-web-app-status-bar-style" content="default"/>
+  <meta name="apple-mobile-web-app-title" content="CritCare"/>
+  <link rel="apple-touch-icon" href="/icon-apple.png"/>
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"/>
+  <title>Body Water, Sodium & Fluid Therapy: Crystalloids, Colloids, Balanced Solutions & the ROSE Phases — CritCare.in</title>
+  <meta name="description" content="Fluid therapy for the ICU: body water compartments, ADH and osmolality, daily balance and maintenance requirements, electrolyte composition of compartments and GI losses, where a litre goes and the revised Starling principle, composition of saline, Ringer’s lactate, Plasma-Lyte, albumin and starches, the landmark trials (SAFE, CHEST, 6S, SMART, PLUS, FEAST, CLASSIC, CLOVERS), the ROSE phases and the fluid challenge. All tables from Oh’s Intensive Care Manual 2026, Ch 58." />
+  <link rel="canonical" href="https://critcare.in/topic-fluids.html" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="shared.css"/>
+  <script src="darkmode.js"></script>
+  <script src="access.js"></script>
+  <script type="module" src="cc-cloud.js"></script>
+  <style>
+    .bq{border-left:3px solid var(--blue);padding:.8rem 1.2rem;margin:1rem 0;background:var(--bg-alt);border-radius:0 8px 8px 0;}
+    .bq p{font-size:.9rem;color:var(--slate);line-height:1.7;margin:0;font-style:italic;}
+    .bq cite{font-size:.75rem;font-weight:700;color:var(--blue);font-style:normal;display:block;margin-top:.4rem;}
+    .mb{background:linear-gradient(135deg,#f5f3ff,#ede9fe);border:1px solid #c4b5fd;border-radius:10px;padding:1.2rem;margin:1.2rem 0;}
+    .mb .ml{font-size:.7rem;font-weight:800;text-transform:uppercase;letter-spacing:.1em;color:#5b21b6;margin-bottom:.6rem;}
+    .mb p,.mb ul{font-size:.9rem;color:#3b0764;line-height:1.75;margin:0;}
+    .mb ul{padding-left:1.2rem;}
+    .mb strong{color:#4c1d95;}
+    .mc{background:#fef2f2;border:1px solid #fecaca;border-radius:10px;padding:1rem 1.2rem;margin:.5rem 0;}
+    .mc .ml2{font-size:.68rem;font-weight:700;color:#991b1b;text-transform:uppercase;letter-spacing:.08em;margin-bottom:.4rem;}
+    .mc p{font-size:.88rem;color:#7f1d1d;line-height:1.7;margin:0;}
+    .ec{background:#eff6ff;border:1px solid #bfdbfe;border-radius:10px;padding:.9rem 1.1rem;margin:.4rem 0;}
+    .ec p{font-size:.88rem;color:#1e40af;line-height:1.7;margin:0;}
+    .ec strong{color:#1e3a8a;}
+    .sb{display:inline-flex;align-items:center;gap:.5rem;font-size:.68rem;font-weight:800;text-transform:uppercase;letter-spacing:.1em;padding:.3rem .8rem;border-radius:20px;margin-bottom:.8rem;}
+    .sbw{background:#dbeafe;color:#1e40af;}.sbm{background:#ede9fe;color:#5b21b6;}.sbg{background:#dcfce7;color:#166534;}.sbd{background:#ffedd5;color:#9a3412;}.sbf{background:#f0fdf4;color:#14532d;border:1px solid #86efac;}.sbe{background:#fee2e2;color:#991b1b;}.sbx{background:#fef9c3;color:#854d0e;}.sbc{background:#cffafe;color:#155e75;}.sbr{background:var(--bg-alt);color:var(--slate);border:1px solid var(--line);}
+    .fs{display:flex;gap:.8rem;align-items:flex-start;margin-bottom:.8rem;}
+    .fn{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.9rem;color:#fff;flex-shrink:0;margin-top:.2rem;}
+    .fb{background:var(--bg-alt);border:1px solid var(--line);border-radius:10px;padding:1rem 1.2rem;flex:1;}
+    .fb h4{font-size:.88rem;font-weight:700;color:var(--ink);margin-bottom:.4rem;}
+    .fb p,.fb ul{font-size:.85rem;color:var(--slate);line-height:1.7;margin:0;}
+    .fb ul{padding-left:1.1rem;}
+    .fb strong{color:var(--ink);}
+    .flow-arrow{text-align:center;color:var(--blue);font-size:1.2rem;margin:.1rem 0;}
+    .diff-intro{background:linear-gradient(135deg,#ecfeff,#cffafe);border:1px solid #67e8f9;border-radius:12px;padding:1.1rem 1.3rem;margin:1rem 0 1.4rem;}
+    .diff-intro p{font-size:.9rem;color:#155e75;line-height:1.7;margin:0;}
+    .diff-intro strong{color:#0e7490;}
+    .tick-list,.cross-list{list-style:none;padding-left:0;margin:.4rem 0;}
+    .tick-list li,.cross-list li{position:relative;padding-left:1.6rem;margin-bottom:.5rem;font-size:.9rem;color:var(--slate);line-height:1.65;}
+    .tick-list li::before{content:"✓";position:absolute;left:0;color:#16a34a;font-weight:800;}
+    .cross-list li::before{content:"✕";position:absolute;left:0;color:#dc2626;font-weight:800;}
+    .tick-list strong,.cross-list strong{color:var(--ink);}
+    h3.difftitle{margin-top:1.6rem;}
+    .fig{margin:1.4rem 0;padding:1.1rem 1.1rem .9rem;border:1px solid var(--line);border-radius:14px;background:var(--bg-alt);}
+    .fig svg{width:100%;height:auto;display:block;overflow:visible;}
+    .fig svg text{fill:var(--slate);font-family:var(--font-body),system-ui,sans-serif;font-size:11px;}
+    .fig svg text.t{fill:var(--ink);font-weight:700;font-size:12px;}
+    .fig svg .g{stroke:var(--line);stroke-width:1;}
+    .fig svg .ax{stroke:var(--slate);stroke-width:1.2;opacity:.7;}
+    .fig figcaption{font-size:.8rem;color:var(--slate);margin-top:.7rem;line-height:1.55;border-top:1px dashed var(--line);padding-top:.6rem;}
+    .fig figcaption b{color:var(--ink);}
+    .figno{display:inline-block;font-size:.66rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:var(--blue);border-radius:6px;padding:.12rem .45rem;margin-right:.45rem;}
+    .booktag{display:inline-block;font-size:.66rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--blue);border:1px solid var(--blue);border-radius:6px;padding:.08rem .4rem;margin-right:.4rem;vertical-align:middle;}
+    .score-chart th,.score-chart td{text-align:center;}
+    .score-chart th:first-child,.score-chart td:first-child{text-align:left;}
+    .score-chart td{font-variant-numeric:tabular-nums;}
+    .p4{background:rgba(185,28,28,.24)!important;}.p3{background:rgba(220,38,38,.15)!important;}.p2{background:rgba(234,88,12,.14)!important;}.p1{background:rgba(234,179,8,.17)!important;}.p0{background:rgba(22,163,74,.09)!important;}
+    .yes{color:#15803d;font-weight:700;}.no{color:var(--slate);opacity:.75;}
+    .grp td{background:var(--bg-alt)!important;font-weight:800;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--slate);}
+    details.box{border:1px solid var(--line);border-radius:12px;padding:.8rem 1rem;margin:1rem 0;background:var(--bg-alt);}
+    details.box summary{cursor:pointer;font-weight:700;color:var(--ink);}
+    details.box .cols{columns:2 260px;column-gap:1.6rem;margin-top:.7rem;font-size:.86rem;}
+    details.box .cols h5{margin:.6rem 0 .25rem;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:var(--blue);break-after:avoid;}
+    details.box .cols ul{margin:0 0 .4rem 1rem;padding:0;}
+    .eq{font-family:ui-monospace,Menlo,monospace;background:var(--bg-alt);border:1px solid var(--line);border-radius:10px;padding:.8rem 1rem;margin:.8rem 0;font-size:.88rem;color:var(--ink);line-height:1.8;overflow-x:auto;}
+    .eq b{color:var(--blue);}
+    .kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:.6rem;margin:1rem 0;}
+    .kv div{border:1px solid var(--line);border-radius:10px;padding:.7rem .85rem;background:var(--bg);}
+    .kv b{display:block;font-size:1.15rem;color:var(--ink);font-family:var(--font-disp);font-weight:600;}
+    .kv span{font-size:.76rem;color:var(--slate);line-height:1.45;display:block;}
+  </style>
+  <script src="app-native.js" defer></script>
+</head>
+<body>
+<nav class="nav">
+  <a href="index.html" class="nav-brand"><span class="nav-mark">🫀</span><span class="nav-name">Crit<span>Care</span>.in</span></a>
+  <ul class="nav-menu" id="menu">
+    <li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li>
+    <li><a href="topics.html" class="active">Topics</a></li>
+    <li><a href="scores.html">Scores</a></li><li><a href="abg-calculator.html">ABG</a></li><li><a href="drug-reference.html">Drugs</a></li>
+    <li><a href="ai-tool.html">AI Tool</a></li>
+    <li><a href="dnb.html">DNB Papers</a></li><li><a href="login.html" class="nav-cta">Login</a></li>
+  </ul>
+  <button class="dm-toggle" id="dmToggle" onclick="toggleDarkMode()"><span class="dm-icon">🌙</span><span class="dm-label">Dark Mode</span></button>
+  <button class="nav-toggle" onclick="document.getElementById('menu').classList.toggle('open')">☰</button>
+</nav>
+
+<header class="topic-hero">
+  <div class="wrap">
+    <div class="breadcrumb"><a href="index.html">Home</a> › <a href="ccm.html">Critical Care</a> › Fluid therapy</div>
+    <h1>💧 Body Water, Sodium &amp; Fluid Therapy</h1>
+    <div class="guideline-row">
+      <span class="gbadge sccm">Oh's Manual 2026 · Ch 58</span>
+      <span class="gbadge esicm">SSC 2026 · NICE CG174</span>
+      <span class="gbadge isccm">SMART · PLUS · CLASSIC</span>
+    </div>
+    <div class="topic-hero-meta">
+      <span class="topic-tag">Compartments</span>
+      <span class="topic-tag">Balanced vs saline</span>
+      <span class="topic-tag">ROSE phases</span>
+      <span class="topic-updated">Led by Oh’s Intensive Care Manual · Stage 1 · Chapter 1.4</span>
+    </div>
+    <div class="topic-reviewed"><span class="tr-ic">📅</span> Last reviewed <strong>December 2026</strong> · Next review June 2027 · Compiled by <strong>Dr. Anmol Srivastava</strong> <span class="tr-cred">Anaesthesia, Emergency Medicine &amp; Critical Care Medicine</span></div>
+  </div>
+</header>
+
+<div class="topic-layout">
+  <aside class="topic-sidebar">
+    <nav class="toc">
+      <div class="toc-title">On this page</div>
+      <ul class="toc-list">
+        <li><a href="#s1">1. Fluids are drugs</a></li>
+        <li><a href="#s2">2. Body water compartments</a></li>
+        <li><a href="#s3">3. Water, ADH, osmolality</a></li>
+        <li><a href="#s4">4. Daily balance &amp; maintenance</a></li>
+        <li><a href="#s5">5. Composition &amp; GI losses</a></li>
+        <li><a href="#s6">6. Where a litre goes</a></li>
+        <li><a href="#s7">7. The fluids compared</a></li>
+        <li><a href="#s8">8. The trials</a></li>
+        <li><a href="#s9">9. ROSE phases &amp; fluid challenge</a></li>
+        <li><a href="#s10">10. Special situations</a></li>
+        <li><a href="#s11">11. The Indian setting</a></li>
+        <li><a href="#s12">12. Common mistakes</a></li>
+        <li><a href="#s13">13. Exam pearls</a></li>
+        <li><a href="#s14">⭐ 14. Key differences</a></li>
+        <li><a href="#s15">15. References</a></li>
+      </ul>
+      <a href="ccm.html" class="toc-back">← CCM course index</a>
+    </nav>
+  </aside>
+  <main class="topic-content">
+
+    <section id="s1">
+      <span class="sb sbw">💧 1 · Overview</span>
+      <h2>Fluids are drugs</h2>
+      <div class="bq"><p>The current evidence would suggest that crystalloids are generally the first-line fluid of choice for resuscitation and fluid therapy compared with colloids, for critically ill patients.</p><cite>Oh’s Intensive Care Manual 2026, Ch 58</cite></div>
+      <p>Almost every ICU patient receives intravenous fluid, and fluid is the commonest drug you will prescribe. Like any drug it has <strong>indications, a dose, side effects and a duration</strong>. Too little causes hypoperfusion; too much causes oedema of lungs, gut, kidneys and brain, and a positive cumulative balance is independently associated with death in sepsis, ARDS and AKI.</p>
+      <p>This chapter covers the physiology of body water and sodium (Oh's Ch 58, all tables on compartments, water and composition), the fluids themselves, the trials that decide between them, and how to prescribe them in phases. Individual electrolyte disorders (Oh's Tables 58.7–58.11 and Boxes 58.1–58.16) are in <a href="topic-electrolytes.html">Electrolyte emergencies</a>.</p>
+      <div class="mb"><div class="ml">The four Ds of fluid therapy (Malbrain)</div><ul><li><strong>Drug</strong>: which fluid, for which purpose (resuscitation, replacement, maintenance, nutrition)?</li><li><strong>Dose</strong>: how much, how fast, and what is the target?</li><li><strong>Duration</strong>: when do I stop?</li><li><strong>De-escalation</strong>: when and how do I remove the excess?</li></ul></div>
+
+    </section>
+
+    <section id="s2">
+      <span class="sb sbc">🧪 2 · Compartments</span>
+      <h2>Where the body keeps its water</h2>
+      <p>Water is about <strong>60% of body weight in men and 50% in women</strong>, less with age and with more adipose tissue (fat is only 10% water). Two-thirds is inside cells (ICF), one-third outside (ECF). The ECF is split into interstitial fluid (three-quarters) and plasma (one-quarter).</p>
+      <p><span class="booktag">Oh's Table 58.1</span><strong>Body fluid compartments</strong></p>
+<div class="table-wrap"><table class="drug-table"><thead><tr><th>Fluid compartment</th><th>Volume (mL/kg)</th><th>% total body weight</th></tr></thead><tbody><tr><td>Plasma volume</td><td>45</td><td>4.5</td></tr><tr><td>Blood volume</td><td>75</td><td>7.5</td></tr><tr><td>Interstitial volume</td><td>200</td><td>20</td></tr><tr><td>Extracellular fluid volume</td><td>250</td><td>25</td></tr><tr><td>Intracellular fluid volume</td><td>350</td><td>35</td></tr><tr><td><strong>Total body fluid volume</strong></td><td><strong>600</strong></td><td><strong>60</strong></td></tr></tbody></table></div><figure class="fig"><svg viewBox="0 0 680 200" role="img" aria-label="Body fluid compartments in a 70 kg adult" xmlns="http://www.w3.org/2000/svg"><rect x="30" y="60" width="26.6" height="50" rx="4" fill="#dc2626" fill-opacity="0.22" stroke="#dc2626" stroke-width="1.4"/><text x="43.3" y="82" text-anchor="middle" class="" style="fill:#dc2626" font-size="11" font-weight="700"></text><text x="43.3" y="98" text-anchor="middle" class="" font-size="10.5">3 L</text><text x="43.3" y="52" text-anchor="middle" class="" style="fill:#dc2626" font-size="10.5" font-weight="700">Plasma</text><rect x="56.6" y="60" width="124" height="50" rx="4" fill="#ea580c" fill-opacity="0.22" stroke="#ea580c" stroke-width="1.4"/><text x="118.6" y="82" text-anchor="middle" class="" style="fill:#ea580c" font-size="11" font-weight="700">Interstitial</text><text x="118.6" y="98" text-anchor="middle" class="" font-size="10.5">14 L</text><rect x="180.6" y="60" width="221.4" height="50" rx="4" fill="#2563eb" fill-opacity="0.22" stroke="#2563eb" stroke-width="1.4"/><text x="291.3" y="82" text-anchor="middle" class="" style="fill:#2563eb" font-size="11" font-weight="700">Intracellular</text><text x="291.3" y="98" text-anchor="middle" class="" font-size="10.5">25 L</text><rect x="402" y="60" width="248" height="50" rx="4" fill="#94a3b8" fill-opacity="0.22" stroke="#94a3b8" stroke-width="1.4"/><text x="526" y="82" text-anchor="middle" class="" style="fill:#94a3b8" font-size="11" font-weight="700">Non-fluid mass</text><text x="526" y="98" text-anchor="middle" class="" font-size="10.5">28 kg</text><path d="M30,116 L30,124 L180.6,124 L180.6,116" fill="none" stroke="var(--slate)"/><text x="105.3" y="140" text-anchor="middle" class="" font-size="10.5" font-weight="700">ECF 17 L (25% body wt)</text><path d="M30,150 L30,158 L402,158 L402,150" fill="none" stroke="var(--slate)"/><text x="216" y="174" text-anchor="middle" class="" font-size="10.5" font-weight="700">Total body water 42 L (60%)</text><text x="30" y="30" text-anchor="start" class="t">70-kg adult: 60 : 40 : 20 rule (TBW 60% of weight; ICF 40%; ECF 20–25%)</text></svg><figcaption><span class="figno">Fig 58.1</span><b>Body fluid compartments</b> in a 70-kg adult: plasma 3 L, interstitial 14 L (together the ECF), intracellular 25 L (total body water 42 L), non-fluid mass 28 kg. <em>Redrawn from Oh’s Intensive Care Manual 2026, Fig 58.1.</em></figcaption></figure>
+      <div class="table-wrap" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:1rem;">
+        <div><p><span class="booktag">Oh's Table 58.2</span><strong>Water content of tissues</strong></p><table class="drug-table"><thead><tr><th>Tissue</th><th>% water</th></tr></thead><tbody>
+          <tr><td>Brain</td><td>84</td></tr><tr><td>Kidney</td><td>83</td></tr><tr><td>Skeletal muscle</td><td>76</td></tr><tr><td>Skin</td><td>72</td></tr><tr><td>Liver</td><td>68</td></tr><tr><td>Bone</td><td>22</td></tr><tr><td>Adipose tissue</td><td>10</td></tr></tbody></table></div>
+        <div><p><span class="booktag">Oh's Table 58.3</span><strong>Water as % of body weight, by age</strong></p><table class="drug-table"><thead><tr><th>Age (years)</th><th>Males (%)</th><th>Females (%)</th></tr></thead><tbody>
+          <tr><td>10–15</td><td>60</td><td>57</td></tr><tr><td>15–40</td><td>60</td><td>50</td></tr><tr><td>40–60</td><td>55</td><td>47</td></tr><tr><td>&gt; 60</td><td>50</td><td>45</td></tr></tbody></table></div>
+      </div>
+      <ul class="tick-list">
+        <li><strong>Sodium balance regulates ECF volume</strong>; <strong>water balance regulates ICF volume</strong> (and sodium concentration). Keep these two ideas separate and most disorders become clear.</li>
+        <li>In critical illness ICF shrinks and ECF expands, and may even exceed ICF (oedema).</li>
+        <li><strong>Transcellular fluid</strong> (gut lumen, CSF, pleural, peritoneal) is normally ~ 1 L but can reach 10 L in bowel obstruction or ascites. It is formed at the expense of plasma and interstitium: the "third space".</li>
+      </ul>
+
+    </section>
+
+    <section id="s3">
+      <span class="sb sbm">🧠 3 · Water &amp; ADH</span>
+      <h2>Water, ADH and osmolality</h2>
+      <p>Water intake is controlled by thirst; excretion by <strong>ADH</strong> acting on the collecting duct. In health, plasma osmolality of ~ <strong>280 mOsm/kg</strong> suppresses ADH (maximally dilute urine), and ADH is maximal by ~ <strong>295 mOsm/kg</strong>. A 1–2% rise in tonicity, or a 1–2 L water deficit, triggers ADH release. The thirst threshold sets the upper limit of sodium; the ADH threshold sets the lower limit.</p>
+      <p>ADH is also released by <strong>hypovolaemia and hypotension</strong> (markedly when &gt; 30% of volume is lost), <strong>pain and nausea</strong>, and many drugs. Almost every ICU patient therefore has a reason to retain water, which is why hypotonic fluids so easily cause hyponatraemia.</p>
+      <p><span class="booktag">Oh's Table 58.4</span><strong>Drugs affecting ADH secretion</strong></p>
+<div class="table-wrap"><table class="drug-table"><thead><tr><th>Stimulate</th><th>Inhibit</th></tr></thead><tbody><tr><td>Nicotine</td><td>Ethanol</td></tr><tr><td>Opiate analgesics</td><td>Opiate antagonists</td></tr><tr><td>Vincristine</td><td>Phenytoin</td></tr><tr><td>Barbiturates</td><td></td></tr><tr><td>Cyclophosphamide</td><td></td></tr><tr><td>Chlorpropamide</td><td></td></tr><tr><td>Clofibrate</td><td></td></tr><tr><td>Carbamazepine</td><td></td></tr><tr><td>Amitriptyline</td><td></td></tr></tbody></table></div>
+      <h3 class="difftitle">Osmolality vs tonicity</h3>
+      <div class="eq"><b>Calculated osmolality</b> = 2 × Na⁺ + glucose (mmol/L) + urea (mmol/L) &nbsp;[or 2 × Na⁺ + glucose/18 + BUN/2.8 in mg/dL]<br>Normal ≈ 285–295 mOsm/kg. <b>Osmolar gap</b> = measured − calculated; &gt; 10 suggests toxic alcohols, mannitol.</div>
+      <p><strong>Tonicity</strong> counts only solutes that cannot cross the cell membrane (Na⁺, glucose without insulin, mannitol). <strong>Urea and alcohol</strong> cross freely: they raise osmolality but not tonicity, so they do not shift water out of cells. Hyperosmolality from impermeant solutes is called <strong>hypertonicity</strong>, and it can coexist with a low sodium (hyperglycaemia drags water out of cells).</p>
+      <div class="kv">
+        <div><b>+1 L water</b><span>70-kg adult: ECF +400 mL, ICF +600 mL; osmolality −6 to −7; Na⁺ falls 3.0–3.5 mmol/L</span></div>
+        <div><b>−1 L water</b><span>ICF −600 mL, ECF −400 mL; osmolality +7 to +8; Na⁺ rises 3.5–4.0 mmol/L</span></div>
+      </div>
+
+    </section>
+
+    <section id="s4">
+      <span class="sb sbg">📋 4 · Daily Balance</span>
+      <h2>Daily balance and maintenance requirements</h2>
+      <p><span class="booktag">Oh's Table 58.5</span><strong>Daily fluid balance (70-kg man at rest, temperate climate)</strong></p>
+      <div class="table-wrap"><table class="drug-table score-chart"><thead><tr><th>Input</th><th>Seen (mL)</th><th>Unseen (mL)</th><th>Output</th><th>Seen (mL)</th><th>Unseen (mL)</th></tr></thead><tbody>
+        <tr><td>Drink</td><td>1000</td><td>–</td><td>Urine</td><td>1000</td><td>–</td></tr>
+        <tr><td>Food</td><td>–</td><td>650</td><td>Skin</td><td>–</td><td>500</td></tr>
+        <tr><td>Water of oxidation</td><td>–</td><td>350</td><td>Lungs</td><td>–</td><td>400</td></tr>
+        <tr><td></td><td></td><td></td><td>Faeces</td><td>–</td><td>100</td></tr>
+        <tr><td><strong>Total</strong></td><td><strong>1000</strong></td><td><strong>1000</strong></td><td><strong>Total</strong></td><td><strong>1000</strong></td><td><strong>1000</strong></td></tr>
+      </tbody></table></div>
+      <p>With a normal solute load of ~ 600 mOsm/day, urine osmolality can range from 1200 (maximal ADH) to 30 mOsm/kg (no ADH), so urine volume can vary from 500 mL to 20 L/day. Skin and lung losses range from 500 mL to 8 L/day with activity, temperature and humidity: much higher in an Indian summer, a febrile patient or a burn.</p>
+<h3 class="difftitle">Routine maintenance (NICE CG174)</h3><div class="table-wrap"><table class="drug-table"><thead><tr><th>Requirement (adult, per day)</th><th>Amount</th><th>Note</th></tr></thead><tbody><tr><td>Water</td><td>25–30 mL/kg</td><td>Include ALL sources: drug diluents, flushes, feed (fluid creep)</td></tr><tr><td>Sodium</td><td>~ 1 mmol/kg</td><td>Saline alone gives 154 mmol per litre, i.e. 2–3 days’ need in 1 L</td></tr><tr><td>Potassium</td><td>~ 1 mmol/kg</td><td>More with diuretics, refeeding, GI losses</td></tr><tr><td>Chloride</td><td>~ 1 mmol/kg</td><td></td></tr><tr><td>Glucose</td><td>50–100 g</td><td>Only to prevent starvation ketosis; not nutrition</td></tr><tr><td>Fever</td><td>~ +10% water per °C above 37</td><td>Approximate; also tachypnoea, unhumidified O₂, open wounds</td></tr></tbody></table></div>
+      <div class="mc"><div class="ml2">Fluid creep</div><p>In one large ICU cohort, maintenance and "creep" (drug diluents, line flushes, electrolyte bags) made up about <strong>one-third of all fluid given</strong> and most of the sodium, far more than resuscitation boluses (Van Regenmortel 2018). Before prescribing maintenance fluid, add up what the patient is already getting. Often the answer is: none needed.</p></div>
+
+    </section>
+
+    <section id="s5">
+      <span class="sb sbd">⚗️ 5 · Composition &amp; Losses</span>
+      <h2>Electrolyte composition: compartments and losses</h2>
+      <p><span class="booktag">Oh's Table 58.6</span><strong>Electrolyte composition of body fluid compartments</strong></p>
+<div class="table-wrap"><table class="drug-table"><thead><tr><th>Electrolyte (mmol/L)</th><th>ICF</th><th>ECF: plasma</th><th>ECF: interstitial</th></tr></thead><tbody><tr><td>Sodium</td><td>10</td><td>140</td><td>145</td></tr><tr><td>Potassium</td><td>155</td><td>3.7</td><td>3.8</td></tr><tr><td>Chloride</td><td>3</td><td>102</td><td>115</td></tr><tr><td>Bicarbonate</td><td>10</td><td>28</td><td>30</td></tr><tr><td>Calcium (ionised)</td><td>&lt; 0.01</td><td>1.2</td><td>1.2</td></tr><tr><td>Magnesium</td><td>10</td><td>0.8</td><td>0.8</td></tr><tr><td>Phosphate</td><td>105</td><td>1.1</td><td>1</td></tr></tbody></table></div>
+      <p>Sodium is the main ECF cation and accounts for ~ 86% of ECF osmolality. Total body sodium is ~ 4000 mmol (58 mmol/kg). Potassium and phosphate are mainly intracellular, so a plasma value is a poor guide to total body stores.</p>
+      <p><span class="booktag">Oh's Table 58.12</span><strong>Daily volume and electrolyte composition of GI secretions</strong></p>
+<div class="table-wrap"><table class="drug-table"><thead><tr><th>Secretion</th><th>Volume (L/day)</th><th>H⁺</th><th>Na⁺</th><th>K⁺</th><th>Cl⁻</th><th>HCO₃⁻</th></tr></thead><tbody><tr><td>Saliva</td><td>0.5–1.0</td><td>0</td><td>30</td><td>20</td><td>10–35</td><td>0–15</td></tr><tr><td>Stomach</td><td>1.0–2.5</td><td>0–120</td><td>60</td><td>10</td><td>100–120</td><td>0</td></tr><tr><td>Bile</td><td>0.5</td><td>0</td><td>140</td><td>5–10</td><td>100</td><td>40–70</td></tr><tr><td>Pancreatic</td><td>0.75</td><td>0</td><td>140</td><td>5–10</td><td>70</td><td>40–70</td></tr><tr><td>Small and large gut</td><td>2.0–4.0</td><td>0</td><td>110</td><td>5–10</td><td>100</td><td>25</td></tr></tbody></table></div>
+      <div class="fs"><div class="fn" style="background:#dc2626;">1</div><div class="fb"><h4>Gastric loss (vomiting, NG aspirate)</h4><p>Loses water, Na⁺, H⁺, K⁺ and Cl⁻ → <strong>hypochloraemic metabolic alkalosis</strong>, hypokalaemia, hypovolaemia. Replace with <strong>0.9% saline + KCl</strong>.</p></div></div>
+      <div class="fs"><div class="fn" style="background:#ea580c;">2</div><div class="fb"><h4>Pancreatic or biliary fistula</h4><p>Loses HCO₃⁻-rich fluid → <strong>hyperchloraemic acidosis</strong>, hypokalaemia, hypovolaemia. Replace with a balanced crystalloid ± bicarbonate.</p></div></div>
+      <div class="fs"><div class="fn" style="background:#0d9488;">3</div><div class="fb"><h4>Intestinal loss (ileostomy, fistula, diarrhoea, ileus)</h4><p>Loses Na⁺, K⁺ and HCO₃⁻ → hypokalaemia, hypovolaemia, often acidosis. Replace with a balanced crystalloid + KCl; measure stoma output.</p></div></div>
+
+    </section>
+
+    <section id="s6">
+      <span class="sb sbx">🗺️ 6 · Where Fluid Goes</span>
+      <h2>Where a litre goes</h2>
+      <p>A fluid's effect depends on which membrane its solute can cross. Dextrose is metabolised, leaving free water that spreads through all body water. Isotonic crystalloid is confined to the ECF. Colloid molecules are too big to cross an intact capillary wall, at least initially.</p>
+<figure class="fig"><svg viewBox="0 0 680 250" role="img" aria-label="Where one litre of each fluid distributes" xmlns="http://www.w3.org/2000/svg"><rect x="170" y="30" width="34.9" height="26" rx="3" fill="#dc2626" fill-opacity="0.55"/><text x="187.4" y="47" text-anchor="middle" class="" style="fill:#fff" font-size="10" font-weight="700">83</text><rect x="204.9" y="30" width="105" height="26" rx="3" fill="#ea580c" fill-opacity="0.55"/><text x="257.4" y="47" text-anchor="middle" class="" style="fill:#fff" font-size="10" font-weight="700">250</text><rect x="309.9" y="30" width="280.1" height="26" rx="3" fill="#2563eb" fill-opacity="0.55"/><text x="449.9" y="47" text-anchor="middle" class="" style="fill:#fff" font-size="10" font-weight="700">667</text><text x="162" y="43" text-anchor="end" class="" style="fill:var(--ink)" font-size="11" font-weight="700">5% dextrose</text><text x="162" y="56" text-anchor="end" class="" font-size="9">Distributes through total body water</text><rect x="170" y="72" width="105" height="26" rx="3" fill="#dc2626" fill-opacity="0.55"/><text x="222.5" y="89" text-anchor="middle" class="" style="fill:#fff" font-size="10" font-weight="700">250</text><rect x="275" y="72" width="315" height="26" rx="3" fill="#ea580c" fill-opacity="0.55"/><text x="432.5" y="89" text-anchor="middle" class="" style="fill:#fff" font-size="10" font-weight="700">750</text><text x="162" y="85" text-anchor="end" class="" style="fill:var(--ink)" font-size="11" font-weight="700">0.9% saline / RL</text><text x="162" y="98" text-anchor="end" class="" font-size="9">Stays in ECF; ~¼ in plasma</text><rect x="170" y="114" width="336" height="26" rx="3" fill="#dc2626" fill-opacity="0.55"/><text x="338" y="131" text-anchor="middle" class="" style="fill:#fff" font-size="10" font-weight="700">800</text><rect x="506" y="114" width="84" height="26" rx="3" fill="#ea580c" fill-opacity="0.55"/><text x="548" y="131" text-anchor="middle" class="" style="fill:#fff" font-size="10" font-weight="700">200</text><text x="162" y="127" text-anchor="end" class="" style="fill:var(--ink)" font-size="11" font-weight="700">4–5% albumin</text><text x="162" y="140" text-anchor="end" class="" font-size="9">Initially mostly intravascular*</text><rect x="170" y="156" width="189" height="26" rx="3" fill="#dc2626" fill-opacity="0.55"/><text x="264.5" y="173" text-anchor="middle" class="" style="fill:#fff" font-size="10" font-weight="700">450</text><text x="162" y="169" text-anchor="end" class="" style="fill:var(--ink)" font-size="11" font-weight="700">20% albumin 100 mL</text><text x="162" y="182" text-anchor="end" class="" font-size="9">Pulls ~350 mL in from interstitium</text><text x="170" y="210" text-anchor="middle" class="" font-size="10">0 mL</text><text x="275" y="210" text-anchor="middle" class="" font-size="10">250 mL</text><text x="380" y="210" text-anchor="middle" class="" font-size="10">500 mL</text><text x="485" y="210" text-anchor="middle" class="" font-size="10">750 mL</text><text x="590" y="210" text-anchor="middle" class="" font-size="10">1000 mL</text><rect x="174" y="223" width="10" height="10" rx="2" fill="#dc2626"/><text x="194" y="232">Plasma</text><rect x="274" y="223" width="10" height="10" rx="2" fill="#ea580c"/><text x="294" y="232">Interstitial</text><rect x="394" y="223" width="10" height="10" rx="2" fill="#2563eb"/><text x="414" y="232">Intracellular</text></svg><figcaption><span class="figno">Fig A</span><b>Where 1 litre ends up</b> at equilibrium (textbook values). Only ~ 8% of 5% dextrose and ~ 25% of isotonic crystalloid remain in plasma. *Albumin stays mostly intravascular only while the endothelium is intact; in sepsis the advantage shrinks. <em>Original schematic, CritCare.in.</em></figcaption></figure>
+      <h3 class="difftitle">The revised Starling principle</h3>
+      <p>The classic teaching (filtration at the arterial end, reabsorption at the venous end) is wrong. The endothelial <strong>glycocalyx</strong> creates a protein-poor layer just under its surface, so the oncotic gradient that matters is between plasma and this sub-glycocalyx space, not the whole interstitium. In most tissues there is <strong>continuous low-level filtration and no venous reabsorption</strong>; the fluid returns via lymph (Levick &amp; Michel 2010).</p>
+      <ul class="tick-list">
+        <li>In practice, the colloid-to-crystalloid volume ratio needed in trials was only <strong>~ 1 : 1.3–1.5</strong>, not the 1 : 3–4 predicted by textbook distribution.</li>
+        <li>The volume effect is <strong>context-sensitive</strong>: when capillary pressure is low (hypovolaemia), even crystalloid stays intravascular longer; when it is high (after resuscitation), even colloid leaks.</li>
+        <li>Sepsis, surgery, hyperglycaemia, hypervolaemia (ANP release) and rapid boluses damage the glycocalyx. Rapid large boluses are part of the problem.</li>
+      </ul>
+
+    </section>
+
+    <section id="s7">
+      <span class="sb sbf">🧴 7 · The Fluids</span>
+      <h2>The fluids</h2>
+      <p><span class="booktag">Oh's Ch 58</span>Crystalloids are ion solutions that cross semi-permeable membranes: cheap, long shelf life. Colloids are plasma-derived or semi-synthetic molecules that do not (normally) cross. Human albumin 4–5% is the most used colloid.</p>
+<h3 class="difftitle">Composition of common IV fluids (mmol/L)</h3><div class="table-wrap"><table class="drug-table"><thead><tr><th>Fluid</th><th>Na⁺</th><th>K⁺</th><th>Cl⁻</th><th>Ca²⁺</th><th>Mg²⁺</th><th>Buffer</th><th>Osm (mOsm/L)</th><th>Notes</th></tr></thead><tbody><tr><td><strong>Plasma</strong></td><td>135–145</td><td>3.5–5</td><td>95–105</td><td>2.2–2.6</td><td>0.8–1</td><td>HCO₃⁻ 24</td><td>285–295</td><td>Reference</td></tr><tr class="grp"><td colspan="9">Crystalloids</td></tr><tr><td><strong>0.9% saline</strong></td><td>154</td><td>–</td><td>154</td><td>–</td><td>–</td><td>–</td><td>308</td><td>SID 0 → hyperchloraemic acidosis</td></tr><tr><td><strong>Ringer’s lactate</strong></td><td>130</td><td>4</td><td>109</td><td>1.4</td><td>–</td><td>Lactate 28</td><td>273</td><td>Slightly hypotonic</td></tr><tr><td><strong>Hartmann’s</strong></td><td>131</td><td>5</td><td>111</td><td>2</td><td>–</td><td>Lactate 29</td><td>278</td><td>Similar to RL</td></tr><tr><td><strong>Plasma-Lyte 148</strong></td><td>140</td><td>5</td><td>98</td><td>–</td><td>1.5</td><td>Acetate 27, gluconate 23</td><td>295</td><td>Ca-free: compatible with blood</td></tr><tr><td><strong>Sterofundin ISO</strong></td><td>145</td><td>4</td><td>127</td><td>2.5</td><td>1</td><td>Acetate 24, malate 5</td><td>309</td><td></td></tr><tr><td><strong>5% dextrose</strong></td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>278 (in bag)</td><td>Free water once glucose metabolised</td></tr><tr><td><strong>DNS</strong> (5% D in 0.9% NaCl)</td><td>154</td><td>–</td><td>154</td><td>–</td><td>–</td><td>–</td><td>~ 586 (in bag)</td><td>Saline + 50 g/L glucose; widely used in India</td></tr><tr><td><strong>3% saline</strong></td><td>513</td><td>–</td><td>513</td><td>–</td><td>–</td><td>–</td><td>1026</td><td>Hyponatraemia with symptoms, raised ICP</td></tr><tr class="grp"><td colspan="9">Colloids</td></tr><tr><td><strong>4–5% albumin</strong></td><td>~ 130–160</td><td>–</td><td>~ 120–130</td><td>–</td><td>–</td><td>Octanoate</td><td>~ 250–300</td><td>Product-dependent</td></tr><tr><td><strong>20% albumin</strong></td><td>~ 50–120</td><td>–</td><td>varies</td><td>–</td><td>–</td><td>Octanoate</td><td>—</td><td>Hyperoncotic; 100 mL draws ~ 350 mL into plasma</td></tr><tr><td><strong>Gelatins</strong></td><td>~ 145–154</td><td>0–5</td><td>~ 105–145</td><td>0–6</td><td>–</td><td>—</td><td>~ 300</td><td>No outcome trials; anaphylaxis risk</td></tr><tr><td><strong>HES 6% 130/0.4</strong></td><td>154</td><td>–</td><td>154</td><td>–</td><td>–</td><td>–</td><td>308</td><td><span class="no">Avoid in sepsis, critical illness (EMA restrictions)</span></td></tr></tbody></table></div>
+      <p style="font-size:.8rem;color:var(--slate)">Typical published values; brands differ slightly, so check the label. Indian maintenance solutions sold under various brand names (e.g. "Isolyte" P/M/G types) vary widely and several are hypotonic; read the composition before using them in adults or in brain injury.</p>
+<figure class="fig"><svg viewBox="0 0 680 250" role="img" aria-label="Effective strong ion difference of common IV fluids" xmlns="http://www.w3.org/2000/svg"><line class="g" x1="160" y1="30" x2="160" y2="198"/><text x="160" y="212" text-anchor="middle" class="" font-size="10">0</text><line class="g" x1="240" y1="30" x2="240" y2="198"/><text x="240" y="212" text-anchor="middle" class="" font-size="10">10</text><line class="g" x1="320" y1="30" x2="320" y2="198"/><text x="320" y="212" text-anchor="middle" class="" font-size="10">20</text><line class="g" x1="400" y1="30" x2="400" y2="198"/><text x="400" y="212" text-anchor="middle" class="" font-size="10">30</text><line class="g" x1="480" y1="30" x2="480" y2="198"/><text x="480" y="212" text-anchor="middle" class="" font-size="10">40</text><line class="g" x1="560" y1="30" x2="560" y2="198"/><text x="560" y="212" text-anchor="middle" class="" font-size="10">50</text><rect x="160" y="34" width="320" height="18" rx="3" fill="#94a3b8" fill-opacity="0.7"/><text x="152" y="47" text-anchor="end" class="" style="fill:var(--ink)" font-size="11" font-weight="700">Plasma</text><text x="486" y="47" text-anchor="start" class="" font-size="10">40</text><rect x="160" y="62" width="2" height="18" rx="3" fill="#dc2626" fill-opacity="0.7"/><text x="152" y="75" text-anchor="end" class="" style="fill:var(--ink)" font-size="11" font-weight="700">0.9% saline</text><text x="166" y="75" text-anchor="start" class="" font-size="10">0</text><rect x="160" y="90" width="232" height="18" rx="3" fill="#16a34a" fill-opacity="0.7"/><text x="152" y="103" text-anchor="end" class="" style="fill:var(--ink)" font-size="11" font-weight="700">Sterofundin ISO</text><text x="398" y="103" text-anchor="start" class="" font-size="10">29</text><rect x="160" y="118" width="224" height="18" rx="3" fill="#16a34a" fill-opacity="0.7"/><text x="152" y="131" text-anchor="end" class="" style="fill:var(--ink)" font-size="11" font-weight="700">Hartmann’s / RL</text><text x="390" y="131" text-anchor="start" class="" font-size="10">28</text><rect x="160" y="146" width="400" height="18" rx="3" fill="#d97706" fill-opacity="0.7"/><text x="152" y="159" text-anchor="end" class="" style="fill:var(--ink)" font-size="11" font-weight="700">Plasma-Lyte 148</text><text x="566" y="159" text-anchor="start" class="" font-size="10">50</text><rect x="160" y="174" width="2" height="18" rx="3" fill="#dc2626" fill-opacity="0.7"/><text x="152" y="187" text-anchor="end" class="" style="fill:var(--ink)" font-size="11" font-weight="700">5% dextrose</text><text x="166" y="187" text-anchor="start" class="" font-size="10">0</text><line x1="352" y1="26" x2="352" y2="198" stroke="#16a34a" stroke-dasharray="4 3"/><text x="352" y="22" text-anchor="middle" class="" style="fill:#16a34a" font-size="10">Ideal ≈ 24 (= plasma HCO₃⁻)</text><text x="380" y="230" text-anchor="middle" class="" font-size="10.5">Effective strong ion difference (mEq/L) after lactate/acetate/gluconate are metabolised</text></svg><figcaption><span class="figno">Fig B</span><b>Effective strong ion difference (SID) of IV fluids</b> once the organic anions are metabolised. A fluid with SID 0 (saline) dilutes plasma bicarbonate and causes hyperchloraemic acidosis; a SID near 24–28 is "balanced". <em>CritCare.in; values from published compositions (Morgan 2005).</em></figcaption></figure>
+      <div class="mb"><div class="ml">Is saline "normal"?</div><p>0.9% saline has 154 mmol/L of both Na⁺ and Cl⁻, about 50% more chloride than plasma. Large volumes cause <strong>hyperchloraemic metabolic acidosis</strong>, renal vasoconstriction (via tubuloglomerular feedback) and possibly more AKI. It remains first choice for <strong>hyponatraemia, hypochloraemic alkalosis (vomiting) and brain injury</strong> (because RL is slightly hypotonic).</p></div>
+
+    </section>
+
+    <section id="s8">
+      <span class="sb sbm">📊 8 · Evidence</span>
+      <h2>What the trials show</h2>
+<h3 class="difftitle">Landmark fluid trials</h3><div class="table-wrap"><table class="drug-table"><thead><tr><th>Trial</th><th>Comparison</th><th>Patients</th><th>Main finding</th></tr></thead><tbody><tr class="grp"><td colspan="4">Albumin vs saline</td></tr><tr><td><strong>SAFE</strong> (NEJM 2004)</td><td>4% albumin vs 0.9% saline</td><td>6997 mixed ICU</td><td>No difference in 28-day mortality (20.9 vs 21.1%). Safe overall.</td></tr><tr><td><strong>SAFE-TBI</strong> (NEJM 2007)</td><td>Albumin vs saline in TBI</td><td>460</td><td><span style="color:#b91c1c;font-weight:700">Higher mortality with albumin</span> (33.2 vs 20.4% at 24 months). Avoid albumin in TBI.</td></tr><tr><td><strong>ALBIOS</strong> (NEJM 2014)</td><td>20% albumin to Alb ≥ 30 g/L + crystalloid vs crystalloid</td><td>1818 severe sepsis</td><td>No overall difference; post-hoc benefit in septic shock subgroup.</td></tr><tr class="grp"><td colspan="4">Starches</td></tr><tr><td><strong>CHEST</strong> (NEJM 2012)</td><td>6% HES 130/0.4 vs saline</td><td>7000 ICU</td><td>No mortality difference; more RRT with HES.</td></tr><tr><td><strong>6S</strong> (NEJM 2012)</td><td>HES 130/0.42 vs Ringer’s acetate</td><td>798 severe sepsis</td><td>Higher 90-day mortality (51 vs 43%) and more RRT with HES.</td></tr><tr class="grp"><td colspan="4">Balanced vs saline</td></tr><tr><td><strong>SMART</strong> (NEJM 2018)</td><td>Balanced (RL/PlasmaLyte) vs saline, cluster crossover</td><td>15,802 ICU</td><td>Fewer major adverse kidney events at 30 days (14.3 vs 15.4%).</td></tr><tr><td><strong>BaSICS</strong> (JAMA 2021)</td><td>PlasmaLyte vs saline (75 Brazilian ICUs)</td><td>11,052</td><td>No difference in 90-day mortality.</td></tr><tr><td><strong>PLUS</strong> (NEJM 2022)</td><td>PlasmaLyte 148 vs saline (ANZ)</td><td>5037</td><td>No difference in 90-day mortality.</td></tr><tr><td><strong>Meta-analysis</strong> (Hammond, NEJM Evid 2022)</td><td>All balanced vs saline</td><td>~ 35,000</td><td>RR death 0.96 (0.91–1.01); Bayesian 89.5% probability balanced is better.</td></tr><tr class="grp"><td colspan="4">How much</td></tr><tr><td><strong>FEAST</strong> (NEJM 2011)</td><td>20–40 mL/kg bolus vs maintenance only</td><td>3141 African children, severe febrile illness</td><td><span style="color:#b91c1c;font-weight:700">Boluses increased 48-h mortality</span> (10.6 vs 7.3%).</td></tr><tr><td><strong>CLASSIC</strong> (NEJM 2022)</td><td>Restrictive vs standard IV fluid after initial resuscitation</td><td>1554 septic shock</td><td>No difference in 90-day mortality; restriction was safe.</td></tr><tr><td><strong>CLOVERS</strong> (NEJM 2023)</td><td>Restrictive (early vasopressor) vs liberal fluid</td><td>1563 sepsis-induced hypotension</td><td>No difference in 90-day mortality.</td></tr></tbody></table></div>
+      <div class="ec"><p><strong>Bottom line (Oh's and SSC 2026):</strong> use <strong>crystalloids first</strong>; prefer <strong>balanced crystalloids</strong> in most patients; consider <strong>albumin</strong> when large volumes of crystalloid are needed in septic shock; <strong>never HES</strong> in sepsis or critical illness; <strong>avoid albumin and hypotonic fluids in TBI</strong>; give fluid only while the patient is fluid-responsive and needs more flow.</p></div>
+
+    </section>
+
+    <section id="s9">
+      <span class="sb sbg">🔄 9 · Prescribing in Phases</span>
+      <h2>Prescribing in phases</h2>
+      <p>The same patient needs different fluid strategies over time. The <strong>ROSE</strong> model (Malbrain) divides fluid therapy into four phases, and the commonest error is to keep prescribing phase-1 fluid in phase 3.</p>
+<figure class="fig"><svg viewBox="0 0 680 310" role="img" aria-label="Four phases of fluid therapy: resuscitation, optimisation, stabilisation, evacuation" xmlns="http://www.w3.org/2000/svg"><line class="ax" x1="60" y1="166.7" x2="620" y2="166.7"/><rect x="60" y="40" width="140" height="190" style="fill:#dc2626" fill-opacity=".08"/><text x="130" y="30" text-anchor="middle" class="" style="fill:#dc2626" font-size="11" font-weight="700">R · Resuscitation</text><text x="130" y="246" text-anchor="middle" class="" font-size="10">Minutes</text><text x="130" y="259" text-anchor="middle" class="" font-size="10">Salvage: boluses</text><text x="130" y="272" text-anchor="middle" class="" font-size="10">Save life</text><rect x="200" y="40" width="140" height="190" style="fill:#d97706" fill-opacity=".08"/><text x="270" y="30" text-anchor="middle" class="" style="fill:#d97706" font-size="11" font-weight="700">O · Optimisation</text><text x="270" y="246" text-anchor="middle" class="" font-size="10">Hours</text><text x="270" y="259" text-anchor="middle" class="" font-size="10">Fluid challenges</text><text x="270" y="272" text-anchor="middle" class="" font-size="10">only if responsive</text><rect x="340" y="40" width="140" height="190" style="fill:#2563eb" fill-opacity=".08"/><text x="410" y="30" text-anchor="middle" class="" style="fill:#2563eb" font-size="11" font-weight="700">S · Stabilisation</text><text x="410" y="246" text-anchor="middle" class="" font-size="10">Days</text><text x="410" y="259" text-anchor="middle" class="" font-size="10">Maintenance only</text><text x="410" y="272" text-anchor="middle" class="" font-size="10">Neutral balance</text><rect x="480" y="40" width="140" height="190" style="fill:#16a34a" fill-opacity=".08"/><text x="550" y="30" text-anchor="middle" class="" style="fill:#16a34a" font-size="11" font-weight="700">E · Evacuation</text><text x="550" y="246" text-anchor="middle" class="" font-size="10">Days–weeks</text><text x="550" y="259" text-anchor="middle" class="" font-size="10">De-resuscitation</text><text x="550" y="272" text-anchor="middle" class="" font-size="10">Diuretics / UF</text><path d="M60,166.7 L62.8,162.7 L65.6,159 L68.4,155.3 L71.2,151.8 L74,148.4 L76.8,145.1 L79.6,142 L82.4,139 L85.2,136 L88,133.2 L90.8,130.5 L93.6,127.8 L96.4,125.3 L99.2,122.9 L102,120.5 L104.8,118.2 L107.6,116.1 L110.4,113.9 L113.2,111.9 L116,109.9 L118.8,108 L121.6,106.2 L124.4,104.5 L127.2,102.8 L130,101.1 L132.8,99.5 L135.6,98 L138.4,96.5 L141.2,95.1 L144,93.8 L146.8,92.4 L149.6,91.2 L152.4,90 L155.2,88.8 L158,87.6 L160.8,86.5 L163.6,85.5 L166.4,84.5 L169.2,83.5 L172,82.5 L174.8,81.6 L177.6,80.7 L180.4,79.9 L183.2,79.1 L186,78.3 L188.8,77.5 L191.6,76.8 L194.4,76.1 L197.2,75.4 L200,74.7 L202.8,74.1 L205.6,73.5 L208.4,72.9 L211.2,72.3 L214,71.7 L216.8,71.2 L219.6,70.7 L222.4,70.2 L225.2,69.7 L228,69.3 L230.8,68.8 L233.6,68.4 L236.4,68 L239.2,67.6 L242,67.2 L244.8,66.8 L247.6,66.5 L250.4,66.1 L253.2,65.8 L256,65.5 L258.8,65.2 L261.6,64.9 L264.4,64.6 L267.2,64.3 L270,64.1 L272.8,63.8 L275.6,63.6 L278.4,63.3 L281.2,63.1 L284,62.9 L286.8,62.7 L289.6,62.5 L292.4,62.3 L295.2,62.1 L298,61.9 L300.8,61.7 L303.6,61.5 L306.4,61.4 L309.2,61.2 L312,61 L314.8,60.9 L317.6,60.8 L320.4,60.6 L323.2,60.5 L326,60.4 L328.8,60.2 L331.6,60.1 L334.4,60 L337.2,59.9 L340,59.8 L342.8,59.7 L345.6,59.6 L348.4,59.5 L351.2,59.4 L354,59.3 L356.8,59.2 L359.6,59.1 L362.4,59.1 L365.2,59 L368,58.9 L370.8,58.8 L373.6,58.8 L376.4,58.7 L379.2,58.6 L382,58.6 L384.8,58.5 L387.6,58.4 L390.4,58.4 L393.2,58.3 L396,58.3 L398.8,58.2 L401.6,58.2 L404.4,58.1 L407.2,58.1 L410,58.1 L412.8,58 L415.6,58 L418.4,57.9 L421.2,57.9 L424,57.9 L426.8,57.8 L429.6,57.8 L432.4,57.8 L435.2,57.7 L438,57.7 L440.8,57.7 L443.6,57.6 L446.4,57.6 L449.2,57.6 L452,57.6 L454.8,57.5 L457.6,57.5 L460.4,57.5 L463.2,57.5 L466,57.5 L468.8,57.4 L471.6,57.4 L474.4,57.4 L477.2,57.4 L480,57.4 L482.8,57.4 L485.6,57.6 L488.4,57.9 L491.2,58.2 L494,58.5 L496.8,58.9 L499.6,59.4 L502.4,59.8 L505.2,60.3 L508,60.9 L510.8,61.5 L513.6,62.1 L516.4,62.7 L519.2,63.4 L522,64.1 L524.8,64.9 L527.6,65.6 L530.4,66.4 L533.2,67.2 L536,68.1 L538.8,68.9 L541.6,69.8 L544.4,70.8 L547.2,71.7 L550,72.7 L552.8,73.7 L555.6,74.7 L558.4,75.7 L561.2,76.8 L564,77.9 L566.8,79 L569.6,80.1 L572.4,81.2 L575.2,82.4 L578,83.6 L580.8,84.8 L583.6,86 L586.4,87.3 L589.2,88.6 L592,89.9 L594.8,91.2 L597.6,92.5 L600.4,93.8 L603.2,95.2 L606,96.6 L608.8,98 L611.6,99.4 L614.4,100.9 L617.2,102.3 L620,103.8" fill="none" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" opacity="1"/><path d="M60,166.7 L62.8,162.7 L65.6,159 L68.4,155.3 L71.2,151.8 L74,148.4 L76.8,145.1 L79.6,142 L82.4,139 L85.2,136 L88,133.2 L90.8,130.5 L93.6,127.8 L96.4,125.3 L99.2,122.9 L102,120.5 L104.8,118.2 L107.6,116.1 L110.4,113.9 L113.2,111.9 L116,109.9 L118.8,108 L121.6,106.2 L124.4,104.5 L127.2,102.8 L130,101.1 L132.8,99.5 L135.6,98 L138.4,96.5 L141.2,95.1 L144,93.8 L146.8,92.4 L149.6,91.2 L152.4,90 L155.2,88.8 L158,87.6 L160.8,86.5 L163.6,85.5 L166.4,84.5 L169.2,83.5 L172,82.5 L174.8,81.6 L177.6,80.7 L180.4,79.9 L183.2,79.1 L186,78.3 L188.8,77.5 L191.6,76.8 L194.4,76.1 L197.2,75.4 L200,74.7 L202.8,74.1 L205.6,73.5 L208.4,72.9 L211.2,72.3 L214,71.7 L216.8,71.2 L219.6,70.7 L222.4,70.2 L225.2,69.7 L228,69.3 L230.8,68.8 L233.6,68.4 L236.4,68 L239.2,67.6 L242,67.2 L244.8,66.8 L247.6,66.5 L250.4,66.1 L253.2,65.8 L256,65.5 L258.8,65.2 L261.6,64.9 L264.4,64.6 L267.2,64.3 L270,64.1 L272.8,63.8 L275.6,63.6 L278.4,63.3 L281.2,63.1 L284,62.9 L286.8,62.7 L289.6,62.5 L292.4,62.3 L295.2,62.1 L298,61.9 L300.8,61.7 L303.6,61.5 L306.4,61.4 L309.2,61.2 L312,61 L314.8,60.9 L317.6,60.8 L320.4,60.6 L323.2,60.5 L326,60.4 L328.8,60.2 L331.6,60.1 L334.4,60 L337.2,59.9 L340,59.8 L342.8,59.5 L345.6,59.3 L348.4,59 L351.2,58.8 L354,58.6 L356.8,58.3 L359.6,58.1 L362.4,57.9 L365.2,57.6 L368,57.4 L370.8,57.2 L373.6,57 L376.4,56.8 L379.2,56.6 L382,56.3 L384.8,56.1 L387.6,55.9 L390.4,55.7 L393.2,55.5 L396,55.3 L398.8,55.1 L401.6,54.9 L404.4,54.7 L407.2,54.6 L410,54.4 L412.8,54.2 L415.6,54 L418.4,53.8 L421.2,53.6 L424,53.4 L426.8,53.2 L429.6,53.1 L432.4,52.9 L435.2,52.7 L438,52.5 L440.8,52.4 L443.6,52.2 L446.4,52 L449.2,51.8 L452,51.7 L454.8,51.5 L457.6,51.3 L460.4,51.1 L463.2,51 L466,50.8 L468.8,50.6 L471.6,50.5 L474.4,50.3 L477.2,50.1 L480,50 L482.8,49.8 L485.6,49.6 L488.4,49.5 L491.2,49.3 L494,49.2 L496.8,49 L499.6,48.8 L502.4,48.7 L505.2,48.5 L508,48.3 L510.8,48.2 L513.6,48 L516.4,47.9 L519.2,47.7 L522,47.6 L524.8,47.4 L527.6,47.2 L530.4,47.1 L533.2,46.9 L536,46.8 L538.8,46.6 L541.6,46.5 L544.4,46.3 L547.2,46.1 L550,46 L552.8,45.8 L555.6,45.7 L558.4,45.5 L561.2,45.4 L564,45.2 L566.8,45.1 L569.6,44.9 L572.4,44.8 L575.2,44.6 L578,44.5 L580.8,44.3 L583.6,44.2 L586.4,44 L589.2,43.9 L592,43.7 L594.8,43.5 L597.6,43.4 L600.4,43.2 L603.2,43.1 L606,42.9 L608.8,42.8 L611.6,42.6 L614.4,42.5 L617.2,42.3 L620,42.2" fill="none" stroke="#dc2626" stroke-width="2" stroke-dasharray="6 4" stroke-linejoin="round" stroke-linecap="round" opacity="1"/><text x="613" y="97" text-anchor="end" class="" style="fill:#dc2626" font-size="10.5">No de-escalation: overload</text><text x="67" y="52.7" text-anchor="start" class="t" font-size="10.5">Cumulative fluid balance (L)</text><text x="54" y="212.9" text-anchor="end" class="" font-size="10">-2</text><text x="54" y="170.7" text-anchor="end" class="" font-size="10">0</text><text x="54" y="128.4" text-anchor="end" class="" font-size="10">+2</text><text x="54" y="86.2" text-anchor="end" class="" font-size="10">+4</text><text x="54" y="44" text-anchor="end" class="" font-size="10">+6</text></svg><figcaption><span class="figno">Fig C</span><b>The four phases of fluid therapy (ROSE).</b> Resuscitation saves life; optimisation titrates to perfusion; stabilisation aims for neutral balance; evacuation (de-resuscitation) removes the excess. Without active de-escalation, cumulative balance keeps rising (dashed). <em>Original schematic after Malbrain et al., Ann Intensive Care 2018.</em></figcaption></figure>
+      <h3 class="difftitle">How to give a fluid challenge</h3>
+      <div class="fs"><div class="fn" style="background:#1d5fc4;">1</div><div class="fb"><h4>Ask three questions first</h4><p>Is there hypoperfusion? Is the patient likely to be fluid-responsive (PLR, PPV, VTI)? Is it safe (lungs, RV, intra-abdominal pressure)?</p></div></div>
+      <div class="fs"><div class="fn" style="background:#1d5fc4;">2</div><div class="fb"><h4>Give a defined dose quickly</h4><p>250–500 mL crystalloid (or 4 mL/kg) over 10–15 minutes. A "bolus" over 2 hours is not a challenge.</p></div></div>
+      <div class="fs"><div class="fn" style="background:#1d5fc4;">3</div><div class="fb"><h4>Set a target and a safety limit beforehand</h4><p>Target: SV/CO ↑ ≥ 10–15%, MAP, CRT, lactate. Limit: rising CVP without CO rise, worsening oxygenation, B-lines, IAP.</p></div></div>
+      <div class="fs"><div class="fn" style="background:#1d5fc4;">4</div><div class="fb"><h4>Reassess and decide</h4><p>Responded and still hypoperfused → repeat. Did not respond → stop fluid; think vasopressor/inotrope.</p></div></div>
+      <h3 class="difftitle">De-resuscitation</h3>
+      <p>Once shock has resolved, actively aim for a <strong>neutral then negative balance</strong>: stop maintenance fluids, concentrate infusions, feed enterally, and use diuretics or ultrafiltration if needed. A positive balance beyond day 3 is associated with higher mortality in many cohorts (e.g. Vincent, SOAP study).</p>
+
+    </section>
+
+    <section id="s10">
+      <span class="sb sbd">🎯 10 · Special Situations</span>
+      <h2>Special situations</h2>
+<h3 class="difftitle">Fluid choice by clinical scenario</h3><div class="table-wrap"><table class="drug-table"><thead><tr><th>Situation</th><th>Preferred approach</th><th>Avoid</th></tr></thead><tbody><tr><td><strong>Traumatic brain injury</strong></td><td>0.9% saline; keep Na⁺ 140–150 if ICP high; hypertonic saline for raised ICP</td><td>Albumin (SAFE-TBI), hypotonic fluids, RL in large volumes, 5% dextrose</td></tr><tr><td><strong>Haemorrhagic shock</strong></td><td>Blood products early (1:1:1), permissive hypotension until control (not in TBI)</td><td>Large crystalloid volumes (dilutional coagulopathy)</td></tr><tr><td><strong>Septic shock</strong></td><td>30 mL/kg crystalloid as a guide in the first 3 h, then responsiveness-guided; balanced; albumin if large volumes</td><td>HES; gelatins; blind repeated boluses</td></tr><tr><td><strong>DKA</strong></td><td>0.9% saline or balanced crystalloid initially; add dextrose when glucose &lt; 250 mg/dL</td><td>Hypotonic fluid too early (cerebral oedema in young)</td></tr><tr><td><strong>Burns</strong></td><td>Parkland 2–4 mL/kg/%TBSA in 24 h (half in first 8 h), RL, titrated to urine 0.5 mL/kg/h</td><td>Over-resuscitation ("fluid creep", compartment syndromes)</td></tr><tr><td><strong>Cirrhosis</strong></td><td>Albumin for SBP, after large-volume paracentesis (6–8 g/L removed), and with terlipressin in HRS-AKI</td><td>Excess saline (ascites)</td></tr><tr><td><strong>Dengue shock</strong></td><td>WHO 2009 graded crystalloid protocol, 5–10 mL/kg/h stepped down by haematocrit and clinical response</td><td>Free fluids in the leak phase without monitoring; continuing fluids after defervescence (reabsorption overload)</td></tr><tr><td><strong>Heart failure / ARDS</strong></td><td>Conservative strategy once shock resolved (FACTT: more ventilator-free days)</td><td>Maintenance fluids by habit</td></tr><tr><td><strong>Children</strong></td><td>Isotonic maintenance fluids (Na ~ 140)</td><td>Hypotonic maintenance (hyponatraemic encephalopathy)</td></tr></tbody></table></div>
+    </section>
+
+    <section id="s11">
+      <span class="sb sbc">🇮🇳 11 · Indian Setting</span>
+      <h2>The Indian setting</h2>
+      <ul class="tick-list">
+        <li><strong>DNS and RL are the default ward fluids</strong> in many Indian hospitals. DNS gives 154 mmol of sodium per litre plus 50 g glucose: fine for short-term replacement, but it is a hypernatraemia and hyperglycaemia risk as routine "maintenance".</li>
+        <li><strong>Plasma-Lyte and Sterofundin</strong> are available but cost several times more than RL. For most patients RL is an adequate balanced crystalloid.</li>
+        <li><strong>Hot climate</strong>: insensible losses are far higher in summer; patients arriving from the field (heat stroke, agricultural poisoning) are often severely dehydrated.</li>
+        <li><strong>Tropical infections</strong>: dengue, malaria and leptospirosis need very different fluid strategies (dengue's capillary leak vs malaria's risk of pulmonary oedema). See <a href="topic-febrile-illness.html">Tropical fevers</a>.</li>
+        <li><strong>Albumin</strong> is expensive; use it where evidence supports it (cirrhosis, large-volume septic shock), not to "correct" a low albumin.</li>
+      </ul>
+
+    </section>
+
+    <section id="s12">
+      <span class="sb sbe">⚠️ 12 · Common Mistakes</span>
+      <h2>Common mistakes</h2>
+      <ul class="cross-list">
+        <li><strong>Prescribing maintenance fluid by habit</strong> ("1 NS, 1 DNS 8-hourly") on top of feeds and drug infusions.</li>
+        <li><strong>Treating a low urine output with fluid</strong> after resuscitation, when the cause is AKI or ADH (oliguria is normal after surgery).</li>
+        <li><strong>Hypotonic fluid in brain injury or in children.</strong></li>
+        <li><strong>Large volumes of saline</strong> causing hyperchloraemic acidosis, then misreading it as ongoing shock.</li>
+        <li><strong>Albumin to correct hypoalbuminaemia</strong>: no outcome benefit (Oh's).</li>
+        <li><strong>Never planning de-resuscitation.</strong> Fluid given in hour 1 is still in the lungs on day 5.</li>
+        <li><strong>Ignoring the cumulative balance chart.</strong> Read it on every round.</li>
+      </ul>
+
+    </section>
+
+    <section id="s13">
+      <span class="sb sbw">🎓 13 · Exam Pearls</span>
+      <h2>Exam pearls</h2>
+      <div class="ec"><p><strong>Q: Body water compartments in a 70-kg man?</strong><br>TBW 42 L (60%); ICF 25 L (35% weight); ECF 17 L (25%), of which interstitial 14 L and plasma 3 L. Blood volume 75 mL/kg (Oh’s Table 58.1).</p></div>
+      <div class="ec"><p><strong>Q: Osmolality thresholds for ADH?</strong><br>Suppressed at ~ 280 mOsm/kg; maximal at ~ 295. Released with &gt; 30% volume loss regardless of osmolality.</p></div>
+      <div class="ec"><p><strong>Q: Effect of 1 L water excess on Na⁺?</strong><br>Falls 3.0–3.5 mmol/L (ECF +400 mL, ICF +600 mL).</p></div>
+      <div class="ec"><p><strong>Q: Composition of 0.9% saline and Hartmann’s?</strong><br>Saline: Na 154, Cl 154, osm 308. Hartmann’s: Na 131, K 5, Cl 111, Ca 2, lactate 29.</p></div>
+      <div class="ec"><p><strong>Q: Which trial showed harm from albumin in TBI?</strong><br>SAFE-TBI (2007): higher 24-month mortality with 4% albumin.</p></div>
+      <div class="ec"><p><strong>Q: Which trial showed harm from fluid boluses in children?</strong><br>FEAST (2011): 20–40 mL/kg boluses in African children with severe febrile illness increased 48-h mortality.</p></div>
+      <div class="ec"><p><strong>Q: GI loss causing metabolic alkalosis vs acidosis?</strong><br>Gastric loss → hypochloraemic alkalosis. Pancreatic/biliary/intestinal loss → (hyperchloraemic) acidosis.</p></div>
+
+    </section>
+
+    <section id="s14">
+      <span class="sb sbx">⭐ 14 · Key Differences</span>
+      <h2>Key differences</h2>
+      <div class="diff-intro"><p>Pairs that come up on rounds and in exams.</p></div>
+      <h3 class="difftitle">Crystalloid vs colloid</h3>
+<div class="table-wrap"><table class="drug-table"><thead><tr><th></th><th>Crystalloid</th><th>Colloid</th></tr></thead><tbody><tr><td>Crosses capillary wall</td><td>Yes (ions)</td><td>No (large molecules), if endothelium intact</td></tr><tr><td>Volume ratio in trials</td><td>~ 1.3–1.5</td><td>1</td></tr><tr><td>Cost</td><td>Low</td><td>High (albumin)</td></tr><tr><td>Outcome benefit</td><td>First-line (Oh’s)</td><td>Albumin: possible in septic shock; HES: harm</td></tr></tbody></table></div>
+      <h3 class="difftitle">Osmolality vs tonicity</h3>
+<div class="table-wrap"><table class="drug-table"><thead><tr><th></th><th>Osmolality</th><th>Tonicity</th></tr></thead><tbody><tr><td>Counts</td><td>All solutes</td><td>Only solutes that cannot cross membranes</td></tr><tr><td>Urea, ethanol</td><td>Raise it</td><td>Do not raise it</td></tr><tr><td>Shifts water out of cells?</td><td>Not necessarily</td><td>Yes, if raised</td></tr></tbody></table></div>
+      <h3 class="difftitle">0.9% saline vs balanced crystalloid</h3>
+<div class="table-wrap"><table class="drug-table"><thead><tr><th></th><th>0.9% saline</th><th>Balanced (RL, PlasmaLyte)</th></tr></thead><tbody><tr><td>Chloride</td><td>154 (supraphysiological)</td><td>98–111</td></tr><tr><td>Acid–base</td><td>Hyperchloraemic acidosis</td><td>Near-neutral</td></tr><tr><td>Preferred in</td><td>TBI, hyponatraemia, vomiting/alkalosis</td><td>Most other ICU patients, DKA (reasonable)</td></tr><tr><td>Kidney events</td><td>Slightly more (SMART)</td><td>Slightly fewer</td></tr></tbody></table></div>
+    </section>
+
+    <section id="s15" class="references-section">
+      <span class="sb sbr">📚 15 · References</span>
+      <h2>References</h2>
+      <p style="font-size:.85rem;color:var(--slate);">Oh’s Tables 58.1–58.6 and 58.12 and Fig 58.1 are reproduced or redrawn here. Tables 58.7–58.11 and Boxes 58.1–58.16 (individual electrolyte disorders) belong to the Electrolyte emergencies chapter.</p>
+      <ol class="ref-list">
+        <li><strong>Delaney A, Nair P, Hammond NE, Finfer S, Myburgh J.</strong> Fluid and electrolyte therapy. In: Oh’s Intensive Care Manual. 2026; Chapter 58.</li>
+        <li><strong>Myburgh JA, Mythen MG.</strong> Resuscitation fluids. <em>N Engl J Med.</em> 2013;369:1243–51.</li>
+        <li><strong>Finfer S, Bellomo R, Boyce N, et al. (SAFE).</strong> A comparison of albumin and saline for fluid resuscitation in the ICU. <em>N Engl J Med.</em> 2004;350:2247–56.</li>
+        <li><strong>SAFE Study Investigators.</strong> Saline or albumin for fluid resuscitation in patients with traumatic brain injury. <em>N Engl J Med.</em> 2007;357:874–84.</li>
+        <li><strong>Caironi P, Tognoni G, Masson S, et al. (ALBIOS).</strong> Albumin replacement in patients with severe sepsis or septic shock. <em>N Engl J Med.</em> 2014;370:1412–21.</li>
+        <li><strong>Myburgh JA, Finfer S, Bellomo R, et al. (CHEST).</strong> Hydroxyethyl starch or saline for fluid resuscitation in intensive care. <em>N Engl J Med.</em> 2012;367:1901–11.</li>
+        <li><strong>Perner A, Haase N, Guttormsen AB, et al. (6S).</strong> Hydroxyethyl starch 130/0.42 versus Ringer’s acetate in severe sepsis. <em>N Engl J Med.</em> 2012;367:124–34.</li>
+        <li><strong>Semler MW, Self WH, Wanderer JP, et al. (SMART).</strong> Balanced crystalloids versus saline in critically ill adults. <em>N Engl J Med.</em> 2018;378:829–39.</li>
+        <li><strong>Zampieri FG, Machado FR, Biondi RS, et al. (BaSICS).</strong> Effect of intravenous fluid treatment with a balanced solution vs 0.9% saline. <em>JAMA.</em> 2021;326:818–29.</li>
+        <li><strong>Finfer S, Micallef S, Hammond N, et al. (PLUS).</strong> Balanced multielectrolyte solution versus saline in critically ill adults. <em>N Engl J Med.</em> 2022;386:815–26.</li>
+        <li><strong>Hammond NE, Zampieri FG, Di Tanna GL, et al.</strong> Balanced crystalloids versus saline in critically ill adults: a systematic review with meta-analysis. <em>NEJM Evid.</em> 2022;1(2).</li>
+        <li><strong>Maitland K, Kiguli S, Opoka RO, et al. (FEAST).</strong> Mortality after fluid bolus in African children with severe infection. <em>N Engl J Med.</em> 2011;364:2483–95.</li>
+        <li><strong>Meyhoff TS, Hjortrup PB, Wetterslev J, et al. (CLASSIC).</strong> Restriction of intravenous fluid in ICU patients with septic shock. <em>N Engl J Med.</em> 2022;386:2459–70.</li>
+        <li><strong>NHLBI PETAL Network (CLOVERS).</strong> Early restrictive or liberal fluid management for sepsis-induced hypotension. <em>N Engl J Med.</em> 2023;388:499–510.</li>
+        <li><strong>Malbrain MLNG, Van Regenmortel N, Saugel B, et al.</strong> Principles of fluid management and stewardship in septic shock: it is time to consider the four D’s and the four phases. <em>Ann Intensive Care.</em> 2018;8:66.</li>
+        <li><strong>Van Regenmortel N, Verbrugghe W, Roelant E, et al.</strong> Maintenance fluid therapy and fluid creep impose more significant fluid, sodium, and chloride burdens than resuscitation fluids in critically ill patients. <em>Intensive Care Med.</em> 2018;44:409–17.</li>
+        <li><strong>Woodcock TE, Woodcock TM.</strong> Revised Starling equation and the glycocalyx model of transvascular fluid exchange. <em>Br J Anaesth.</em> 2012;108:384–94.</li>
+        <li><strong>NICE.</strong> Intravenous fluid therapy in adults in hospital (CG174). 2013, updated 2017.</li>
+        <li><strong>World Health Organization.</strong> Dengue: guidelines for diagnosis, treatment, prevention and control. 2009.</li>
+      </ol>
+    </section>
+  </main>
+</div>
+<footer class="footer">
+  <div class="footer-inner">
+    <span class="footer-brand">Crit<span>Care</span>.in</span>
+    <ul class="footer-links"><li><a href="index.html">Home</a></li><li><a href="topics.html">Topics</a></li><li><a href="scores.html">Scores</a></li><li><a href="abg-calculator.html">ABG</a></li><li><a href="ai-tool.html">AI Tool</a></li></ul>
+    <p>© 2026 Dr. Anmol Srivastava · SGPGIMS Lucknow</p>
+  </div>
+</footer>
+  <nav class="mobile-nav-bar">
+    <a href="index.html"><span class="mn-icon">🏠</span>Home</a>
+    <a href="topics.html"><span class="mn-icon">📚</span>Topics</a>
+    <a href="abg-calculator.html"><span class="mn-icon">🩺</span>ABG</a>
+    <a href="scores.html"><span class="mn-icon">📊</span>Scores</a>
+    <a href="ai-tool.html"><span class="mn-icon">🤖</span>AI Tool</a>
+  </nav>
+  <script src="/pwa.js"></script>
+</body>
+</html>
