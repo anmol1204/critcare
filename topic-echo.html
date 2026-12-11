@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+  <link rel="manifest" href="/manifest.json"/>
+  <meta name="theme-color" content="#1e6fd9"/>
+  <meta name="apple-mobile-web-app-capable" content="yes"/>
+  <meta name="apple-mobile-web-app-status-bar-style" content="default"/>
+  <meta name="apple-mobile-web-app-title" content="CritCare"/>
+  <link rel="apple-touch-icon" href="/icon-apple.png"/>
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"/>
+  <title>Echocardiography & POCUS in the ICU: LV, RV, VTI, Tamponade, Shock — CritCare.in</title>
+  <meta name="description" content="Critical care echocardiography: Doppler physics and Bernoulli, POCUS vs comprehensive echo, the basic views, LV function and LVOT VTI, RV size, TAPSE and the D-sign, RVSP, valve pitfalls, fluid responsiveness with PLR, VExUS, E/e′, tamponade, dynamic LVOT obstruction, PE, cardiac arrest and TOE. All tables and figures from Oh’s Intensive Care Manual 2026, Ch 25." />
+  <link rel="canonical" href="https://critcare.in/topic-echo.html" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="shared.css"/>
+  <script src="darkmode.js"></script>
+  <script src="access.js"></script>
+  <script type="module" src="cc-cloud.js"></script>
+  <style>
+    .bq{border-left:3px solid var(--blue);padding:.8rem 1.2rem;margin:1rem 0;background:var(--bg-alt);border-radius:0 8px 8px 0;}
+    .bq p{font-size:.9rem;color:var(--slate);line-height:1.7;margin:0;font-style:italic;}
+    .bq cite{font-size:.75rem;font-weight:700;color:var(--blue);font-style:normal;display:block;margin-top:.4rem;}
+    .mb{background:linear-gradient(135deg,#f5f3ff,#ede9fe);border:1px solid #c4b5fd;border-radius:10px;padding:1.2rem;margin:1.2rem 0;}
+    .mb .ml{font-size:.7rem;font-weight:800;text-transform:uppercase;letter-spacing:.1em;color:#5b21b6;margin-bottom:.6rem;}
+    .mb p,.mb ul{font-size:.9rem;color:#3b0764;line-height:1.75;margin:0;}
+    .mb ul{padding-left:1.2rem;}
+    .mb strong{color:#4c1d95;}
+    .mc{background:#fef2f2;border:1px solid #fecaca;border-radius:10px;padding:1rem 1.2rem;margin:.5rem 0;}
+    .mc .ml2{font-size:.68rem;font-weight:700;color:#991b1b;text-transform:uppercase;letter-spacing:.08em;margin-bottom:.4rem;}
+    .mc p{font-size:.88rem;color:#7f1d1d;line-height:1.7;margin:0;}
+    .ec{background:#eff6ff;border:1px solid #bfdbfe;border-radius:10px;padding:.9rem 1.1rem;margin:.4rem 0;}
+    .ec p{font-size:.88rem;color:#1e40af;line-height:1.7;margin:0;}
+    .ec strong{color:#1e3a8a;}
+    .sb{display:inline-flex;align-items:center;gap:.5rem;font-size:.68rem;font-weight:800;text-transform:uppercase;letter-spacing:.1em;padding:.3rem .8rem;border-radius:20px;margin-bottom:.8rem;}
+    .sbw{background:#dbeafe;color:#1e40af;}.sbm{background:#ede9fe;color:#5b21b6;}.sbg{background:#dcfce7;color:#166534;}.sbd{background:#ffedd5;color:#9a3412;}.sbf{background:#f0fdf4;color:#14532d;border:1px solid #86efac;}.sbe{background:#fee2e2;color:#991b1b;}.sbx{background:#fef9c3;color:#854d0e;}.sbc{background:#cffafe;color:#155e75;}.sbr{background:var(--bg-alt);color:var(--slate);border:1px solid var(--line);}
+    .fs{display:flex;gap:.8rem;align-items:flex-start;margin-bottom:.8rem;}
+    .fn{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.9rem;color:#fff;flex-shrink:0;margin-top:.2rem;}
+    .fb{background:var(--bg-alt);border:1px solid var(--line);border-radius:10px;padding:1rem 1.2rem;flex:1;}
+    .fb h4{font-size:.88rem;font-weight:700;color:var(--ink);margin-bottom:.4rem;}
+    .fb p,.fb ul{font-size:.85rem;color:var(--slate);line-height:1.7;margin:0;}
+    .fb ul{padding-left:1.1rem;}
+    .fb strong{color:var(--ink);}
+    .flow-arrow{text-align:center;color:var(--blue);font-size:1.2rem;margin:.1rem 0;}
+    .diff-intro{background:linear-gradient(135deg,#ecfeff,#cffafe);border:1px solid #67e8f9;border-radius:12px;padding:1.1rem 1.3rem;margin:1rem 0 1.4rem;}
+    .diff-intro p{font-size:.9rem;color:#155e75;line-height:1.7;margin:0;}
+    .diff-intro strong{color:#0e7490;}
+    .tick-list,.cross-list{list-style:none;padding-left:0;margin:.4rem 0;}
+    .tick-list li,.cross-list li{position:relative;padding-left:1.6rem;margin-bottom:.5rem;font-size:.9rem;color:var(--slate);line-height:1.65;}
+    .tick-list li::before{content:"✓";position:absolute;left:0;color:#16a34a;font-weight:800;}
+    .cross-list li::before{content:"✕";position:absolute;left:0;color:#dc2626;font-weight:800;}
+    .tick-list strong,.cross-list strong{color:var(--ink);}
+    h3.difftitle{margin-top:1.6rem;}
+    .fig{margin:1.4rem 0;padding:1.1rem 1.1rem .9rem;border:1px solid var(--line);border-radius:14px;background:var(--bg-alt);}
+    .fig svg{width:100%;height:auto;display:block;overflow:visible;}
+    .fig svg text{fill:var(--slate);font-family:var(--font-body),system-ui,sans-serif;font-size:11px;}
+    .fig svg text.t{fill:var(--ink);font-weight:700;font-size:12px;}
+    .fig svg .g{stroke:var(--line);stroke-width:1;}
+    .fig svg .ax{stroke:var(--slate);stroke-width:1.2;opacity:.7;}
+    .fig figcaption{font-size:.8rem;color:var(--slate);margin-top:.7rem;line-height:1.55;border-top:1px dashed var(--line);padding-top:.6rem;}
+    .fig figcaption b{color:var(--ink);}
+    .figno{display:inline-block;font-size:.66rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:var(--blue);border-radius:6px;padding:.12rem .45rem;margin-right:.45rem;}
+    .booktag{display:inline-block;font-size:.66rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--blue);border:1px solid var(--blue);border-radius:6px;padding:.08rem .4rem;margin-right:.4rem;vertical-align:middle;}
+    .score-chart th,.score-chart td{text-align:center;}
+    .score-chart th:first-child,.score-chart td:first-child{text-align:left;}
+    .score-chart td{font-variant-numeric:tabular-nums;}
+    .p4{background:rgba(185,28,28,.24)!important;}.p3{background:rgba(220,38,38,.15)!important;}.p2{background:rgba(234,88,12,.14)!important;}.p1{background:rgba(234,179,8,.17)!important;}.p0{background:rgba(22,163,74,.09)!important;}
+    .yes{color:#15803d;font-weight:700;}.no{color:var(--slate);opacity:.75;}
+    .grp td{background:var(--bg-alt)!important;font-weight:800;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--slate);}
+    details.box{border:1px solid var(--line);border-radius:12px;padding:.8rem 1rem;margin:1rem 0;background:var(--bg-alt);}
+    details.box summary{cursor:pointer;font-weight:700;color:var(--ink);}
+    details.box .cols{columns:2 260px;column-gap:1.6rem;margin-top:.7rem;font-size:.86rem;}
+    details.box .cols h5{margin:.6rem 0 .25rem;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:var(--blue);break-after:avoid;}
+    details.box .cols ul{margin:0 0 .4rem 1rem;padding:0;}
+    .eq{font-family:ui-monospace,Menlo,monospace;background:var(--bg-alt);border:1px solid var(--line);border-radius:10px;padding:.8rem 1rem;margin:.8rem 0;font-size:.88rem;color:var(--ink);line-height:1.8;overflow-x:auto;}
+    .eq b{color:var(--blue);}
+    .kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:.6rem;margin:1rem 0;}
+    .kv div{border:1px solid var(--line);border-radius:10px;padding:.7rem .85rem;background:var(--bg);}
+    .kv b{display:block;font-size:1.15rem;color:var(--ink);font-family:var(--font-disp);font-weight:600;}
+    .kv span{font-size:.76rem;color:var(--slate);line-height:1.45;display:block;}
+  </style>
+  <script src="app-native.js" defer></script>
+</head>
+<body>
+<nav class="nav">
+  <a href="index.html" class="nav-brand"><span class="nav-mark">🫀</span><span class="nav-name">Crit<span>Care</span>.in</span></a>
+  <ul class="nav-menu" id="menu">
+    <li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li>
+    <li><a href="topics.html" class="active">Topics</a></li>
+    <li><a href="scores.html">Scores</a></li><li><a href="abg-calculator.html">ABG</a></li><li><a href="drug-reference.html">Drugs</a></li>
+    <li><a href="ai-tool.html">AI Tool</a></li>
+    <li><a href="dnb.html">DNB Papers</a></li><li><a href="login.html" class="nav-cta">Login</a></li>
+  </ul>
+  <button class="dm-toggle" id="dmToggle" onclick="toggleDarkMode()"><span class="dm-icon">🌙</span><span class="dm-label">Dark Mode</span></button>
+  <button class="nav-toggle" onclick="document.getElementById('menu').classList.toggle('open')">☰</button>
+</nav>
+
+<header class="topic-hero">
+  <div class="wrap">
+    <div class="breadcrumb"><a href="index.html">Home</a> › <a href="ccm.html">Critical Care</a> › Echocardiography &amp; POCUS</div>
+    <h1>🫀 Echocardiography &amp; POCUS in the ICU</h1>
+    <div class="guideline-row">
+      <span class="gbadge sccm">Oh's Manual 2026 · Ch 25</span>
+      <span class="gbadge esicm">ESICM echo consensus</span>
+      <span class="gbadge isccm">Shock &amp; tamponade</span>
+    </div>
+    <div class="topic-hero-meta">
+      <span class="topic-tag">LVOT VTI</span>
+      <span class="topic-tag">D-sign</span>
+      <span class="topic-tag">Tamponade</span>
+      <span class="topic-updated">Led by Oh’s Intensive Care Manual · Stage 2 · Chapter 2.2</span>
+    </div>
+    <div class="topic-reviewed"><span class="tr-ic">📅</span> Last reviewed <strong>December 2026</strong> · Next review June 2027 · Compiled by <strong>Dr. Anmol Srivastava</strong> <span class="tr-cred">Anaesthesia, Emergency Medicine &amp; Critical Care Medicine</span></div>
+  </div>
+</header>
+
+<div class="topic-layout">
+  <aside class="topic-sidebar">
+    <nav class="toc">
+      <div class="toc-title">On this page</div>
+      <ul class="toc-list">
+        <li><a href="#s1">1. Why the intensivist scans</a></li>
+        <li><a href="#s2">2. Physics &amp; Doppler</a></li>
+        <li><a href="#s3">3. POCUS vs comprehensive; views</a></li>
+        <li><a href="#s4">4. Left ventricle</a></li>
+        <li><a href="#s5">5. Right ventricle &amp; PA pressure</a></li>
+        <li><a href="#s6">6. Valves &amp; core measurements</a></li>
+        <li><a href="#s7">7. Fluids, congestion, diastole</a></li>
+        <li><a href="#s8">8. Effusion &amp; tamponade</a></li>
+        <li><a href="#s9">9. Clinical scenarios &amp; TOE</a></li>
+        <li><a href="#s10">10. The Indian setting</a></li>
+        <li><a href="#s11">11. Common mistakes</a></li>
+        <li><a href="#s12">12. Exam pearls</a></li>
+        <li><a href="#s13">⭐ 13. Key differences</a></li>
+        <li><a href="#s14">14. References</a></li>
+      </ul>
+      <a href="ccm.html" class="toc-back">← CCM course index</a>
+    </nav>
+  </aside>
+  <main class="topic-content">
+
+    <section id="s1">
+      <span class="sb sbw">🫀 1 · Overview</span>
+      <h2>Why the intensivist holds the probe</h2>
+      <div class="bq"><p>Repeated studies in unstable patients may allow the response to interventions to be assessed. In other words, a diagnostic device becomes a monitor.</p><cite>Anstey, Morris &amp; Wiersema, Oh’s Intensive Care Manual 2026, Ch 25</cite></div>
+      <p>In a shocked or hypoxic patient, a 5-minute focused echo answers questions no monitor can: <strong>Is the LV squeezing? Is the RV dilated? Is there fluid around the heart? Is the heart empty or full? Is the stroke volume low?</strong> It is not a cardiology study. It is a yes/no tool, repeated as often as the patient changes, interpreted by the person treating the patient.</p>
+      <div class="kv">
+        <div><b>LVEF &gt; 55%</b><span>normal; &lt; 30% severe dysfunction. Eyeballing is accurate in trained hands</span></div>
+        <div><b>LVOT VTI 18–22 cm</b><span>normal stroke distance; SV = LVOT area × VTI</span></div>
+        <div><b>TAPSE ≥ 17 mm</b><span>normal RV longitudinal function (ASE)</span></div>
+        <div><b>TR V<sub>max</sub> &gt; 2.8 m/s</b><span>PH fairly likely; &gt; 3.4 m/s highly likely</span></div>
+      </div>
+      <p>Haemodynamic context: <a href="topic-cv-physiology.html">Cardiovascular physiology</a> · <a href="topic-haemodynamic-monitoring.html">Haemodynamic monitoring</a> · <a href="topic-shock.html">Shock</a>. Lung ultrasound is covered in <a href="topic-chest-imaging.html">Chest imaging &amp; lung ultrasound</a>.</p>
+
+    </section>
+
+    <section id="s2">
+      <span class="sb sbm">〰️ 2 · Physics &amp; Doppler</span>
+      <h2>Physics you actually need</h2>
+      <ul class="tick-list">
+        <li>Ultrasound = sound above ~ 20 kHz. Depth is calculated from echo return time, assuming <strong>1540 m/s</strong> in soft tissue.</li>
+        <li><strong>Frequency trade-off</strong>: higher frequency = better resolution, less penetration. TTE uses a low-frequency phased-array probe; TOE uses higher frequencies close to the heart, so images are sharper.</li>
+        <li><strong>Frame rate</strong> (temporal resolution) falls with greater depth and wider sector: narrow the sector to see fast-moving valves.</li>
+        <li><strong>Doppler equation</strong>: v = c·Δf / (2f<sub>T</sub>·cos θ). Align within <strong>20–30°</strong> of flow; at 90° there is no Doppler shift. Misalignment always <em>under</em>-estimates velocity.</li>
+        <li><strong>Simplified Bernoulli</strong>: ΔP = 4v² (mmHg, m/s). Under-estimates if the peak jet is missed; over-estimates if the proximal velocity is &gt; 1 m/s.</li>
+        <li><strong>Continuity</strong>: flow in = flow out (no shunt), so A<sub>1</sub>·VTI<sub>1</sub> = A<sub>2</sub>·VTI<sub>2</sub>: used for valve area.</li>
+        <li><strong>Artefacts</strong> (reverberation, mirror, side-lobe) are common around catheters, wires and prosthetic valves. Change gain, focus, window, or add colour Doppler before calling a "mass".</li>
+      </ul>
+      <p><span class="booktag">Oh's Table 25.1</span><strong>Common Doppler techniques used in echocardiography</strong></p>
+<div class="table-wrap"><table class="drug-table"><thead><tr><th></th><th>Description</th><th>Technical considerations</th><th>Examples of use</th></tr></thead><tbody><tr><td><strong>Continuous wave (CW)</strong></td><td>Continuous transmission and reception along the line of interrogation. High-amplitude, low-velocity myocardial signals filtered out so blood velocities are displayed. Frequency shift gives the velocity at all points along the line</td><td>Measures high velocities but does not localise where they are. No aliasing (pulses not used). The highest velocity usually comes from the point of constriction, e.g. a stenotic valve</td><td>Peak/mean velocity or gradient across a valve or outflow tract (aortic stenosis, LVOT, mitral stenosis, TR peak velocity)</td></tr><tr><td><strong>Pulsed wave (PW)</strong></td><td>Alternating transmission and reception to sample velocity at a chosen site (sample volume). Spectral velocities vs time, power, average velocities (colour), myocardium (tissue) and variance</td><td>Velocity limited by the <strong>Nyquist limit</strong>: higher velocities appear in the opposite direction (<strong>aliasing</strong>), more so at depth</td><td>Velocity at a specific point: LVOT velocity for stroke volume; mitral inflow for diastolic function</td></tr><tr><td><strong>Colour Doppler</strong></td><td>PW within a sector; each sample volume is coloured by mean velocity and direction (<strong>BART: blue away, red towards</strong>) over the 2D image</td><td>Frame rate falls with depth and sector width ("jerky" images). For valves and forward flow use a scale of 50–70 cm/s</td><td>Flow patterns: regurgitation, stenosis; turbulent flow shows a "chaotic" mosaic</td></tr><tr><td><strong>Tissue Doppler</strong></td><td>PW that measures myocardial velocities (&lt; 20 cm/s) by filtering out high-velocity, low-amplitude blood signals</td><td></td><td>RV S′ (RV systolic function); LV e′ (diastolic function)</td></tr></tbody></table></div>
+    </section>
+
+    <section id="s3">
+      <span class="sb sbc">🧭 3 · POCUS &amp; Views</span>
+      <h2>POCUS vs comprehensive echo, and the basic views</h2>
+      <p><span class="booktag">Oh's Table 25.2</span><strong>Point-of-care ultrasound vs comprehensive ultrasound</strong></p>
+<div class="table-wrap"><table class="drug-table"><thead><tr><th></th><th>Point-of-care ultrasound</th><th>Comprehensive ultrasound</th></tr></thead><tbody><tr><td><strong>Performed by</strong></td><td>Clinician treating the patient, with the clinical details</td><td>Visiting imaging specialist, on a formal request</td></tr><tr><td><strong>Nature of study</strong></td><td>Directed at a clinical question, often with a yes/no answer</td><td>Complete study summarised in a standard report</td></tr><tr><td><strong>Time scale</strong></td><td>Acute, as needed, repeatable</td><td>Within service constraints, at the provider’s discretion</td></tr><tr><td><strong>Governance</strong></td><td>Beware diagnostic overreach; access to specialist opinion for complex cases</td><td>Service provided by the hospital specialist</td></tr><tr><td><strong>Training</strong></td><td>Bespoke modules that can be merged (echo + lung/pleura; shock/peri-arrest protocols)</td><td>Defined pathway, focused on the organ of interest</td></tr><tr><td><strong>Equipment</strong></td><td>Three probes (linear, curvilinear, phased array) for the whole body</td><td>Dedicated, high-specification machine</td></tr></tbody></table></div><figure class="fig"><svg viewBox="0 0 680 290" role="img" aria-label="The four basic focused echocardiography windows" xmlns="http://www.w3.org/2000/svg"><path d="M90,30 Q60,40 55,90 L50,250 Q50,275 75,278 L265,278 Q290,275 290,250 L285,90 Q280,40 250,30 Z" fill="var(--bg-alt)" stroke="var(--line)" stroke-width="1.5"/><line x1="170" y1="40" x2="170" y2="170" stroke="var(--line)" stroke-width="6" stroke-linecap="round"/><path d="M160,168 L170,190 L180,168" fill="none" stroke="var(--line)" stroke-width="3"/><path d="M70,70 Q120,82 165,70" fill="none" stroke="var(--line)" stroke-dasharray="3 3"/><path d="M175,70 Q220,82 270,70" fill="none" stroke="var(--line)" stroke-dasharray="3 3"/><path d="M70,95 Q120,107 165,95" fill="none" stroke="var(--line)" stroke-dasharray="3 3"/><path d="M175,95 Q220,107 270,95" fill="none" stroke="var(--line)" stroke-dasharray="3 3"/><path d="M70,120 Q120,132 165,120" fill="none" stroke="var(--line)" stroke-dasharray="3 3"/><path d="M175,120 Q220,132 270,120" fill="none" stroke="var(--line)" stroke-dasharray="3 3"/><path d="M70,145 Q120,157 165,145" fill="none" stroke="var(--line)" stroke-dasharray="3 3"/><path d="M175,145 Q220,157 270,145" fill="none" stroke="var(--line)" stroke-dasharray="3 3"/><ellipse cx="195" cy="130" rx="40" ry="30" transform="rotate(-25 195 130)" fill="#e2585a" fill-opacity=".25" stroke="#e2585a"/><circle cx="190" cy="100" r="11" fill="#2563eb"/><text x="190" y="104" text-anchor="middle" class="" style="fill:#fff" font-size="11" font-weight="700">1</text><circle cx="232" cy="160" r="11" fill="#16a34a"/><text x="232" y="164" text-anchor="middle" class="" style="fill:#fff" font-size="11" font-weight="700">2</text><circle cx="175" cy="210" r="11" fill="#7c3aed"/><text x="175" y="214" text-anchor="middle" class="" style="fill:#fff" font-size="11" font-weight="700">3</text><circle cx="150" cy="225" r="11" fill="#0d9488"/><text x="150" y="229" text-anchor="middle" class="" style="fill:#fff" font-size="11" font-weight="700">4</text><circle cx="322" cy="50" r="10" fill="#2563eb"/><text x="322" y="54" text-anchor="middle" class="" style="fill:#fff" font-size="10.5" font-weight="700">1</text><text x="340" y="54" text-anchor="start" class="" style="fill:var(--ink)" font-size="11" font-weight="700">Parasternal (L 3rd–4th ICS)</text><text x="340" y="69" text-anchor="start" class="" font-size="9.5">PLAX: LV size, wall thickness, LVOT, MV/AV, effusion</text><text x="340" y="81" text-anchor="start" class="" font-size="9.5">vs pleural fluid (descending aorta). PSAX</text><text x="340" y="93" text-anchor="start" class="" font-size="9.5">mid-papillary: LV radial function, D-sign</text><circle cx="322" cy="108" r="10" fill="#16a34a"/><text x="322" y="112" text-anchor="middle" class="" style="fill:#fff" font-size="10.5" font-weight="700">2</text><text x="340" y="112" text-anchor="start" class="" style="fill:var(--ink)" font-size="11" font-weight="700">Apical (5th ICS, near anterior axillary line)</text><text x="340" y="127" text-anchor="start" class="" font-size="9.5">A4C: RV/LV size ratio, TAPSE, TR jet (RVSP). A5C/A3C:</text><text x="340" y="139" text-anchor="start" class="" font-size="9.5">LVOT VTI, E/e′</text><circle cx="322" cy="166" r="10" fill="#7c3aed"/><text x="322" y="170" text-anchor="middle" class="" style="fill:#fff" font-size="10.5" font-weight="700">3</text><text x="340" y="170" text-anchor="start" class="" style="fill:var(--ink)" font-size="11" font-weight="700">Subcostal four-chamber</text><text x="340" y="185" text-anchor="start" class="" font-size="9.5">Best window when ventilated; effusion and RA/RV</text><text x="340" y="197" text-anchor="start" class="" font-size="9.5">collapse; cardiac arrest pulse checks</text><circle cx="322" cy="224" r="10" fill="#0d9488"/><text x="322" y="228" text-anchor="middle" class="" style="fill:#fff" font-size="10.5" font-weight="700">4</text><text x="340" y="228" text-anchor="start" class="" style="fill:var(--ink)" font-size="11" font-weight="700">Subcostal IVC</text><text x="340" y="243" text-anchor="start" class="" font-size="9.5">Size and respiratory variation; venous congestion</text><text x="340" y="255" text-anchor="start" class="" font-size="9.5">(with hepatic/portal Doppler)</text></svg><figcaption><span class="figno">Fig A</span><b>The focused (transthoracic) dataset</b>: parasternal long axis, parasternal short axis at mid-papillary level, apical four-chamber, subcostal four-chamber and IVC. A point-of-care study is mostly 2D with minimal measurements; Doppler and extra views make it a fuller study. <em>Original schematic, CritCare.in, after Oh’s Ch 25.</em></figcaption></figure>
+    </section>
+
+    <section id="s4">
+      <span class="sb sbg">❤️ 4 · Left Ventricle</span>
+      <h2>The left ventricle</h2>
+      <ul class="tick-list">
+        <li><strong>Size</strong>: LV basal dimension in PLAX at end-diastole. <strong>Wall thickness</strong> (anteroseptal and inferolateral, PLAX, end-diastole): normal &lt; ~ 1.0 cm, severe &gt; 1.6 cm.</li>
+        <li><strong>Global function</strong>: radial (inward) and longitudinal (base to apex). Normal wall thickening &gt; 30%. Fractional shortening, fractional area change or EF. <strong>Normal EF &gt; 55%; severe &lt; 30%</strong>.</li>
+        <li>Simpson's biplane is the cardiology standard but is inaccurate in ICU (apical foreshortening with ventilation, poor endocardial definition). <strong>Visual EF by experienced observers agrees well</strong> with Simpson's. Automated packages are fast if images are good.</li>
+        <li><strong>Regional</strong> wall motion abnormality = coronary territory, except <strong>Takotsubo</strong> (mid-to-apical ballooning).</li>
+        <li><strong>Context</strong>: EF depends on preload, afterload, inotropes and PPV. EF <em>overestimates</em> forward function in severe MR and VSD. Sepsis LV dysfunction may be "unmasked" once vasopressors raise afterload.</li>
+      </ul>
+<figure class="fig"><svg viewBox="0 0 680 270" role="img" aria-label="Pulsed-wave Doppler of LV outflow tract showing velocity-time integral and stroke volume calculation" xmlns="http://www.w3.org/2000/svg"><rect x="70" y="30" width="560" height="190" fill="#0b0c0e" rx="6"/><line x1="70" y1="50" x2="630" y2="50" stroke="#888" stroke-dasharray="3 3"/><text x="64" y="54" text-anchor="end" class="" font-size="9">0.0</text><text x="64" y="104" text-anchor="end" class="" font-size="9">-0.4</text><text x="64" y="154" text-anchor="end" class="" font-size="9">-0.8</text><text x="64" y="204" text-anchor="end" class="" font-size="9">-1.2</text><text transform="translate(32,125.0) rotate(-90)" text-anchor="middle" font-size="9.5">velocity (m/s)</text><path d="M103.6,50 L106,63.5 L108.4,76 L110.7,87.8 L113.1,98.9 L115.5,109.3 L117.9,118.9 L120.3,127.7 L122.6,135.7 L125,142.9 L127.4,149.2 L129.8,154.6 L132.2,159.1 L134.5,162.7 L136.9,165.5 L139.3,167.4 L141.7,168.5 L144.1,168.7 L146.4,168.2 L148.8,166.9 L151.2,164.9 L153.6,162.2 L156,158.8 L158.3,154.9 L160.7,150.4 L163.1,145.4 L165.5,139.9 L167.9,134 L170.2,127.8 L172.6,121.3 L175,114.6 L177.4,107.7 L179.8,100.6 L182.1,93.5 L184.5,86.4 L186.9,79.5 L189.3,72.6 L191.7,66.1 L194,59.9 L196.4,54.3 L198.8,50 Z" fill="#7fb3ff" fill-opacity="0.25" stroke="#bfe0ff" stroke-width="1.6"/><path d="M282.8,50 L285.2,63.5 L287.6,76 L289.9,87.8 L292.3,98.9 L294.7,109.3 L297.1,118.9 L299.5,127.7 L301.8,135.7 L304.2,142.9 L306.6,149.2 L309,154.6 L311.4,159.1 L313.7,162.7 L316.1,165.5 L318.5,167.4 L320.9,168.5 L323.3,168.7 L325.6,168.2 L328,166.9 L330.4,164.9 L332.8,162.2 L335.2,158.8 L337.5,154.9 L339.9,150.4 L342.3,145.4 L344.7,139.9 L347.1,134 L349.4,127.8 L351.8,121.3 L354.2,114.6 L356.6,107.7 L359,100.6 L361.3,93.5 L363.7,86.4 L366.1,79.5 L368.5,72.6 L370.9,66.1 L373.2,59.9 L375.6,54.3 L378,50 Z" fill="#7fb3ff" fill-opacity="0.45" stroke="#bfe0ff" stroke-width="1.6"/><path d="M282.8,50 L285.2,63.5 L287.6,76 L289.9,87.8 L292.3,98.9 L294.7,109.3 L297.1,118.9 L299.5,127.7 L301.8,135.7 L304.2,142.9 L306.6,149.2 L309,154.6 L311.4,159.1 L313.7,162.7 L316.1,165.5 L318.5,167.4 L320.9,168.5 L323.3,168.7 L325.6,168.2 L328,166.9 L330.4,164.9 L332.8,162.2 L335.2,158.8 L337.5,154.9 L339.9,150.4 L342.3,145.4 L344.7,139.9 L347.1,134 L349.4,127.8 L351.8,121.3 L354.2,114.6 L356.6,107.7 L359,100.6 L361.3,93.5 L363.7,86.4 L366.1,79.5 L368.5,72.6 L370.9,66.1 L373.2,59.9 L375.6,54.3 L378,50" fill="none" stroke="#2ee6c8" stroke-width="2.4"/><text x="330.4" y="106.2" text-anchor="middle" class="" style="fill:#0b0c0e" font-size="12" font-weight="700">VTI</text><line x1="324.8" y1="168.8" x2="422.8" y2="168.8" stroke="#ffd166" stroke-dasharray="3 2"/><text x="428.4" y="172.8" text-anchor="start" class="" style="fill:#ffd166" font-size="10">V<tspan font-size="7">max</tspan> 0.94 m/s</text><path d="M462,50 L464.4,63.5 L466.8,76 L469.1,87.8 L471.5,98.9 L473.9,109.3 L476.3,118.9 L478.7,127.7 L481,135.7 L483.4,142.9 L485.8,149.2 L488.2,154.6 L490.6,159.1 L492.9,162.7 L495.3,165.5 L497.7,167.4 L500.1,168.5 L502.5,168.7 L504.8,168.2 L507.2,166.9 L509.6,164.9 L512,162.2 L514.4,158.8 L516.7,154.9 L519.1,150.4 L521.5,145.4 L523.9,139.9 L526.3,134 L528.6,127.8 L531,121.3 L533.4,114.6 L535.8,107.7 L538.2,100.6 L540.5,93.5 L542.9,86.4 L545.3,79.5 L547.7,72.6 L550.1,66.1 L552.4,59.9 L554.8,54.3 L557.2,50 Z" fill="#7fb3ff" fill-opacity="0.25" stroke="#bfe0ff" stroke-width="1.6"/><text x="620" y="190" text-anchor="end" class="" style="fill:#ddd" font-size="10">PW Doppler in LVOT · apical 5-chamber</text><text x="620" y="206" text-anchor="end" class="" style="fill:#ddd" font-size="10">LVOT VTI 17.9 cm · HR 104 (values from Oh’s Fig 25.1)</text><text x="350" y="244" text-anchor="middle" class="" style="fill:var(--ink)" font-size="10.5" font-weight="700">SV = LVOT area × VTI = π × (d/2)² × VTI  →  d 2.0 cm: 3.14 cm² × 17.9 cm ≈ 56 mL;  CO = SV × HR ≈ 5.8 L/min</text><text x="350" y="262" text-anchor="middle" class="" font-size="10">Normal LVOT VTI ≈ 18–22 cm; &lt; 15 cm suggests low stroke volume. A rise ≥ 10–15% with PLR or fluid = fluid responsive.</text></svg><figcaption><span class="figno">Fig 25.1</span><b>Flow through the LV outflow tract.</b> PW Doppler from the apical 5-chamber view; tracing the envelope gives the velocity–time integral (VTI), the "stroke distance". Multiply by LVOT area for stroke volume. <em>Schematic; values from Oh’s Intensive Care Manual 2026, Fig 25.1 (LVOT V<sub>max</sub> 0.94 m/s, VTI 17.9 cm, HR 104).</em></figcaption></figure>
+      <p><strong>Always pair EF with VTI.</strong> Oh's Table 25.3 is blank in the source PDF; the table below sets out the combinations the text describes.</p>
+<h3 class="difftitle">Combining EF and VTI (CritCare.in, from Oh’s Ch 25 text)</h3><div class="table-wrap"><table class="drug-table"><thead><tr><th>LVEF</th><th>LVOT VTI (SV)</th><th>Think of</th></tr></thead><tbody><tr><td>Low</td><td>Low</td><td>Cardiogenic: LV systolic failure (sepsis cardiomyopathy, ischaemia, myocarditis)</td></tr><tr><td>Low</td><td>Preserved</td><td>Dilated heart compensating with volume: chronic cardiomyopathy; may tolerate shock better than EF suggests</td></tr><tr><td>Normal or high</td><td>Low</td><td><strong>Severe MR, hypovolaemia, vasodilatation, RV failure, VSD</strong>, dynamic LVOT obstruction, tamponade</td></tr><tr><td>Normal or high</td><td>Normal or high</td><td>Vasodilatory shock with adequate flow: vasopressor problem, not a pump problem</td></tr></tbody></table></div>
+    </section>
+
+    <section id="s5">
+      <span class="sb sbd">🫁 5 · Right Ventricle</span>
+      <h2>The right ventricle and pulmonary pressure</h2>
+      <ul class="tick-list">
+        <li>The RV is thin-walled and very sensitive to afterload (PE, ARDS, left heart disease). Assess it in every critical care echo.</li>
+        <li><strong>Size</strong>: apical 4-chamber RV:LV area ratio. Normal &lt; 0.6; &gt; 1 severe dilatation. As the RV dilates it takes over the apex. Avoid foreshortening (probe too medial).</li>
+        <li><strong>RV free wall &gt; 4 mm</strong> (subcostal, end-diastole) = hypertrophy = <strong>chronic</strong> pressure load. An acute PE cannot generate a very high PA pressure in a thin RV.</li>
+        <li>RV contraction is ~ <strong>75% longitudinal, 25% radial</strong>. <strong>TAPSE</strong> (M-mode of lateral tricuspid annulus; abnormal &lt; 17 mm) and <strong>S′</strong> (tissue Doppler; abnormal &lt; 9.5 cm/s) measure longitudinal function. TAPSE is low after cardiac surgery even when radial function compensates. RV fractional area change is global but less reproducible.</li>
+        <li><strong>RVSP = 4(TR V<sub>max</sub>)² + RAP</strong>; equals PA systolic pressure without pulmonary stenosis. Use a transduced CVP for RAP where available.</li>
+      </ul>
+<figure class="fig"><svg viewBox="0 0 680 220" role="img" aria-label="Parasternal short axis showing normal septum and D-shaped LV in RV volume and pressure overload" xmlns="http://www.w3.org/2000/svg"><path d="M115,64.3 A40 40 0 1 0 115,135.7 A38 38 0 0 1 115,64.3Z" fill="#2563eb" fill-opacity=".14" stroke="#2563eb" stroke-width="2"/><circle cx="128" cy="100" r="38" fill="#e2585a" fill-opacity=".14" stroke="#e2585a" stroke-width="2"/><text x="138" y="104" text-anchor="middle" class="" style="fill:#c0392b" font-size="11" font-weight="700">LV</text><text x="79" y="104" text-anchor="middle" class="" style="fill:#2563eb" font-size="11" font-weight="700">RV</text><text x="110" y="38" text-anchor="middle" class="" style="fill:#16a34a" font-size="11" font-weight="700">Normal</text><text x="110" y="166" text-anchor="middle" class="" font-size="9.5">round "O" LV, crescent RV</text><text x="110" y="178" text-anchor="middle" class="" font-size="9.5">septum bows towards the RV</text><path d="M340,66 Q255,45 260,106 Q270,160 340,134 Q346,100 340,66Z" fill="#2563eb" fill-opacity=".14" stroke="#2563eb" stroke-width="2"/><path d="M340,66 Q410,50 402,104 Q398,148 340,134 Q346,100 340,66Z" fill="#e2585a" fill-opacity=".14" stroke="#e2585a" stroke-width="2"/><text x="370" y="104" text-anchor="middle" class="" style="fill:#c0392b" font-size="11" font-weight="700">LV</text><text x="302" y="104" text-anchor="middle" class="" style="fill:#2563eb" font-size="11" font-weight="700">RV</text><text x="340" y="38" text-anchor="middle" class="" style="fill:#d97706" font-size="11" font-weight="700">RV volume overload</text><text x="340" y="166" text-anchor="middle" class="" font-size="9.5">D-shaped LV in DIASTOLE</text><text x="340" y="178" text-anchor="middle" class="" font-size="9.5">(e.g. severe TR, ASD)</text><path d="M570,66 Q485,45 490,106 Q500,160 570,134 Q576,100 570,66Z" fill="#2563eb" fill-opacity=".14" stroke="#2563eb" stroke-width="2"/><path d="M570,66 Q640,50 632,104 Q628,148 570,134 Q576,100 570,66Z" fill="#e2585a" fill-opacity=".14" stroke="#e2585a" stroke-width="2"/><text x="600" y="104" text-anchor="middle" class="" style="fill:#c0392b" font-size="11" font-weight="700">LV</text><text x="532" y="104" text-anchor="middle" class="" style="fill:#2563eb" font-size="11" font-weight="700">RV</text><text x="570" y="38" text-anchor="middle" class="" style="fill:#dc2626" font-size="11" font-weight="700">RV pressure overload</text><text x="570" y="166" text-anchor="middle" class="" font-size="9.5">D-shaped LV in SYSTOLE</text><text x="570" y="178" text-anchor="middle" class="" font-size="9.5">(and diastole): PE, ARDS cor pulmonale</text><text x="340" y="206" text-anchor="middle" class="" font-size="10">Parasternal short axis, mid-papillary level. Acute cor pulmonale = RV dilated (RV:LV &gt; 0.6) + systolic septal flattening.</text></svg><figcaption><span class="figno">Fig 25.2</span><b>Interventricular septal flattening.</b> RV volume overload flattens the septum in diastole; RV pressure overload flattens it in systole (and diastole), giving a D-shaped LV in short axis. <em>Schematic redrawn after Oh’s Intensive Care Manual 2026, Fig 25.2 (original is an echo still).</em></figcaption></figure>
+      <p>Septal dyskinesia also occurs with bundle branch block, septal infarction and after cardiac surgery: do not over-read it.</p>
+      <h3 class="difftitle">Acute cor pulmonale vs RV infarction vs chronic PH</h3>
+<div class="table-wrap"><table class="drug-table"><thead><tr><th></th><th>Acute cor pulmonale (PE, ARDS)</th><th>RV infarction</th><th>Chronic pulmonary hypertension</th></tr></thead><tbody><tr><td>RV size</td><td>Dilated</td><td>Dilated</td><td>Dilated</td></tr><tr><td>RV wall</td><td>Thin</td><td>Thin</td><td><strong>&gt; 4 mm</strong></td></tr><tr><td>TR V<sub>max</sub> / RVSP</td><td>Moderately raised (RVSP rarely &gt; 60)</td><td><strong>Not raised</strong></td><td>Very high possible</td></tr><tr><td>Septum</td><td>Systolic flattening (D-sign)</td><td>Variable</td><td>Systolic + diastolic flattening</td></tr><tr><td>Other</td><td>McConnell sign (free wall hypokinesis, apical sparing): specific, insensitive</td><td><strong>LV inferior wall hypokinesis</strong></td><td>RA enlargement, long history</td></tr></tbody></table></div>
+    </section>
+
+    <section id="s6">
+      <span class="sb sbx">🚪 6 · Valves</span>
+      <h2>Valves: detect, don't grade</h2>
+      <ul class="tick-list">
+        <li>Look first: thickened or calcified leaflets with poor opening, flail or prolapsing leaflet, vegetation.</li>
+        <li><strong>Colour jet area alone is unreliable</strong> (gain, scale, eccentric jets). <strong>Acute severe regurgitation may have a small, brief jet</strong> because pressures equalise. <strong>Eccentric, wall-hugging jets are worse than they look</strong> (Coanda effect).</li>
+        <li><strong>Gradients are flow-dependent</strong>: high in a hyperdynamic patient, falsely reassuring in low-flow, low-gradient aortic stenosis with LV impairment.</li>
+        <li>Outpatient red flags still help: <strong>mean AV gradient &gt; 20 mmHg</strong> or <strong>mean MV gradient &gt; 5 mmHg</strong> = at least moderate stenosis.</li>
+        <li><strong>Prosthetic valves</strong> are inherently mildly stenotic. Unexplained instability with a prosthesis = exclude valve dysfunction: expert echo, usually TOE.</li>
+        <li>Any significant valve lesion, prosthesis or suspected endocarditis → <strong>comprehensive study</strong>.</li>
+      </ul>
+      <p style="font-size:.8rem;color:var(--slate)">Oh’s Tables 25.4 (core critical care echo measurements, adapted from Vieillard-Baron et al., Intensive Care Med 2019) and 25.5 (valve pitfalls) are blank in the source PDF; their content is covered by the tables on this page.</p>
+<h3 class="difftitle">Core critical care echo measurements (CritCare.in, after ASE/ESC values and Vieillard-Baron 2019)</h3><div class="table-wrap"><table class="drug-table"><thead><tr><th>Measurement</th><th>View / method</th><th>Normal</th><th>Abnormal (ICU meaning)</th></tr></thead><tbody><tr class="grp"><td colspan="4">Left heart</td></tr><tr><td>LVEF</td><td>Visual or Simpson’s biplane</td><td>&gt; 55%</td><td>&lt; 30% severe</td></tr><tr><td>LV wall thickness</td><td>PLAX, end-diastole</td><td>&lt; 1.0 cm</td><td>&gt; 1.6 cm severe LVH; diastolic dysfunction likely</td></tr><tr><td>LVEDA</td><td>PSAX mid-papillary</td><td>—</td><td>&lt; 10 cm² = overt hypovolaemia</td></tr><tr><td>LVOT VTI</td><td>A5C, PW</td><td>18–22 cm</td><td>&lt; 15 cm low SV</td></tr><tr><td>E/e′</td><td>A4C, PW + tissue Doppler</td><td>&lt; 8</td><td>&gt; 13–15 = high LA pressure (PAOP &gt; 18)</td></tr><tr class="grp"><td colspan="4">Right heart</td></tr><tr><td>RV:LV area</td><td>A4C</td><td>&lt; 0.6</td><td>&gt; 1 severe dilatation</td></tr><tr><td>TAPSE</td><td>A4C, M-mode</td><td>≥ 17 mm</td><td>&lt; 17 mm RV dysfunction</td></tr><tr><td>RV FAC</td><td>A4C</td><td>≥ 35%</td><td>&lt; 35%</td></tr><tr><td>TR V<sub>max</sub></td><td>A4C, CW</td><td>&lt; 2.8 m/s</td><td>&gt; 2.8 likely PH; &gt; 3.4 highly likely</td></tr><tr class="grp"><td colspan="4">Veins</td></tr><tr><td>IVC</td><td>Subcostal</td><td>&lt; 2.1 cm, collapses &gt; 50% on sniff</td><td>&gt; 2.1 cm, &lt; 50% collapse: high RAP (spontaneous breathing)</td></tr></tbody></table></div>
+    </section>
+
+    <section id="s7">
+      <span class="sb sbf">💧 7 · Fluids &amp; Diastole</span>
+      <h2>Fluid responsiveness, congestion and diastolic function</h2>
+      <ul class="tick-list">
+        <li><strong>Fluid responsive</strong> usually means stroke volume rises &gt; 10% (often 15%) after a fluid bolus, with little change in CVP. There is no agreed definition, and no agreement that responders should get fluid.</li>
+        <li><strong>Static preload</strong> (LV size) predicts poorly, except <strong>overt hypovolaemia: LVEDA &lt; 10 cm²</strong>, "kissing" papillary muscles.</li>
+        <li><strong>Dynamic indices</strong> (SV variation with ventilation) need: no spontaneous effort, no arrhythmia, no significant LV/RV dysfunction, no intra-abdominal hypertension, adequate V<sub>T</sub>. Few ICU patients qualify.</li>
+        <li><strong>Passive leg raise + LVOT VTI</strong> works in most patients, intubated or not: a rise ≥ 10–15% predicts response. Combining echo with PLR also catches false positives such as acute cor pulmonale causing pulse-pressure variation.</li>
+        <li>IVC size and variation mean different things in spontaneous breathing and ventilation. On TOE, <strong>SVC collapsibility</strong> beats IVC variation in ventilated patients.</li>
+        <li><strong>Fluid overload</strong>: integrate left heart, lungs (B-lines), right heart and veins. <strong>VExUS</strong> adds hepatic, portal, renal (and femoral) venous Doppler to IVC size to grade venous congestion.</li>
+      </ul>
+<figure class="fig"><svg viewBox="0 0 680 250" role="img" aria-label="M-mode schematic of kissing papillary muscles in hypovolaemia" xmlns="http://www.w3.org/2000/svg"><rect x="80" y="30" width="520" height="150" fill="#0b0c0e" rx="6"/><path d="M80,70 L82.6,73.9 L85.2,77.7 L87.8,81.4 L90.4,84.9 L93,88.2 L95.6,91.2 L98.2,93.9 L100.8,96.2 L103.4,98 L106,99.5 L108.6,100.5 L111.2,100.9 L113.8,100.9 L116.4,100.5 L119,99.5 L121.6,98 L124.2,96.2 L126.8,93.9 L129.4,91.2 L132,88.2 L134.6,84.9 L137.2,81.4 L139.8,77.7 L142.4,73.9 L145,70 L147.6,70 L150.2,70 L152.8,70 L155.4,70 L158,70 L160.6,70 L163.2,70 L165.8,70 L168.4,70 L171,70 L173.6,70 L176.2,70 L178.8,70 L181.4,70 L184,70 L186.6,70 L189.2,70 L191.8,70 L194.4,70 L197,70 L199.6,70 L202.2,70 L204.8,70 L207.4,70 L210,70 L212.6,70 L215.2,70 L217.8,70 L220.4,70 L223,70 L225.6,70 L228.2,70 L230.8,70 L233.4,70 L236,70 L238.6,70 L241.2,70 L243.8,71.9 L246.4,75.8 L249,79.6 L251.6,83.2 L254.2,86.6 L256.8,89.8 L259.4,92.6 L262,95.1 L264.6,97.2 L267.2,98.8 L269.8,100 L272.4,100.8 L275,101 L277.6,100.8 L280.2,100 L282.8,98.8 L285.4,97.2 L288,95.1 L290.6,92.6 L293.2,89.8 L295.8,86.6 L298.4,83.2 L301,79.6 L303.6,75.8 L306.2,71.9 L308.8,70 L311.4,70 L314,70 L316.6,70 L319.2,70 L321.8,70 L324.4,70 L327,70 L329.6,70 L332.2,70 L334.8,70 L337.4,70 L340,70 L342.6,70 L345.2,70 L347.8,70 L350.4,70 L353,70 L355.6,70 L358.2,70 L360.8,70 L363.4,70 L366,70 L368.6,70 L371.2,70 L373.8,70 L376.4,70 L379,70 L381.6,70 L384.2,70 L386.8,70 L389.4,70 L392,70 L394.6,70 L397.2,70 L399.8,70 L402.4,70 L405,70 L407.6,73.9 L410.2,77.7 L412.8,81.4 L415.4,84.9 L418,88.2 L420.6,91.2 L423.2,93.9 L425.8,96.2 L428.4,98 L431,99.5 L433.6,100.5 L436.2,100.9 L438.8,100.9 L441.4,100.5 L444,99.5 L446.6,98 L449.2,96.2 L451.8,93.9 L454.4,91.2 L457,88.2 L459.6,84.9 L462.2,81.4 L464.8,77.7 L467.4,73.9 L470,70 L472.6,70 L475.2,70 L477.8,70 L480.4,70 L483,70 L485.6,70 L488.2,70 L490.8,70 L493.4,70 L496,70 L498.6,70 L501.2,70 L503.8,70 L506.4,70 L509,70 L511.6,70 L514.2,70 L516.8,70 L519.4,70 L522,70 L524.6,70 L527.2,70 L529.8,70 L532.4,70 L535,70 L537.6,70 L540.2,70 L542.8,70 L545.4,70 L548,70 L550.6,70 L553.2,70 L555.8,70 L558.4,70 L561,70 L563.6,70 L566.2,70 L568.8,71.9 L571.4,75.8 L574,79.6 L576.6,83.2 L579.2,86.6 L581.8,89.8 L584.4,92.6 L587,95.1 L589.6,97.2 L592.2,98.8 L594.8,100 L597.4,100.8 L600,101" fill="none" stroke="#e6e6e6" stroke-width="5"/><path d="M80,140 L82.6,136.1 L85.2,132.3 L87.8,128.6 L90.4,125.1 L93,121.8 L95.6,118.8 L98.2,116.1 L100.8,113.8 L103.4,112 L106,110.5 L108.6,109.5 L111.2,109.1 L113.8,109.1 L116.4,109.5 L119,110.5 L121.6,112 L124.2,113.8 L126.8,116.1 L129.4,118.8 L132,121.8 L134.6,125.1 L137.2,128.6 L139.8,132.3 L142.4,136.1 L145,140 L147.6,140 L150.2,140 L152.8,140 L155.4,140 L158,140 L160.6,140 L163.2,140 L165.8,140 L168.4,140 L171,140 L173.6,140 L176.2,140 L178.8,140 L181.4,140 L184,140 L186.6,140 L189.2,140 L191.8,140 L194.4,140 L197,140 L199.6,140 L202.2,140 L204.8,140 L207.4,140 L210,140 L212.6,140 L215.2,140 L217.8,140 L220.4,140 L223,140 L225.6,140 L228.2,140 L230.8,140 L233.4,140 L236,140 L238.6,140 L241.2,140 L243.8,138.1 L246.4,134.2 L249,130.4 L251.6,126.8 L254.2,123.4 L256.8,120.2 L259.4,117.4 L262,114.9 L264.6,112.8 L267.2,111.2 L269.8,110 L272.4,109.2 L275,109 L277.6,109.2 L280.2,110 L282.8,111.2 L285.4,112.8 L288,114.9 L290.6,117.4 L293.2,120.2 L295.8,123.4 L298.4,126.8 L301,130.4 L303.6,134.2 L306.2,138.1 L308.8,140 L311.4,140 L314,140 L316.6,140 L319.2,140 L321.8,140 L324.4,140 L327,140 L329.6,140 L332.2,140 L334.8,140 L337.4,140 L340,140 L342.6,140 L345.2,140 L347.8,140 L350.4,140 L353,140 L355.6,140 L358.2,140 L360.8,140 L363.4,140 L366,140 L368.6,140 L371.2,140 L373.8,140 L376.4,140 L379,140 L381.6,140 L384.2,140 L386.8,140 L389.4,140 L392,140 L394.6,140 L397.2,140 L399.8,140 L402.4,140 L405,140 L407.6,136.1 L410.2,132.3 L412.8,128.6 L415.4,125.1 L418,121.8 L420.6,118.8 L423.2,116.1 L425.8,113.8 L428.4,112 L431,110.5 L433.6,109.5 L436.2,109.1 L438.8,109.1 L441.4,109.5 L444,110.5 L446.6,112 L449.2,113.8 L451.8,116.1 L454.4,118.8 L457,121.8 L459.6,125.1 L462.2,128.6 L464.8,132.3 L467.4,136.1 L470,140 L472.6,140 L475.2,140 L477.8,140 L480.4,140 L483,140 L485.6,140 L488.2,140 L490.8,140 L493.4,140 L496,140 L498.6,140 L501.2,140 L503.8,140 L506.4,140 L509,140 L511.6,140 L514.2,140 L516.8,140 L519.4,140 L522,140 L524.6,140 L527.2,140 L529.8,140 L532.4,140 L535,140 L537.6,140 L540.2,140 L542.8,140 L545.4,140 L548,140 L550.6,140 L553.2,140 L555.8,140 L558.4,140 L561,140 L563.6,140 L566.2,140 L568.8,138.1 L571.4,134.2 L574,130.4 L576.6,126.8 L579.2,123.4 L581.8,120.2 L584.4,117.4 L587,114.9 L589.6,112.8 L592.2,111.2 L594.8,110 L597.4,109.2 L600,109" fill="none" stroke="#e6e6e6" stroke-width="5"/><text x="111.2" y="50" text-anchor="start" class="" style="fill:#bbb" font-size="9.5">anterior septum</text><text x="111.2" y="172" text-anchor="start" class="" style="fill:#bbb" font-size="9.5">posterior wall</text><circle cx="112.5" cy="105" r="11" fill="none" stroke="#ffd166" stroke-width="2"/><circle cx="275" cy="105" r="11" fill="none" stroke="#ffd166" stroke-width="2"/><text x="193.8" y="109" text-anchor="middle" class="" style="fill:#ffd166" font-size="10" font-weight="700">← walls touch in systole</text><text x="340" y="200" text-anchor="middle" class="" font-size="10">M-mode through a small, hyperdynamic LV: the end-systolic cavity is obliterated ("kissing papillary muscles")</text><text x="340" y="214" text-anchor="middle" class="" font-size="10">Oh’s example: LVIDd 2.18 cm, LVIDs 0.52 cm, EF 98%</text><text x="340" y="230" text-anchor="middle" class="" style="fill:var(--ink)" font-size="10" font-weight="700">Think hypovolaemia or vasodilatation; with inotropes, look for dynamic LVOT obstruction.</text></svg><figcaption><span class="figno">Fig 25.3</span><b>Kissing papillary muscles (hypovolaemia).</b> End-systolic obliteration of the LV cavity. If the patient is on high-dose inotropes with this picture, the right, "unnerving" move is often less inotrope and monitored fluid. <em>Schematic redrawn after Oh’s Intensive Care Manual 2026, Fig 25.3 (original is an M-mode still).</em></figcaption></figure>
+      <h3 class="difftitle">Diastolic function and LA pressure</h3>
+      <ul class="tick-list">
+        <li>Diastolic dysfunction predicts <strong>weaning failure</strong> and mortality. Suspect it with LV hypertrophy or LA enlargement.</li>
+        <li>ASE/EACVI 2016 criteria do not transfer simply to ICU: TR velocity rises with lung disease and PPV; mitral E varies with volume.</li>
+        <li>Most useful: <strong>e′</strong> (relaxation, relatively preload-independent) and <strong>E/e′</strong>: normal &lt; 8; &gt; 13–15 in ventilated patients → PAOP &gt; 18 mmHg. There is a grey zone between. e′ is unreliable with regional wall motion abnormalities or mitral annular disease.</li>
+        <li>Fixed interatrial septal bowing from left to right = LA pressure &gt; RA pressure.</li>
+        <li>Echo + lung ultrasound: B-lines are more sensitive than CXR for pulmonary oedema and help separate hydrostatic oedema from ARDS.</li>
+      </ul>
+
+    </section>
+
+    <section id="s8">
+      <span class="sb sbe">🎯 8 · Tamponade</span>
+      <h2>Pericardial effusion and tamponade</h2>
+<figure class="fig"><svg viewBox="0 0 680 240" role="img" aria-label="Echocardiographic progression of cardiac tamponade" xmlns="http://www.w3.org/2000/svg"><rect x="20" y="40" width="118" height="150" rx="8" fill="#94a3b8" fill-opacity="0.1" stroke="#94a3b8" stroke-width="1.4"/><text x="79" y="62" text-anchor="middle" class="" style="fill:#94a3b8" font-size="10.5" font-weight="700">Effusion</text><text x="79" y="92" text-anchor="middle" class="" font-size="9">echo-free space at</text><text x="79" y="104" text-anchor="middle" class="" font-size="9">end-diastole;</text><text x="79" y="116" text-anchor="middle" class="" font-size="9">pericardial fluid</text><text x="79" y="128" text-anchor="middle" class="" font-size="9">passes ANTERIOR to</text><text x="79" y="140" text-anchor="middle" class="" font-size="9">the descending aorta,</text><text x="79" y="152" text-anchor="middle" class="" font-size="9">pleural fluid does</text><text x="79" y="164" text-anchor="middle" class="" font-size="9">not</text><path d="M140,115 l8,0" stroke="var(--slate)" stroke-width="2" marker-end="url(#ar)"/><rect x="150" y="40" width="118" height="150" rx="8" fill="#d97706" fill-opacity="0.1" stroke="#d97706" stroke-width="1.4"/><text x="209" y="58" text-anchor="middle" class="" style="fill:#d97706" font-size="10.5" font-weight="700">RA systolic</text><text x="209" y="72" text-anchor="middle" class="" style="fill:#d97706" font-size="10.5" font-weight="700">collapse</text><text x="209" y="92" text-anchor="middle" class="" font-size="9">earliest sign (RA has</text><text x="209" y="104" text-anchor="middle" class="" font-size="9">the lowest pressure</text><text x="209" y="116" text-anchor="middle" class="" font-size="9">in ventricular</text><text x="209" y="128" text-anchor="middle" class="" font-size="9">systole)</text><path d="M270,115 l8,0" stroke="var(--slate)" stroke-width="2" marker-end="url(#ar)"/><rect x="280" y="40" width="118" height="150" rx="8" fill="#ea580c" fill-opacity="0.1" stroke="#ea580c" stroke-width="1.4"/><text x="339" y="58" text-anchor="middle" class="" style="fill:#ea580c" font-size="10.5" font-weight="700">RV early-diastolic</text><text x="339" y="72" text-anchor="middle" class="" style="fill:#ea580c" font-size="10.5" font-weight="700">collapse</text><text x="339" y="92" text-anchor="middle" class="" font-size="9">best seen in</text><text x="339" y="104" text-anchor="middle" class="" font-size="9">subcostal view; then</text><text x="339" y="116" text-anchor="middle" class="" font-size="9">extends through</text><text x="339" y="128" text-anchor="middle" class="" font-size="9">diastole</text><path d="M400,115 l8,0" stroke="var(--slate)" stroke-width="2" marker-end="url(#ar)"/><rect x="410" y="40" width="118" height="150" rx="8" fill="#dc2626" fill-opacity="0.1" stroke="#dc2626" stroke-width="1.4"/><text x="469" y="58" text-anchor="middle" class="" style="fill:#dc2626" font-size="10.5" font-weight="700">Ventricular</text><text x="469" y="72" text-anchor="middle" class="" style="fill:#dc2626" font-size="10.5" font-weight="700">interdependence</text><text x="469" y="92" text-anchor="middle" class="" font-size="9">spontaneous</text><text x="469" y="104" text-anchor="middle" class="" font-size="9">breathing:</text><text x="469" y="116" text-anchor="middle" class="" font-size="9">exaggerated</text><text x="469" y="128" text-anchor="middle" class="" font-size="9">respiratory variation</text><text x="469" y="140" text-anchor="middle" class="" font-size="9">in mitral/tricuspid</text><text x="469" y="152" text-anchor="middle" class="" font-size="9">inflow, septal bounce</text><path d="M530,115 l8,0" stroke="var(--slate)" stroke-width="2" marker-end="url(#ar)"/><rect x="540" y="40" width="118" height="150" rx="8" fill="#dc2626" fill-opacity="0.1" stroke="#dc2626" stroke-width="1.4"/><text x="599" y="58" text-anchor="middle" class="" style="fill:#dc2626" font-size="10.5" font-weight="700">Plethoric, fixed</text><text x="599" y="72" text-anchor="middle" class="" style="fill:#dc2626" font-size="10.5" font-weight="700">IVC</text><text x="599" y="92" text-anchor="middle" class="" font-size="9">present whether</text><text x="599" y="104" text-anchor="middle" class="" font-size="9">ventilated or not; LV</text><text x="599" y="116" text-anchor="middle" class="" font-size="9">"pseudohypertrophy",</text><text x="599" y="128" text-anchor="middle" class="" font-size="9">falling SV</text><defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--slate)"/></marker></defs><text x="340" y="24" text-anchor="middle" class="" style="fill:var(--ink)" font-size="11" font-weight="700">Tamponade is a continuum: rising intrapericardial pressure compresses the lowest-pressure chambers first</text><text x="340" y="210" text-anchor="middle" class="" font-size="9.5">Size: trivial (systole only) · small &lt; 1 cm · moderate 1–2 cm · large &gt; 2 cm (end-diastole)</text><text x="340" y="223" text-anchor="middle" class="" font-size="9.5">A small but rapid effusion can tamponade; RV hypertrophy or pulmonary hypertension delays right-sided collapse</text></svg><figcaption><span class="figno">Fig B</span><b>Echo progression of tamponade.</b> Chamber collapse follows the lowest intracardiac pressures: RA in ventricular systole, then RV in early diastole. With pulmonary hypertension or RV hypertrophy, left-sided collapse may come first. <em>Original schematic, CritCare.in, from the Oh’s Ch 25 text.</em></figcaption></figure>
+      <ul class="tick-list">
+        <li><strong>Pericardial vs pleural</strong>: pericardial fluid lies <em>anterior</em> to the descending aorta in PLAX; pleural fluid lies posterior and lateral.</li>
+        <li><strong>Epicardial fat</strong> mimics fluid: on M-mode, fluid is a black stripe, fat shows sequential silver lines.</li>
+        <li>Intrapericardial pressure may reach 15–20 mmHg. Clinical tamponade depends on <strong>rate</strong> as much as volume.</li>
+        <li><strong>Ventilated patients</strong>: positive pressure <em>reduces</em> the respiratory variation in inflow seen in tamponade. A <strong>plethoric IVC</strong> remains in both.</li>
+        <li><strong>Post cardiac surgery</strong>: localised clot can compress a single chamber; every chamber must be seen, often on TOE. Left-sided tamponade can present as pulmonary oedema with shock.</li>
+        <li>In a shocked patient, sometimes the diagnosis is only confirmed by improvement after drainage. Echo guides the approach (apical vs subxiphoid), confirms the needle with agitated saline and checks wire and catheter position.</li>
+      </ul>
+      <p>Management: <a href="topic-tamponade.html">Cardiac tamponade</a>.</p>
+
+    </section>
+
+    <section id="s9">
+      <span class="sb sbm">🚑 9 · Scenarios &amp; TOE</span>
+      <h2>Echo in clinical scenarios</h2>
+<h3 class="difftitle">Critical care echo by scenario (Oh’s Ch 25)</h3><div class="table-wrap"><table class="drug-table"><thead><tr><th>Scenario</th><th>Look for</th><th>Practical point</th></tr></thead><tbody><tr><td><strong>Undifferentiated shock</strong></td><td>LV and RV function, LV and RV filling, pericardium, valves, VTI</td><td>Combine with lung and abdominal views. Categorise shock in minutes; re-scan after each intervention</td></tr><tr><td><strong>Dynamic LVOT obstruction</strong></td><td>Septal hypertrophy, small hyperdynamic LV, systolic anterior motion of the mitral valve, late-peaking "dagger-shaped" CW jet, posterior MR</td><td>Triggers: hypovolaemia, inotropes, tachycardia, after MV repair or AVR. <strong>Stop inotropes, give fluid, slow the heart, use a pure vasoconstrictor</strong></td></tr><tr><td><strong>Septic shock</strong></td><td>Some LV impairment is almost universal; may be severe and primary</td><td>LV dysfunction may be unmasked when vasopressors raise afterload</td></tr><tr><td><strong>ACS complication</strong></td><td>Papillary rupture (acute severe MR), VSD (colour flow; LV looks deceptively good), free wall rupture (rapid tamponade)</td><td>RV infarction vs cor pulmonale: no PH and inferior LV hypokinesis in RV infarction</td></tr><tr><td><strong>Respiratory failure</strong></td><td>LV systolic/diastolic failure and valves (cardiogenic oedema?); acute cor pulmonale (ARDS, PE); bubble study for PFO/ASD or intrapulmonary shunt</td><td>Hypoxaemia out of proportion to CXR → bubble study</td></tr><tr><td><strong>High-risk PE</strong></td><td>RV dilatation and dysfunction, TR, D-sign, clot in transit; McConnell sign</td><td><strong>No acute cor pulmonale = PE is not the cause of shock</strong>. Cor pulmonale in the right context can justify thrombolysis when CT is unsafe</td></tr><tr><td><strong>Failed weaning</strong></td><td>Occult systolic or diastolic dysfunction unmasked by spontaneous breathing; B-lines; diaphragm</td><td>Echo + lung US + diaphragm US during the SBT</td></tr><tr><td><strong>Post cardiac surgery</strong></td><td>Focal haematoma, LVOT obstruction, isolated RV dysfunction (air, poor cardioplegia), patient–prosthesis mismatch</td><td>Low threshold for TOE</td></tr><tr><td><strong>Cardiac arrest</strong></td><td>Contractility; tamponade, PE, hypovolaemia, pneumothorax</td><td>Place the subxiphoid probe before the pause; image within <strong>10 s</strong>. Cardiac activity in "PEA" (pseudo-PEA) predicts higher ROSC</td></tr></tbody></table></div>
+      <h3 class="difftitle">Transoesophageal echo (TOE)</h3>
+      <ul class="tick-list">
+        <li>Better images of posterior structures: LA, appendage, mitral valve, pulmonary veins, aorta. TTE may be better for the tricuspid valve.</li>
+        <li>Wins in major trauma, surgical emphysema, after cardiac surgery and in prosthetic valve endocarditis.</li>
+        <li><strong>Contraindications</strong> (relative): oesophageal stricture, tumour, perforation, diverticulum, active upper GI bleed; weigh risk with varices and coagulopathy. Perforation &lt; 0.1%.</li>
+        <li>Limits: oblique planes, poor Doppler alignment (under-estimates velocity), a blind spot at the distal ascending aorta and proximal arch.</li>
+        <li>TOE during CPR images without interrupting compressions.</li>
+      </ul>
+
+    </section>
+
+    <section id="s10">
+      <span class="sb sbc">🇮🇳 10 · Indian Setting</span>
+      <h2>The Indian setting</h2>
+      <ul class="tick-list">
+        <li>Portable ultrasound is now widely available even in district ICUs; the bottleneck is training. ISCCM, IFUM and the ESICM/WINFOCUS courses offer modular POCUS certification. Log your scans.</li>
+        <li><strong>Rheumatic heart disease</strong> is still common: a young woman in shock with pulmonary oedema may have tight mitral stenosis (look for the "hockey-stick" anterior leaflet and a high mean gradient), which changes everything about fluids and rate control.</li>
+        <li><strong>Tropical myocarditis</strong> (scrub typhus, dengue, leptospirosis) and <strong>peripartum cardiomyopathy</strong> are common causes of low-EF shock.</li>
+        <li>Chronic PH from untreated COPD, post-TB lung disease or rheumatic MS is frequent: a thick RV wall (&gt; 4 mm) and very high RVSP mean chronic, not acute.</li>
+        <li><strong>Snakebite and scorpion sting</strong> can cause myocardial dysfunction: bedside echo guides vasopressors vs inotropes.</li>
+      </ul>
+
+    </section>
+
+    <section id="s11">
+      <span class="sb sbe">⚠️ 11 · Common Mistakes</span>
+      <h2>Common mistakes</h2>
+      <ul class="cross-list">
+        <li><strong>Reading a normal EF as normal output</strong>: check the VTI (MR, hypovolaemia, VSD, tamponade).</li>
+        <li><strong>Calling an apical view without checking for foreshortening</strong>: a round apex with a "dilated RV" may just be a bad view.</li>
+        <li><strong>Grading regurgitation by colour jet size</strong>, especially acute or eccentric jets.</li>
+        <li><strong>Ignoring the IVC context</strong>: a big IVC in a ventilated patient on PEEP 12 does not mean fluid overload.</li>
+        <li><strong>Escalating inotropes in a small, hyperdynamic LV</strong>: look for LVOT obstruction.</li>
+        <li><strong>Calling a pleural effusion pericardial</strong>: find the descending aorta.</li>
+        <li><strong>Pausing CPR too long to scan</strong>: record a clip and review it after compressions resume.</li>
+      </ul>
+
+    </section>
+
+    <section id="s12">
+      <span class="sb sbw">🎓 12 · Exam Pearls</span>
+      <h2>Exam pearls</h2>
+      <div class="ec"><p><strong>Q: Simplified Bernoulli equation and its uses?</strong><br>ΔP = 4v². RVSP = 4(TR V<sub>max</sub>)² + RAP; valve gradients.</p></div>
+      <div class="ec"><p><strong>Q: Aliasing occurs with which Doppler mode?</strong><br>Pulsed wave (and colour), above the Nyquist limit (half the pulse repetition frequency). CW does not alias.</p></div>
+      <div class="ec"><p><strong>Q: Stroke volume by echo?</strong><br>LVOT area (π r²) × LVOT VTI.</p></div>
+      <div class="ec"><p><strong>Q: McConnell sign?</strong><br>RV free wall hypokinesis with apical sparing; specific (not 100%) but insensitive for acute PE.</p></div>
+      <div class="ec"><p><strong>Q: First echo sign of tamponade?</strong><br>RA collapse in ventricular systole; then RV collapse in early diastole. Plethoric IVC.</p></div>
+      <div class="ec"><p><strong>Q: Echo signs of dynamic LVOT obstruction?</strong><br>Systolic anterior motion of the mitral valve, late-peaking dagger-shaped CW signal, posterior MR, small hyperdynamic LV.</p></div>
+      <div class="ec"><p><strong>Q: E/e′ cut-off for raised LA pressure?</strong><br>&lt; 8 normal; &gt; 13–15 suggests PAOP &gt; 18 mmHg.</p></div>
+
+    </section>
+
+    <section id="s13">
+      <span class="sb sbx">⭐ 13 · Key Differences</span>
+      <h2>Key differences</h2>
+      <div class="diff-intro"><p>Pairs examiners like to contrast.</p></div>
+      <h3 class="difftitle">TTE vs TOE</h3>
+<div class="table-wrap"><table class="drug-table"><thead><tr><th></th><th>TTE</th><th>TOE</th></tr></thead><tbody><tr><td>Invasiveness</td><td>None</td><td>Semi-invasive; needs sedation/airway</td></tr><tr><td>Best for</td><td>RV, tricuspid, pericardium (subcostal), serial studies</td><td>LA appendage, MV, aorta, prosthetic valves, endocarditis, post-cardiac surgery</td></tr><tr><td>Limits</td><td>Poor windows with ventilation, dressings, emphysema</td><td>Blind spot in distal ascending aorta/arch; Doppler alignment</td></tr></tbody></table></div>
+      <h3 class="difftitle">CW vs PW Doppler</h3>
+<div class="table-wrap"><table class="drug-table"><thead><tr><th></th><th>Continuous wave</th><th>Pulsed wave</th></tr></thead><tbody><tr><td>Location</td><td>Anywhere along the line (range ambiguity)</td><td>A chosen sample volume</td></tr><tr><td>Max velocity</td><td>Unlimited (no aliasing)</td><td>Limited by Nyquist</td></tr><tr><td>Typical use</td><td>AS, MS, TR jets, LVOT obstruction</td><td>LVOT VTI, mitral inflow, tissue Doppler</td></tr></tbody></table></div>
+      <h3 class="difftitle">RV volume vs pressure overload</h3>
+<div class="table-wrap"><table class="drug-table"><thead><tr><th></th><th>Volume overload</th><th>Pressure overload</th></tr></thead><tbody><tr><td>Septal flattening</td><td>Diastole</td><td>Systole (± diastole)</td></tr><tr><td>Causes</td><td>Severe TR, ASD, anomalous veins</td><td>PE, ARDS, PH, LV failure</td></tr></tbody></table></div>
+    </section>
+
+    <section id="s14" class="references-section">
+      <span class="sb sbr">📚 14 · References</span>
+      <h2>References</h2>
+      <p style="font-size:.85rem;color:var(--slate);">Oh’s Tables 25.1 and 25.2 are reproduced. Figs 25.1–25.3 are echo stills in the original and are redrawn here as schematics. Oh’s Tables 25.3, 25.4 and 25.5 are blank in the source PDF; their content is rebuilt from the chapter text and labelled as such.</p>
+      <ol class="ref-list">
+        <li><strong>Anstey JR, Morris CGT, Wiersema UF.</strong> Echocardiography in intensive care. In: Oh’s Intensive Care Manual. 2026; Chapter 25.</li>
+        <li><strong>Vieillard-Baron A, Millington SJ, Sanfilippo F, et al.</strong> A decade of progress in critical care echocardiography: a narrative review. <em>Intensive Care Med.</em> 2019;45:770–88.</li>
+        <li><strong>Lang RM, Badano LP, Mor-Avi V, et al.</strong> Recommendations for cardiac chamber quantification by echocardiography in adults (ASE/EACVI). <em>J Am Soc Echocardiogr.</em> 2015;28:1–39.</li>
+        <li><strong>Nagueh SF, Smiseth OA, Appleton CP, et al.</strong> Recommendations for the evaluation of left ventricular diastolic function by echocardiography (ASE/EACVI). <em>J Am Soc Echocardiogr.</em> 2016;29:277–314.</li>
+        <li><strong>Monnet X, Teboul JL.</strong> Passive leg raising: five rules, not a drop of fluid! <em>Crit Care.</em> 2015;19:18.</li>
+        <li><strong>Beaubien-Souligny W, Rola P, Haycock K, et al.</strong> Quantifying systemic congestion with point-of-care ultrasound: development of the venous excess ultrasound grading system (VExUS). <em>Ultrasound J.</em> 2020;12:16.</li>
+        <li><strong>Gaspari R, Weekes A, Adhikari S, et al.</strong> Emergency department point-of-care ultrasound in out-of-hospital and in-ED cardiac arrest. <em>Resuscitation.</em> 2016;109:33–9.</li>
+        <li><strong>Díaz-Gómez JL, Mayo PH, Koenig SJ.</strong> Point-of-care ultrasonography. <em>N Engl J Med.</em> 2021;385:1593–602.</li>
+        <li><strong>Lichtenstein DA, Mezière GA.</strong> Relevance of lung ultrasound in the diagnosis of acute respiratory failure: the BLUE protocol. <em>Chest.</em> 2008;134:117–25.</li>
+      </ol>
+    </section>
+  </main>
+</div>
+<footer class="footer">
+  <div class="footer-inner">
+    <span class="footer-brand">Crit<span>Care</span>.in</span>
+    <ul class="footer-links"><li><a href="index.html">Home</a></li><li><a href="topics.html">Topics</a></li><li><a href="scores.html">Scores</a></li><li><a href="abg-calculator.html">ABG</a></li><li><a href="ai-tool.html">AI Tool</a></li></ul>
+    <p>© 2026 Dr. Anmol Srivastava · SGPGIMS Lucknow</p>
+  </div>
+</footer>
+  <nav class="mobile-nav-bar">
+    <a href="index.html"><span class="mn-icon">🏠</span>Home</a>
+    <a href="topics.html"><span class="mn-icon">📚</span>Topics</a>
+    <a href="abg-calculator.html"><span class="mn-icon">🩺</span>ABG</a>
+    <a href="scores.html"><span class="mn-icon">📊</span>Scores</a>
+    <a href="ai-tool.html"><span class="mn-icon">🤖</span>AI Tool</a>
+  </nav>
+  <script src="/pwa.js"></script>
+</body>
+</html>
