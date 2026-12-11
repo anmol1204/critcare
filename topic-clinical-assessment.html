@@ -75,6 +75,9 @@
     details.box .cols ul{margin:0 0 .4rem 1rem;padding:0;}
     .four-gcs .pt{display:inline-grid;place-items:center;min-width:1.5rem;height:1.5rem;border-radius:6px;background:var(--blue);color:#fff;font-weight:800;font-size:.8rem;margin-right:.45rem;}
     .four-gcs td{width:50%;}
+    .booktag.ir{color:#7c3aed;border-color:#7c3aed;}
+    html.dark .booktag.ir{color:#b69cff;border-color:#b69cff;}
+    .srcline{font-size:.8rem;color:var(--slate);margin:.4rem 0 1rem;}
   </style>
   <script src="app-native.js" defer></script>
 </head>
@@ -98,14 +101,14 @@
     <h1>🩺 Clinical Assessment of the Critically Ill Patient</h1>
     <div class="guideline-row">
       <span class="gbadge sccm">Oh's Manual 2026 · Ch 9</span>
-      <span class="gbadge esicm">ESICM neuro-exam panel</span>
+      <span class="gbadge esicm">Irwin &amp; Rippe 9e · Ch 27</span>
       <span class="gbadge isccm">ATS/CHEST cuff-leak</span>
     </div>
     <div class="topic-hero-meta">
       <span class="topic-tag red">Bedside examination</span>
       <span class="topic-tag">Fluid responsiveness</span>
       <span class="topic-tag">Daily ICU review</span>
-      <span class="topic-updated">Led by Oh's Intensive Care Manual · with Irwin &amp; Rippe &amp; Marino</span>
+      <span class="topic-updated">Oh’s 2026 + Irwin &amp; Rippe 9e (Ch 27) · Stage 1 · Clinical assessment</span>
     </div>
     <div class="topic-reviewed"><span class="tr-ic">📅</span> Last reviewed <strong>December 2026</strong> · Next review June 2027 · Compiled by <strong>Dr. Anmol Srivastava</strong> <span class="tr-cred">Anaesthesia, Emergency Medicine &amp; Critical Care Medicine</span> · Reviewed by <strong>Dr. Tanya Chawla</strong> <span class="tr-cred">Anaesthesia &amp; Critical Care</span></div>
   </div>
@@ -138,6 +141,7 @@
     <section id="s1">
       <span class="sb sbw">🩺 1 · Why Examine at All?</span>
       <h2>The patient, not the "iPatient"</h2>
+      <p class="srcline">Sources: <span class="booktag">Oh’s</span> Oh’s Intensive Care Manual 2026 · <span class="booktag ir">Irwin</span> Irwin &amp; Rippe’s Intensive Care Medicine 9e · plus trials and guidelines cited inline.</p>
       <div class="bq">
         <p>"A rigorous physical examination, performed at least once a day, forms an essential part of the assessment of every patient in intensive care, and can provide information not necessarily available from laboratory tests, monitors or imaging."</p>
         <cite>Summarised from Oh's Intensive Care Manual (2026), Ch 9; with Irwin &amp; Rippe's Intensive Care Medicine and Marino's The ICU Book.</cite>
@@ -167,6 +171,13 @@
       <div class="fs"><div class="fn" style="background:#166534;">4</div><div class="fb"><h4>Extracorporeal circuits</h4><p>CRRT (CVVHDF) and ECMO: flows, pressures, clots, anticoagulation.</p></div></div>
       <div class="flow-arrow">▼</div>
       <div class="fs"><div class="fn" style="background:#991b1b;">5</div><div class="fb"><h4>Drains &amp; outputs</h4><p>Type and volume: nasogastric, urine, chest drains, surgical drains, EVD/CSF.</p></div></div>
+    
+      <h3 class="difftitle">What the monitors add, and how they mislead (Irwin)</h3>
+      <p><span class="booktag ir">Irwin Ch 27</span>Examination and monitoring are partners: the monitor gives trends, the examination checks the monitor.</p>
+<div class="table-wrap"><table class="drug-table"><thead><tr><th>Signal</th><th>Irwin’s key points</th></tr></thead><tbody><tr><td><strong>Respiratory rate</strong></td><td>The most neglected vital sign: ICU staff were &gt; 20% wrong in over a third of observations compared with recorded tracings. Count for a full minute. Impedance monitors (via ECG leads) miss obstructed breaths, so an "apnoea-free" trace does not prove ventilation</td></tr><tr><td><strong>Temperature</strong></td><td>Most accurate: <strong>bladder, oesophageal</strong> (and PA catheter); rectal is accurate but lags during rapid change. Tympanic, temporal and axillary are less reliable; use them only when precision matters little</td></tr><tr><td><strong>Non-invasive BP</strong></td><td>Oscillometry matches the arterial line on average but can be far off in an individual, especially at very high or low pressures. Cycling every minute can cause ulnar nerve palsy and limb congestion</td></tr><tr><td><strong>Arterial line</strong></td><td>Zero at the level of the heart. <strong>Small air bubbles over-read</strong> (resonance); <strong>large bubbles or clot under-read</strong> (damping). A 20 G catheter with continuous flush reduces clotting. Infection rates are similar to CVCs: treat it like a central line. Radial, femoral and axillary sites have similar serious complication rates (&lt; 1%); femoral reads higher than radial in vasopressor-treated septic patients</td></tr><tr><td><strong>Continuous ECG</strong></td><td>Recommended for every ICU patient; arrhythmia and ST-segment alarms need sensible limits to avoid alarm fatigue</td></tr></tbody></table></div>
+<h3 class="difftitle">Pulse oximetry pitfalls (Irwin &amp; Rippe Ch 27)</h3><div class="table-wrap"><table class="drug-table"><thead><tr><th>Falsely lowers SpO₂</th><th>Falsely raises SpO₂</th><th>Poor signal</th></tr></thead><tbody><tr><td>Nail polish (blue, black, green)</td><td>Carboxyhaemoglobin</td><td>Probe malposition, motion</td></tr><tr><td>Methylene blue, indigo carmine, indocyanine green</td><td>Methaemoglobin (reads towards 85%)</td><td>Vasoconstriction, hypothermia, hypotension</td></tr><tr><td>Ambient light (some sources), high lipids</td><td>Ambient light (xenon, fluorescent)</td><td>No pulsatile flow</td></tr><tr><td></td><td><strong>Dark skin</strong>: occult hypoxaemia ~ 3 times more often (Sjoding 2020)</td><td></td></tr></tbody></table></div>
+      <div class="ec"><p><strong>Practical rule:</strong> in a patient with dark skin, poor perfusion or suspected CO poisoning, check an arterial gas with co-oximetry before trusting an SpO₂ in the low 90s.</p></div>
+
     </section>
 
     <section id="s3">
@@ -360,6 +371,10 @@
     <section id="s11">
       <span class="sb sbx">🎓 11 · Exam Pearls: DNB / NEET-SS</span>
       <h2>High-yield one-liners</h2>
+
+      <div class="ec"><p><strong>Q: Most accurate temperature sites in the ICU?</strong><br>Bladder, oesophageal and pulmonary artery (rectal lags during rapid change) (Irwin).</p></div>
+      <div class="ec"><p><strong>Q: Effect of a small air bubble vs a large air bubble in an arterial line?</strong><br>Small bubble: resonance, over-reads systolic. Large bubble or clot: damping, under-reads.</p></div>
+      <div class="ec"><p><strong>Q: Why is SpO₂ less reliable in dark-skinned patients?</strong><br>Calibration bias: occult hypoxaemia (SaO₂ &lt; 88% with SpO₂ 92–96%) is about three times more common.</p></div>
       <div class="ec"><p><strong>Q: Advantage of the FOUR score over GCS?</strong><br>No verbal component (usable when intubated); adds brainstem reflexes and respiration; can detect locked-in syndrome and stages of herniation.</p></div>
       <div class="ec"><p><strong>Q: Pinpoint pupils in coma?</strong><br>Pontine lesion (or opioids). Fixed mid-size = midbrain. Small reactive = diencephalic or metabolic.</p></div>
       <div class="ec"><p><strong>Q: Conditions for PPV to be valid?</strong><br>Controlled ventilation with no spontaneous effort, sinus rhythm, Vt ≥8 mL/kg, HR/RR &gt;3.6, closed chest. Threshold ~12–13%.</p></div>
@@ -424,6 +439,8 @@
       <h2>References</h2>
       <ol class="ref-list">
         <li><strong>Cohen J, Pinder M, Venkatesh B.</strong> Clinical assessment of the critically ill patient. In: Oh's Intensive Care Manual. 2026; Chapter 9.</li>
+        <li><strong>Stutz MR, Wolfe KS.</strong> Routine monitoring of critically ill patients. In: Irwin &amp; Rippe’s Intensive Care Medicine. 9th ed; Chapter 27.</li>
+        <li><strong>Sjoding MW, Dickson RP, Iwashyna TJ, Gay SE, Valley TS.</strong> Racial bias in pulse oximetry measurement. <em>N Engl J Med.</em> 2020;383:2477–8.</li>
         <li><strong>Irwin RS, Lilly CM, Mayo PH, Rippe JM (eds).</strong> Irwin &amp; Rippe's Intensive Care Medicine. 9th ed. Wolters Kluwer; 2023. (Routine monitoring; haemodynamic monitoring: oxygen delivery and tissue perfusion.)</li>
         <li><strong>Marino PL.</strong> Marino's The ICU Book. 5th ed. Wolters Kluwer; 2025.</li>
         <li><strong>Sharshar T, Citerio G, Andrews PJ, et al.</strong> Neurological examination of critically ill patients: a pragmatic approach. Report of an ESICM expert panel. <em>Intensive Care Med.</em> 2014;40:484–495.</li>

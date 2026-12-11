@@ -73,6 +73,9 @@
     details.box .cols{columns:2 260px;column-gap:1.6rem;margin-top:.7rem;font-size:.86rem;}
     details.box .cols h5{margin:.6rem 0 .25rem;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:var(--blue);break-after:avoid;}
     details.box .cols ul{margin:0 0 .4rem 1rem;padding:0;}
+    .booktag.ir{color:#7c3aed;border-color:#7c3aed;}
+    html.dark .booktag.ir{color:#b69cff;border-color:#b69cff;}
+    .srcline{font-size:.8rem;color:var(--slate);margin:.4rem 0 1rem;}
   </style>
   <script src="app-native.js" defer></script>
 </head>
@@ -97,14 +100,14 @@
     <h1>📊 Severity Scoring &amp; Outcome Prediction</h1>
     <div class="guideline-row">
       <span class="gbadge sccm">Oh's Manual 2026 · Ch 10</span>
-      <span class="gbadge esicm">APACHE · SAPS · SOFA</span>
+      <span class="gbadge esicm">Irwin &amp; Rippe 9e · Ch 131, 134</span>
       <span class="gbadge isccm">SMR &amp; benchmarking</span>
     </div>
     <div class="topic-hero-meta">
       <span class="topic-tag red">Mortality prediction</span>
       <span class="topic-tag">Quality &amp; audit</span>
       <span class="topic-tag">Exam favourite</span>
-      <span class="topic-updated">Led by Oh's Intensive Care Manual · with Irwin &amp; Rippe &amp; Marino</span>
+      <span class="topic-updated">Oh’s 2026 + Irwin &amp; Rippe 9e (Ch 131, 134) · Stage 1 · Severity scoring</span>
     </div>
     <div class="topic-reviewed"><span class="tr-ic">📅</span> Last reviewed <strong>December 2026</strong> · Next review June 2027 · Compiled by <strong>Dr. Anmol Srivastava</strong> <span class="tr-cred">Anaesthesia, Emergency Medicine &amp; Critical Care Medicine</span> · Reviewed by <strong>Dr. Tanya Chawla</strong> <span class="tr-cred">Anaesthesia &amp; Critical Care</span></div>
   </div>
@@ -138,6 +141,7 @@
     <section id="s1">
       <span class="sb sbw">📊 1 · Why Score Severity?</span>
       <h2>Comparing like with like</h2>
+      <p class="srcline">Sources: <span class="booktag">Oh’s</span> Oh’s Intensive Care Manual 2026 · <span class="booktag ir">Irwin</span> Irwin &amp; Rippe’s Intensive Care Medicine 9e · plus trials and guidelines cited inline.</p>
       <div class="bq">
         <p>"Comparisons of unadjusted death rates between ICUs lack context and can be misleading. One hospital might have twice the death rate, but the patients might also be twice as sick."</p>
         <cite>Summarised from Oh's Intensive Care Manual (2026), Ch 10; with Irwin &amp; Rippe's Intensive Care Medicine and Marino's The ICU Book.</cite>
@@ -244,6 +248,15 @@
         </table>
       </div>
       <div class="mc"><div class="ml2">The Indian / LMIC context</div><p>Almost every major model was derived in high-income countries. In Indian ICUs, case mix (tropical infections, poisoning, snakebite, late presentation) and resources differ, so imported models such as APACHE II often <strong>mis-calibrate</strong>. Use them for <strong>within-unit trends and research stratification</strong>, and be very cautious using raw predicted mortality to benchmark against Western units. Collaborations such as <strong>LOGIC</strong> (Linking of Global Intensive Care) aim to close this gap.</p></div>
+    
+      <h3 class="difftitle">More reasons for caution (Irwin)</h3>
+      <ul class="cross-list">
+        <li><strong>Inter-rater reliability can be poor</strong>: one study found κ = 0.20 for APACHE II. The <strong>GCS under sedation</strong> is a major source of error.</li>
+        <li><strong>APACHE IV</strong> explains more variation than APACHE II but is proprietary, so many researchers still use the freely published APACHE II on populations it was not built for.</li>
+        <li>In the first 24 h, <strong>ICU physicians discriminate survivors from non-survivors better than the scores</strong> (Irwin Ch 131). Scores are for groups, not bedside decisions.</li>
+        <li>Using an ICU-mortality model to compute a <strong>hospital</strong> SMR gives misleading answers.</li>
+      </ul>
+
     </section>
 
     <section id="s6">
@@ -350,6 +363,13 @@
       <div class="fs"><div class="fn" style="background:#9a3412;">3</div><div class="fb"><h4>Structure &amp; resources</h4><p>Staffing, beds, access to ICU, delays in admission.</p></div></div>
       <div class="flow-arrow">▼</div>
       <div class="fs"><div class="fn" style="background:#991b1b;">4</div><div class="fb"><h4>Processes of care &amp; clinicians</h4><p>Guideline availability and adherence, then individual practice. Only after the layers above have been cleared.</p></div></div>
+    
+      <h3 class="difftitle">Structure, process, outcome (Irwin)</h3>
+      <p><span class="booktag ir">Irwin Ch 131, 134</span>Donabedian's chain: good <strong>structure</strong> (staff, equipment, organisation) makes good <strong>process</strong> (what is done) possible, which should produce good <strong>outcome</strong>. SMR measures only the end of that chain.</p>
+<h3 class="difftitle">Judging ICU performance (Irwin &amp; Rippe Ch 134)</h3><div class="table-wrap"><table class="drug-table"><thead><tr><th>Why SMR can mislead</th><th>Better complement</th></tr></thead><tbody><tr><td>Inherits every weakness of the score in its denominator (case mix it cannot capture, drift)</td><td>Recalibrate locally (APACHE/MPM in North America, SAPS in Europe and South America, ICNARC in the UK, ANZROD in ANZ)</td></tr><tr><td>Small samples give wide confidence intervals that hide real under-performance</td><td>Funnel plots and CUSUM over time</td></tr><tr><td>Poor data quality biases predicted mortality</td><td>Audit data collection</td></tr><tr><td>Correlates inconsistently with other quality markers</td><td><strong>Process measures</strong>: VTE and stress ulcer prophylaxis, restrictive transfusion, glucose control, lung-protective ventilation, daily checklists, interprofessional rounds, intensivist involvement, nurse staffing</td></tr></tbody></table></div>
+      <h3 class="difftitle">Outcomes beyond death</h3>
+<div class="table-wrap"><table class="drug-table"><thead><tr><th>Outcome</th><th>Why it is used</th><th>Catch</th></tr></thead><tbody><tr><td><strong>Organ-failure-free days</strong> (e.g. ventilator-free days)</td><td>Captures benefit when mortality does not change; septic shock RCTs are nearly all negative on mortality</td><td>Combines death and duration; needs careful interpretation</td></tr><tr><td><strong>ICU length of stay</strong></td><td>Easy to collect; measures resources</td><td>Shortened both by faster recovery and by earlier death</td></tr><tr><td><strong>Days alive at home</strong></td><td>Patient-centred; includes readmissions and post-acute care</td><td>Needs follow-up data</td></tr><tr><td><strong>Quality of life and PICS</strong></td><td>Physical, cognitive and mental health after ICU; PICS-F in families</td><td>Long follow-up; loss to follow-up</td></tr></tbody></table></div>
+
     </section>
 
     <section id="s9">
@@ -388,6 +408,9 @@
     <section id="s11">
       <span class="sb sbx">🎓 11 · Exam Pearls: DNB / NEET-SS</span>
       <h2>High-yield one-liners</h2>
+
+      <div class="ec"><p><strong>Q: Donabedian's framework for quality?</strong><br>Structure → process → outcome. SMR measures outcome only; process measures (bundles, checklists) show what to fix.</p></div>
+      <div class="ec"><p><strong>Q: Which severity models are used in which regions?</strong><br>APACHE and MPM (North America), SAPS (Europe, South America), ICNARC (UK), ANZROD (Australia–NZ); all need local recalibration.</p></div>
       <div class="ec"><p><strong>Q: Discrimination vs calibration?</strong><br>Discrimination: separating survivors from non-survivors (AUROC). Calibration: agreement of predicted with observed mortality across risk levels (calibration plot, Hosmer–Lemeshow).</p></div>
       <div class="ec"><p><strong>Q: Example of good discrimination but poor calibration?</strong><br>Baux score in burns. APACHE III in modern ANZ ICUs.</p></div>
       <div class="ec"><p><strong>Q: APACHE II components and range?</strong><br>APS (12 physiological variables, worst in 24 h) + age points + chronic health points; 0–71.</p></div>
@@ -451,6 +474,9 @@
       <h2>References</h2>
       <ol class="ref-list">
         <li><strong>Barlow CJ, Pilcher D.</strong> Severity scoring and outcome prediction. In: Oh's Intensive Care Manual. 2026; Chapter 10.</li>
+        <li><strong>Law AC, Hua M, Nadig NR, Vranas KC.</strong> Assessing the impact of critical care. In: Irwin &amp; Rippe’s Intensive Care Medicine. 9th ed; Chapter 134.</li>
+        <li><strong>Tidswell MA, Tiru B, Higgins TL.</strong> Intensive care unit organization and management (Monitoring clinical care). In: Irwin &amp; Rippe’s Intensive Care Medicine. 9th ed; Chapter 131.</li>
+        <li><strong>Donabedian A.</strong> The quality of care: how can it be assessed? <em>JAMA.</em> 1988;260:1743–8.</li>
         <li><strong>Irwin RS, Lilly CM, Mayo PH, Rippe JM (eds).</strong> Irwin &amp; Rippe's Intensive Care Medicine. 9th ed. Wolters Kluwer; 2023. (Routine monitoring; trauma scoring systems.)</li>
         <li><strong>Marino PL.</strong> Marino's The ICU Book. 5th ed. Wolters Kluwer; 2025.</li>
         <li><strong>Knaus WA, Draper EA, Wagner DP, Zimmerman JE.</strong> APACHE II: a severity of disease classification system. <em>Crit Care Med.</em> 1985;13:818–829.</li>

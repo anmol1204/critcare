@@ -73,6 +73,9 @@
     details.box .cols{columns:2 260px;column-gap:1.6rem;margin-top:.7rem;font-size:.86rem;}
     details.box .cols h5{margin:.6rem 0 .25rem;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:var(--blue);break-after:avoid;}
     details.box .cols ul{margin:0 0 .4rem 1rem;padding:0;}
+    .booktag.ir{color:#7c3aed;border-color:#7c3aed;}
+    html.dark .booktag.ir{color:#b69cff;border-color:#b69cff;}
+    .srcline{font-size:.8rem;color:var(--slate);margin:.4rem 0 1rem;}
   </style>
   <script src="app-native.js" defer></script>
 </head>
@@ -96,14 +99,14 @@
     <h1>🚨 Recognising Deterioration &amp; Rapid Response Systems</h1>
     <div class="guideline-row">
       <span class="gbadge sccm">Oh's Manual 2026 · Ch 2</span>
-      <span class="gbadge esicm">SCCM Deterioration Guideline 2023</span>
+      <span class="gbadge esicm">Irwin &amp; Rippe 9e · Ch 27, 131, 133</span>
       <span class="gbadge isccm">RCP NEWS2 2017</span>
     </div>
     <div class="topic-hero-meta">
       <span class="topic-tag red">Failure to rescue</span>
       <span class="topic-tag">NEWS2 &amp; track-and-trigger</span>
       <span class="topic-tag">MET / RRT / Outreach</span>
-      <span class="topic-updated">Led by Oh's Intensive Care Manual · with SCCM 2023 &amp; Irwin &amp; Rippe</span>
+      <span class="topic-updated">Oh’s 2026 + Irwin &amp; Rippe 9e (Ch 27, 131, 133) · Stage 1 · Deterioration &amp; RRS</span>
     </div>
     <div class="topic-reviewed"><span class="tr-ic">📅</span> Last reviewed <strong>December 2026</strong> · Next review June 2027 · Compiled by <strong>Dr. Anmol Srivastava</strong> <span class="tr-cred">Anaesthesia, Emergency Medicine &amp; Critical Care Medicine</span> · Reviewed by <strong>Dr. Tanya Chawla</strong> <span class="tr-cred">Anaesthesia &amp; Critical Care</span></div>
   </div>
@@ -137,6 +140,7 @@
     <section id="s1">
       <span class="sb sbw">⏱️ 1 · Failure to Rescue</span>
       <h2>Critical illness starts on the ward</h2>
+      <p class="srcline">Sources: <span class="booktag">Oh’s</span> Oh’s Intensive Care Manual 2026 · <span class="booktag ir">Irwin</span> Irwin &amp; Rippe’s Intensive Care Medicine 9e · plus trials and guidelines cited inline.</p>
       <div class="bq">
         <p>"Deteriorating patients can be identified by careful monitoring of physiological signs. Timely escalation to critical care should improve outcomes. Effective responses to acute deterioration are often hindered by human factors."</p>
         <cite>Key principles, Oh's Intensive Care Manual (2026), Ch 2.</cite>
@@ -206,6 +210,9 @@
       </div>
       <p>Single-parameter systems are <strong>simple and specific</strong> but trigger late. Aggregate scores detect <strong>gradual, multi-system drift</strong> earlier and can be trended over time, at the cost of arithmetic and more false alarms.</p>
       <p><strong>Beyond vital signs:</strong> validated alternatives include laboratory-only scores, combined lab and vital-sign scores, and structured <strong>nurse-worry</strong> tools. The Dutch Early Nurse Worry Indicator Score (DENWIS) captures signs such as noisy breathing, colour change, agitation and "nurse intuition". A 10-item nurse-intuition scale predicted deterioration within 24 h with excellent discrimination.</p>
+    
+      <div class="mb"><div class="ml"><span class="booktag ir">Irwin Ch 27</span>The respiratory rate problem</div><ul><li>Respiratory rate is the strongest single vital sign in most early warning scores and the <strong>least accurately recorded</strong>: ICU staff were more than 20% wrong in over a third of observations compared with objective traces.</li><li>Count for a full 60 seconds; a recorded "18" or "20" on every round is a warning sign about the observation, not the patient.</li><li>Machine-learning algorithms built on routine monitoring data now predict deterioration hours ahead, but only help when linked to a response pathway.</li></ul></div>
+
     </section>
 
     <section id="s4">
@@ -336,6 +343,17 @@
           </tbody>
         </table>
       </div>
+    
+      <h3 class="difftitle">Irwin's more cautious reading</h3>
+      <p><span class="booktag ir">Irwin Ch 131, 133</span>Irwin &amp; Rippe agree that rapid response teams reduce <strong>ward cardiorespiratory arrests (by 17–50%)</strong>, but stress that a 2010 meta-analysis of 1.3 million admissions (Chan) found <strong>no fall in hospital mortality</strong>, and that the impact on safety outcomes is inconsistent. What does improve consistently is <strong>ward staff satisfaction</strong>.</p>
+      <ul class="tick-list">
+        <li>One explanation: RRT calls often lead to <strong>goals-of-care and end-of-life discussions</strong>, so arrests are prevented by appropriate "not for resuscitation" decisions rather than by survival.</li>
+        <li>Patients awaiting ICU transfer on the ward do worse: delayed admission is itself a risk.</li>
+        <li>Weekend presentation does not change mortality for most diagnoses, but does for ruptured AAA, epiglottitis and PE (Irwin Ch 131).</li>
+        <li>Because outreach changes ICU workload, ICU leaders should help plan, staff and audit it.</li>
+      </ul>
+      <div class="mb"><div class="ml">Where the books differ</div><ul><li><strong>Oh's</strong> leans on the 2023 SCCM meta-analysis (pooled RCT mortality RR 0.74) and the Australian population data, and treats the RRS as proven when implemented as a whole system.</li><li><strong>Irwin</strong> cites the earlier Chan meta-analysis (fewer arrests, no mortality change) and calls the evidence inconsistent.</li><li>Both agree that an RRS needs clear calling criteria, a culture that lets anyone call, and audit. For exams, quote the 2023 SCCM guideline and acknowledge MERIT.</li></ul></div>
+
     </section>
 
     <section id="s9">
@@ -391,6 +409,8 @@
     <section id="s12">
       <span class="sb sbx">🎓 12 · Exam Pearls: DNB / NEET-SS</span>
       <h2>High-yield one-liners</h2>
+
+      <div class="ec"><p><strong>Q: What did the Chan 2010 meta-analysis show about RRTs?</strong><br>Fewer cardiopulmonary arrests outside the ICU, but no significant reduction in hospital mortality (Irwin).</p></div>
       <div class="ec"><p><strong>Q: Three limbs of a rapid response system?</strong><br>Afferent (detection and trigger), efferent (response team), and administrative/governance (audit, education, feedback).</p></div>
       <div class="ec"><p><strong>Q: What does NEWS2 add over NEWS?</strong><br>SpO₂ Scale 2 (target 88–92%) for hypercapnic respiratory failure, and new confusion scored as abnormal consciousness (ACVPU, 3 points).</p></div>
       <div class="ec"><p><strong>Q: NEWS2 thresholds?</strong><br>5–6 = urgent response (the key threshold for sepsis); ≥7 = emergency response with a critical care team and continuous monitoring; 3 in a single parameter = urgent ward review.</p></div>
@@ -448,6 +468,10 @@
       <h2>References</h2>
       <ol class="ref-list">
         <li><strong>Welch JR, Subbe CP.</strong> Rapid response systems: care of critically ill patients outside of critical care. In: Oh's Intensive Care Manual. 2026; Chapter 2.</li>
+        <li><strong>Tidswell MA, Tiru B, Higgins TL.</strong> Intensive care unit organization and management (Critical care outreach service and early warning systems). In: Irwin &amp; Rippe’s Intensive Care Medicine. 9th ed; Chapter 131.</li>
+        <li><strong>Virdi SK, Gershengorn HB, Chang SY, Ost DE, et al.</strong> Defining and measuring patient safety in the critical care unit. In: Irwin &amp; Rippe’s Intensive Care Medicine. 9th ed; Chapter 133.</li>
+        <li><strong>Stutz MR, Wolfe KS.</strong> Routine monitoring of critically ill patients. In: Irwin &amp; Rippe’s Intensive Care Medicine. 9th ed; Chapter 27.</li>
+        <li><strong>Chan PS, Jain R, Nallmothu BK, Berg RA, Sasson C.</strong> Rapid response teams: a systematic review and meta-analysis. <em>Arch Intern Med.</em> 2010;170:18–26.</li>
         <li><strong>Honarmand K, Wax RS, Penoyer D, et al.</strong> Society of Critical Care Medicine Guidelines on Recognizing and Responding to Clinical Deterioration Outside the ICU: 2023. <em>Crit Care Med.</em> 2024;52:314–330.</li>
         <li><strong>Royal College of Physicians.</strong> National Early Warning Score (NEWS) 2: Standardising the assessment of acute-illness severity in the NHS. London: RCP; 2017.</li>
         <li><strong>Hillman K, Chen J, Cretikos M, et al. (MERIT).</strong> Introduction of the medical emergency team (MET) system: a cluster-randomised controlled trial. <em>Lancet.</em> 2005;365:2091–2097.</li>
